@@ -234,3 +234,12 @@ function mount(ROOT, LOCDATA, LAND){
     });
   }catch(e){}
 })();
+
+/* Embedded checkout loader (1 Dec 2026, #119). On /phlebotomy only: loads tv-pay-1.0.js, which stays inert (TVPAY.go returns false)
+   unless switched on for everyone in that file or for one browser with ?tvpay=1. The booking page's pay() asks TVPAY first. */
+(function(){
+  try{
+    if(!/^\/phlebotomy\/?$/.test(location.pathname)||window.TVPAY||document.querySelector('script[data-tvpay]')) return;
+    var s=document.createElement('script'); s.src='https://results.truevitals.co.uk/assets/tv-pay-1.0.js?v=1'; s.async=true; s.setAttribute('data-tvpay','1'); document.head.appendChild(s);
+  }catch(e){}
+})();
