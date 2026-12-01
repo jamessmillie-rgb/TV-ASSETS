@@ -1,4 +1,4 @@
-/* TrueVitals embedded checkout 1.0 (1 Dec 2026, #119; James: "super premium super high trust. mention stripe").
+/* TrueVitals embedded checkout 1.1 (1 Dec 2026, #119; James: "super premium super high trust. mention stripe"; 1.1 white sheet).
    Shows Stripe Checkout inside the booking page instead of sending people to checkout.stripe.com.
    Loaded on /phlebotomy by clinic-map.js. The booking page's pay() calls TVPAY.go(order, fallback) and stops if it returns true.
    Switch: off for everyone unless ON below is true. One browser: ?tvpay=1 turns it on, ?tvpay=0 turns it off.
@@ -33,32 +33,41 @@
     } catch (e) {}
   }
 
-  var CSS = '#tvpay{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(3,7,10,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-family:Montserrat,system-ui,sans-serif;opacity:0;transition:opacity .18s ease}'
+  // White sheet in the booking page's own colours (James, 1 Dec 22:01: the black sheet on the white page looked jarring).
+  // Stripe's form inside it is styled to match by branding_settings on the session (white, Montserrat, mint button).
+  var MD = 'https://cdn.prod.website-files.com/6825a8869d9afdbdbc4d8881/6b0d6e9adefbd4a4bf6491bc_dr-wycliffe-mbagaya-square.jpg';
+  var CSS = '#tvpay{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(8,8,8,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font-family:Montserrat,system-ui,sans-serif;color:#111;opacity:0;transition:opacity .18s ease}'
     + '#tvpay.in{opacity:1}'
-    + '#tvpay *{box-sizing:border-box}'
-    + '#tvpay .tp-sheet{position:relative;background:#000;color:#fff;border:1px solid rgba(255,255,255,.12);width:min(680px,94vw);max-height:92vh;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);transform:translateY(10px);transition:transform .22s ease}'
+    + '#tvpay *{box-sizing:border-box;margin:0;padding:0}'
+    + '#tvpay .tp-sheet{position:relative;background:#fff;width:min(600px,94vw);max-height:92vh;border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.22);transform:translateY(14px);transition:transform .24s cubic-bezier(.2,.8,.2,1)}'
     + '#tvpay.in .tp-sheet{transform:none}'
-    + '#tvpay .tp-head{display:flex;align-items:center;gap:12px;padding:16px 18px 14px 22px;border-bottom:1px solid rgba(255,255,255,.1)}'
-    + '#tvpay .tp-lock{width:34px;height:34px;border-radius:50%;background:rgba(44,228,173,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0}'
-    + '#tvpay .tp-t{font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.2}'
-    + '#tvpay .tp-s{font-size:12px;color:#9CA3AF;font-weight:600;margin-top:2px}'
-    + '#tvpay .tp-x{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:#111;color:#fff;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}'
-    + '#tvpay .tp-x:hover{background:#1f1f1f}'
-    + '#tvpay .tp-x:focus-visible{outline:2px solid #2ce4ad;outline-offset:2px}'
-    + '#tvpay .tp-trust{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 22px;background:#0b0b0b;border-bottom:1px solid rgba(255,255,255,.08)}'
-    + '#tvpay .tp-trust span{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#d1d5db}'
-    + '#tvpay .tp-trust i{width:6px;height:6px;border-radius:50%;background:#2ce4ad;display:inline-block}'
-    + '#tvpay .tp-body{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:200px}'
-    + '#tvpay .tp-mount{padding:8px 4px 4px}'
-    + '#tvpay .tp-wait{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:70px 20px;color:#9CA3AF;font-size:13px;font-weight:600}'
-    + '#tvpay .tp-spin{width:30px;height:30px;border-radius:50%;border:3px solid #1f2937;border-top-color:#2ce4ad;animation:tpspin .8s linear infinite}'
+    + '#tvpay .tp-grab{display:none}'
+    + '#tvpay .tp-head{display:flex;align-items:center;gap:12px;padding:18px 16px 15px 24px;border-bottom:1px solid rgba(17,17,17,.08)}'
+    + '#tvpay .tp-t{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.2}'
+    + '#tvpay .tp-s{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#5f6670;font-weight:600;margin-top:4px}'
+    + '#tvpay .tp-s b{color:#111;font-weight:800}'
+    + '#tvpay .tp-x{margin-left:auto;width:38px;height:38px;border-radius:50%;border:0;background:#F5F8F8;color:#111;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}'
+    + '#tvpay .tp-x:hover{background:#e9eeee}'
+    + '#tvpay .tp-x:focus-visible{outline:2px solid #1fb599;outline-offset:2px}'
+    + '#tvpay .tp-body{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:220px}'
+    + '#tvpay .tp-mount{padding:6px 2px 0}'
+    + '#tvpay .tp-wait{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:80px 20px;color:#5f6670;font-size:13px;font-weight:600}'
+    + '#tvpay .tp-spin{width:28px;height:28px;border-radius:50%;border:3px solid #e6eaea;border-top-color:#2ce4ad;animation:tpspin .8s linear infinite}'
     + '@keyframes tpspin{to{transform:rotate(360deg)}}'
-    + '#tvpay .tp-foot{padding:14px 22px 18px;font-size:11.5px;line-height:1.6;color:#9CA3AF;border-top:1px solid rgba(255,255,255,.08);background:#000}'
-    + '#tvpay .tp-foot b{color:#fff}'
-    + '@media (max-width:640px){#tvpay{align-items:flex-end}#tvpay .tp-sheet{width:100vw;max-height:94vh;height:94vh;border-radius:20px 20px 0 0;transform:translateY(30px)}#tvpay .tp-head{padding:14px 14px 12px 18px}#tvpay .tp-trust{padding:9px 18px}#tvpay .tp-foot{padding:12px 18px 16px}}'
+    + '#tvpay .tp-after{margin:6px 22px 26px;padding:6px 18px;background:#F5F8F8;border-radius:16px}'
+    + '#tvpay .tp-row{display:flex;gap:12px;align-items:center;padding:12px 0;font-size:12.5px;line-height:1.5;font-weight:600;color:#2b3036}'
+    + '#tvpay .tp-row+.tp-row{border-top:1px solid rgba(17,17,17,.07)}'
+    + '#tvpay .tp-row b{color:#111;font-weight:800}'
+    + '#tvpay .tp-row img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:center 20%;flex-shrink:0;border:1.5px solid #2ce4ad}'
+    + '#tvpay .tp-ic{width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}'
+    + '@media (max-width:640px){#tvpay{align-items:flex-end}#tvpay .tp-sheet{width:100vw;height:94vh;max-height:94vh;border-radius:22px 22px 0 0;transform:translateY(40px)}'
+    + '#tvpay .tp-grab{display:block;width:38px;height:4px;border-radius:4px;background:#dde2e2;margin:8px auto 0}'
+    + '#tvpay .tp-head{padding:8px 12px 13px 20px}#tvpay .tp-after{margin:4px 14px 22px;padding:4px 16px}}'
     + '@media (prefers-reduced-motion:reduce){#tvpay,#tvpay .tp-sheet{transition:none}#tvpay .tp-spin{animation-duration:2s}}';
 
-  var LOCK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5" stroke="#2ce4ad" stroke-width="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="#2ce4ad" stroke-width="2" stroke-linecap="round"/></svg>';
+  var LOCK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5" stroke="#1fb599" stroke-width="2.4"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="#1fb599" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  var SHIELD = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.3-7 9.5C8 19.3 5 15.4 5 11V6l7-3z" stroke="#111" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#1fb599" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var STAR = '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6 .6-4.5 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L3.4 9.7l6-.6L12 3.5z" fill="#111"/></svg>';
 
   var state = null, skipOnce = false;
 
@@ -98,13 +107,15 @@
     if (!document.getElementById('tvpay-css')) { var c = document.createElement('style'); c.id = 'tvpay-css'; c.textContent = CSS; document.head.appendChild(c); }
     var el = document.createElement('div');
     el.id = 'tvpay';
-    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Secure checkout');
-    el.innerHTML = '<div class="tp-sheet">'
-      + '<div class="tp-head"><div class="tp-lock">' + LOCK + '</div><div><div class="tp-t">Secure checkout</div><div class="tp-s">Payments processed by Stripe</div></div><button class="tp-x" type="button" aria-label="Close checkout">&times;</button></div>'
-      + '<div class="tp-trust"><span><i></i>Encrypted by Stripe</span><span><i></i>Card, Klarna or Clearpay</span><span><i></i>Free cancellation before your appointment</span></div>'
-      + '<div class="tp-body"><div class="tp-wait"><div class="tp-spin"></div>Opening secure checkout&hellip;</div><div class="tp-mount" id="tvpay-mount"></div>'
-      + '<div class="tp-foot">Your card details go straight to <b>Stripe</b>, the payments company used by millions of businesses, and are never seen or stored by TrueVitals. Stripe is certified to PCI Service Provider Level 1, the highest level of security in the payments industry.</div></div>'
-      + '</div>';
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Secure payment');
+    el.innerHTML = '<div class="tp-sheet"><div class="tp-grab" aria-hidden="true"></div>'
+      + '<div class="tp-head"><div><div class="tp-t">Secure payment</div><div class="tp-s">' + LOCK + 'Processed by <b>Stripe</b></div></div><button class="tp-x" type="button" aria-label="Close and go back">&times;</button></div>'
+      + '<div class="tp-body"><div class="tp-wait"><div class="tp-spin"></div>Opening secure payment&hellip;</div><div class="tp-mount" id="tvpay-mount"></div>'
+      + '<div class="tp-after">'
+      + '<div class="tp-row"><img src="' + MD + '" alt="" loading="lazy"><span>Your report is reviewed by our clinical team, overseen by our Medical Director, <b>Dr Wycliffe Mbagaya</b>.</span></div>'
+      + '<div class="tp-row"><span class="tp-ic">' + STAR + '</span><span>Rated <b>Excellent</b> on Trustpilot.</span></div>'
+      + '<div class="tp-row"><span class="tp-ic">' + SHIELD + '</span><span>Your card details go straight to <b>Stripe</b> and are never seen or stored by TrueVitals.</span></div>'
+      + '</div></div></div>';
     document.body.appendChild(el);
     var onKey = function (e) { if (e.key === 'Escape') close('close'); };
     state = { el: el, order: order, fallback: fallback, t0: Date.now(), shown: false, checkout: null, onKey: onKey, focus: document.activeElement, overflow: document.documentElement.style.overflow };
@@ -152,5 +163,5 @@
     return true;
   }
 
-  window.TVPAY = { on: enabled, go: go, close: function () { close('close'); }, version: '1.0' };
+  window.TVPAY = { on: enabled, go: go, close: function () { close('close'); }, version: '1.1' };
 })();
