@@ -9,7 +9,7 @@
       Promise.all([fetch(BASE+'locations.json?v=2').then(function(r){return r.json()}), fetch(BASE+'clinic-map-land.json?v=1').then(function(r){return r.json()})]).then(function(d){ mount(root,d[0],d[1]); root.dataset.ready='1'; var pend=root.dataset.pending||root.dataset.postcode; if(pend){ delete root.dataset.pending; var q=root.querySelector('#q'); q.value=pend; root.querySelector('#go').click(); } }).catch(function(){ root.querySelector('#status').textContent='The map could not load. Please try again.'; });
     });
   }
-  window.TVClinicMap={ search:function(pc){ document.querySelectorAll('[data-tv-clinic-map]').forEach(function(root){ if(!root.dataset.ready){ root.dataset.pending=pc; return; } var q=root.querySelector('#q'); if(q){ q.value=pc; root.querySelector('#go').click(); } }); } };
+  window.TVClinicMap={ search:function(pc){ try{ var bx=document.getElementById('bkPc'); if(bx&&bx.value&&bx.value.replace(/\s+/g,'').toUpperCase()===String(pc).replace(/\s+/g,'').toUpperCase()) pc=bx.value.trim(); }catch(e){} document.querySelectorAll('[data-tv-clinic-map]').forEach(function(root){ if(!root.dataset.ready){ root.dataset.pending=pc; return; } var q=root.querySelector('#q'); if(q){ q.value=pc; root.querySelector('#go').click(); } }); } };
   
 function mount(ROOT, LOCDATA, LAND){
   var LOC=LOCDATA; var P=LAND.proj;
@@ -110,11 +110,20 @@ function mount(ROOT, LOCDATA, LAND){
     var hit=LOC.find(function(c){return c.p.replace(/\s+/g,'').toUpperCase().indexOf(Q)===0}) || LOC.find(function(c){return c.a.toUpperCase().indexOf(q.toUpperCase())>-1});
     if(hit){ sortBy(hit.lat,hit.lng,hit.a); return true; } return false;
   }
+  function placeSearch(q,miss){
+    fetch('https://api.postcodes.io/places?limit=20&q='+encodeURIComponent(q)).then(function(r){return r.json()}).then(function(d){
+      var rk={City:0,Town:1,'Suburban Area':2,'Other Settlement':2,Village:3,Hamlet:4};
+      var L=((d&&d.result)||[]).filter(function(p){return p.latitude!=null&&p.longitude!=null});
+      var ex=L.filter(function(p){return String(p.name_1||'').toLowerCase()===q.toLowerCase()});
+      L=(ex.length?ex:L).sort(function(a,b){return (rk[a.local_type]==null?5:rk[a.local_type])-(rk[b.local_type]==null?5:rk[b.local_type])});
+      if(L[0]) sortBy(L[0].latitude,L[0].longitude,L[0].name_1+(L[0].county_unitary?', '+L[0].county_unitary:'')); else miss();
+    }).catch(miss);
+  }
   function search(){
     var q=($('q').value||'').trim(); if(!q) return; lastQ=q; status.textContent='Searching…';
     var pc=q.replace(/\s+/g,'');
     var looksPc=/^[A-Z]{1,2}\d[A-Z\d]?\d?[A-Z]{0,2}$/i.test(pc);
-    if(!looksPc){ if(!fallbackSearch(q)){ status.textContent='No match for that. Try a postcode or a nearby town.'; emitSearch({ok:false,why:'no_match'}); } return; }
+    if(!looksPc){ if(!fallbackSearch(q)) placeSearch(q,function(){ status.textContent='No match for that. Try a postcode or a nearby town.'; emitSearch({ok:false,why:'no_match'}); }); return; }
     fetch('https://api.postcodes.io/postcodes/'+encodeURIComponent(pc)).then(function(r){return r.json()}).then(function(d){
       if(d.result){ sortBy(d.result.latitude,d.result.longitude,d.result.postcode); return; }
       return fetch('https://api.postcodes.io/outcodes/'+encodeURIComponent(pc)).then(function(r){return r.json()}).then(function(o){ if(o.result){ sortBy(o.result.latitude,o.result.longitude,o.result.outcode); } else if(!fallbackSearch(q)){ status.textContent='We could not find that postcode. Check it, or try a town name.'; emitSearch({ok:false,why:'not_found'}); } });
@@ -128,6 +137,62 @@ function mount(ROOT, LOCDATA, LAND){
 }
 
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+
+/* Booking card place search (1 Dec 2026, James: "make that work"). The /phlebotomy "Check what's near you" box only
+   understood a full postcode: a town or the first half of a postcode said "We could not find that postcode" while the map
+   underneath found it. When the card's full-postcode lookup fails, this answers it with the first half of the postcode, a
+   partial postcode or a town (postcodes.io), so the card lists the nearest clinics exactly as it does for a postcode, with
+   its own buttons and choices. Only where the card's box (#bkPc) is on the page; every other request is untouched. */
+(function(){
+  try{
+    if(!window.fetch||!window.Response||window.__tvPcFix) return; window.__tvPcFix=1;
+    var F=window.fetch, API='https://api.postcodes.io/';
+    function json(u){ return F.call(window,u).then(function(r){return r.json()}).catch(function(){return null}); }
+    function hit(name,lat,lng){ return new Response(JSON.stringify({status:200,result:{postcode:name,latitude:lat,longitude:lng}}),{status:200,headers:{'Content-Type':'application/json'}}); }
+    function place(q){
+      return json(API+'places?limit=20&q='+encodeURIComponent(q)).then(function(d){
+        var rk={City:0,Town:1,'Suburban Area':2,'Other Settlement':2,Village:3,Hamlet:4};
+        var L=((d&&d.result)||[]).filter(function(p){return p.latitude!=null&&p.longitude!=null});
+        var ex=L.filter(function(p){return String(p.name_1||'').toLowerCase()===q.toLowerCase()});
+        L=(ex.length?ex:L).sort(function(a,b){return (rk[a.local_type]==null?5:rk[a.local_type])-(rk[b.local_type]==null?5:rk[b.local_type])});
+        return L[0]?hit(L[0].name_1,L[0].latitude,L[0].longitude):null;
+      });
+    }
+    function resolve(raw){
+      var pc=raw.replace(/\s+/g,'').toUpperCase(), steps=[];
+      if(/^[A-Z]{1,2}\d[A-Z\d]?$/.test(pc)) steps.push(function(){ return json(API+'outcodes/'+encodeURIComponent(pc)).then(function(o){ return o&&o.result?hit(o.result.outcode,o.result.latitude,o.result.longitude):null; }); });
+      if(/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]?$/.test(pc)) steps.push(function(){ return json(API+'postcodes?limit=1&q='+encodeURIComponent(pc)).then(function(o){ var r=o&&o.result&&o.result[0]; return r?hit(r.postcode,r.latitude,r.longitude):null; }); });
+      if(/[A-Za-z]{3,}/.test(raw)&&!/\d/.test(raw)){
+        steps.push(function(){ return place(raw.replace(/\s+/g,' ').trim()); });
+        steps.push(function(){ return json('https://results.truevitals.co.uk/assets/locations.json?v=2').then(function(L){ var U=raw.replace(/\s+/g,' ').trim().toUpperCase(), c=(L||[]).filter(function(x){return x.t==='c'&&String(x.a||'').toUpperCase().indexOf(U)>-1})[0]; return c?hit(c.a,c.lat,c.lng):null; }); });
+      }
+      return steps.reduce(function(p,f){ return p.then(function(x){ return x||f(); }); }, Promise.resolve(null)).catch(function(){ return null; });
+    }
+    window.fetch=function(input){
+      var self=this, args=arguments, u=typeof input==='string'?input:(input&&input.url)||'', box=document.getElementById('bkPc');
+      if(!box||u.indexOf(API+'postcodes/')!==0) return F.apply(self,args);
+      var raw=String(box.value||'').trim();
+      return F.apply(self,args).then(function(res){
+        return res.clone().json().catch(function(){ return null; }).then(function(d){
+          if(d&&d.result) return res;
+          return resolve(raw).then(function(alt){ return alt||res; });
+        });
+      },function(err){ return resolve(raw).then(function(alt){ if(alt) return alt; throw err; }); });
+    };
+    function words(){
+      try{
+        var b=document.getElementById('bkPc'); if(!b) return;
+        if(b.placeholder==='Your postcode') b.placeholder='Postcode or town';
+        if(b.maxLength>0&&b.maxLength<40) b.maxLength=40;
+        var near=b.closest&&b.closest('.bk-near'), p=near&&near.querySelector('p');
+        if(p&&p.textContent.indexOf('Enter your postcode to see')===0) p.textContent=p.textContent.replace('Enter your postcode to see','Enter your postcode or town to see');
+        var res=document.getElementById('bkRes');
+        if(res&&window.MutationObserver) new MutationObserver(function(){ var e=res.querySelector('.bk-empty'); if(e&&e.textContent.indexOf('We could not find that postcode. Check it and try again')===0) e.textContent='We could not find that place. Try a full postcode or the nearest town, or skip this and we will sort location when you call.'; }).observe(res,{childList:true});
+      }catch(e){}
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',words); else words();
+  }catch(e){}
 })();
 
 /* Clinic search recorder (1 Dec 2026, James: "100% record clinic search"). Runs only after analytics consent, like
