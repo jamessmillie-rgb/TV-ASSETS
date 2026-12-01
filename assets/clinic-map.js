@@ -17,7 +17,7 @@ function mount(ROOT, LOCDATA, LAND){
   function proj(lat,lng){var x=lng*Math.PI/180,y=Math.log(Math.tan(Math.PI/4+lat*Math.PI/360));return [P.ox+(x-P.minx)*P.s, P.oy+(P.maxy-y)*P.s]}
   function dist(a,b,c,d){var r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2),h=x*x+Math.cos(a*r)*Math.cos(c*r)*y*y;return 7918*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))}
   var $=function(id){return ROOT.querySelector('#'+id)}, svg=$('map'), tip=$('tip'), list=$('list'), status=$('status');
-  var me=null, sel=null; var VB={x:0,y:0,w:520,h:720}, Z=1;
+  var me=null, sel=null, lastQ=null; var VB={x:0,y:0,w:520,h:720}, Z=1;
   function setVB(){ svg.setAttribute('viewBox',VB.x+' '+VB.y+' '+VB.w+' '+VB.h); Z=520/VB.w; svg.querySelectorAll('.dot').forEach(function(d){ var c=LOC[+d.dataset.i]; d.setAttribute('r',((c.t==='m'?2.4:4.2)/Math.sqrt(Z)).toFixed(2)); }); var rg=svg.querySelector('#you .ring'); if(rg) rg.setAttribute('r',(9/Math.sqrt(Z)).toFixed(2)); var yd=svg.querySelector('#you .you'); if(yd) yd.setAttribute('r',(4.5/Math.sqrt(Z)).toFixed(2)); }
   function zoomAt(f,cx,cy){ var nw=Math.min(520,Math.max(60,VB.w/f)), nh=nw*720/520; VB.x=cx-(cx-VB.x)*(nw/VB.w); VB.y=cy-(cy-VB.y)*(nh/VB.h); VB.w=nw; VB.h=nh; clamp(); setVB(); }
   function clamp(){ VB.x=Math.max(-60,Math.min(520-VB.w+60,VB.x)); VB.y=Math.max(-60,Math.min(720-VB.h+60,VB.y)); }
@@ -86,6 +86,7 @@ function mount(ROOT, LOCDATA, LAND){
     var p=proj(c.lat,c.lng), r=document.createElementNS('http://www.w3.org/2000/svg','circle'); r.setAttribute('cx',p[0]); r.setAttribute('cy',p[1]); r.setAttribute('r',(9/Math.sqrt(Z)).toFixed(2)); r.setAttribute('class','ring'); $('you').appendChild(r);
     if(scroll){ var b=list.querySelector('[data-i="'+i+'"]'); if(b) b.scrollIntoView({block:'nearest',behavior:'smooth'}); }
   }
+  function emitSearch(d){ try{ d.q=lastQ; lastQ=null; ROOT.dispatchEvent(new CustomEvent('tvmap:searched',{bubbles:true,detail:d})); }catch(e){} }
   function sortBy(lat,lng,whatText){
     me=[lat,lng];
     var items=LOC.map(function(c,i){return {i:i,t:c.t,a:c.a,p:c.p,lat:c.lat,lng:c.lng,d:dist(lat,lng,c.lat,c.lng)}}).sort(function(a,b){return a.d-b.d});
@@ -102,6 +103,7 @@ function mount(ROOT, LOCDATA, LAND){
     else { ha.textContent='Nearest clinic is '+near.d.toFixed(0)+' miles. '; h.textContent='Call us and we will find a way.'; }
     zoomTo(lat,lng,near.d<=15?3.2:2);
     pick((ON.c?clinics[0]:ON.r?rx[0]:home).i,false,true);
+    emitSearch({ok:true,near_mi:Math.round(near.d*10)/10,near:near.a,home_mi:Math.round(home.d),n10:items.filter(function(c){return c.t==='c'&&c.d<=10}).length});
   }
   function fallbackSearch(q){
     var Q=q.toUpperCase().replace(/\s+/g,'');
@@ -109,21 +111,60 @@ function mount(ROOT, LOCDATA, LAND){
     if(hit){ sortBy(hit.lat,hit.lng,hit.a); return true; } return false;
   }
   function search(){
-    var q=($('q').value||'').trim(); if(!q) return; status.textContent='Searching…';
+    var q=($('q').value||'').trim(); if(!q) return; lastQ=q; status.textContent='Searching…';
     var pc=q.replace(/\s+/g,'');
     var looksPc=/^[A-Z]{1,2}\d[A-Z\d]?\d?[A-Z]{0,2}$/i.test(pc);
-    if(!looksPc){ if(!fallbackSearch(q)) status.textContent='No match for that. Try a postcode or a nearby town.'; return; }
+    if(!looksPc){ if(!fallbackSearch(q)){ status.textContent='No match for that. Try a postcode or a nearby town.'; emitSearch({ok:false,why:'no_match'}); } return; }
     fetch('https://api.postcodes.io/postcodes/'+encodeURIComponent(pc)).then(function(r){return r.json()}).then(function(d){
       if(d.result){ sortBy(d.result.latitude,d.result.longitude,d.result.postcode); return; }
-      return fetch('https://api.postcodes.io/outcodes/'+encodeURIComponent(pc)).then(function(r){return r.json()}).then(function(o){ if(o.result){ sortBy(o.result.latitude,o.result.longitude,o.result.outcode); } else if(!fallbackSearch(q)) status.textContent='We could not find that postcode. Check it, or try a town name.'; });
-    }).catch(function(){ if(!fallbackSearch(q)) status.textContent='Postcode lookup is unavailable here. Try a town name or a postcode prefix such as M20.'; });
+      return fetch('https://api.postcodes.io/outcodes/'+encodeURIComponent(pc)).then(function(r){return r.json()}).then(function(o){ if(o.result){ sortBy(o.result.latitude,o.result.longitude,o.result.outcode); } else if(!fallbackSearch(q)){ status.textContent='We could not find that postcode. Check it, or try a town name.'; emitSearch({ok:false,why:'not_found'}); } });
+    }).catch(function(){ if(!fallbackSearch(q)){ status.textContent='Postcode lookup is unavailable here. Try a town name or a postcode prefix such as M20.'; emitSearch({ok:false,why:'lookup_down'}); } });
   }
   $('go').addEventListener('click',search); $('q').addEventListener('keydown',function(e){ if(e.key==='Enter'){e.preventDefault();search();} });
-  $('geo').addEventListener('click',function(){ if(!navigator.geolocation){status.textContent='Location is not available in this browser.';return;} status.textContent='Finding you…'; navigator.geolocation.getCurrentPosition(function(pos){ sortBy(pos.coords.latitude,pos.coords.longitude,'your location'); },function(){ status.textContent='We could not get your location. Search by postcode instead.'; },{timeout:8000}); });
+  $('geo').addEventListener('click',function(){ if(!navigator.geolocation){status.textContent='Location is not available in this browser.';return;} status.textContent='Finding you…'; navigator.geolocation.getCurrentPosition(function(pos){ lastQ='__loc'; sortBy(pos.coords.latitude,pos.coords.longitude,'your location'); },function(){ status.textContent='We could not get your location. Search by postcode instead.'; },{timeout:8000}); });
   // initial: all clinics alphabetically, then home areas
   function initial(){ var order={c:0,r:1,m:2}; var items=LOC.map(function(c,i){return {i:i,t:c.t,a:c.a,p:c.p,lat:c.lat,lng:c.lng,d:null}}).sort(function(a,b){return (order[a.t]-order[b.t])||a.a.localeCompare(b.a)}); render(items); }
   draw(); list.innerHTML='<div class="fc-empty"><b>Where are you?</b>Enter a postcode or town, or use your location, and we will sort every clinic and home-visit area by distance.</div>';
 }
 
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+
+/* Clinic search recorder (1 Dec 2026, James: "100% record clinic search"). Runs only after analytics consent, like
+   tv-events.js, and changes nothing on the page. One site_events row 'clinic_search' per search: the first half of a
+   postcode or the town typed (never a full postcode, never a house number), whether anything was found, the nearest
+   partner clinic and its distance, home-visit coverage, and on /phlebotomy what the booking card itself showed. */
+(function(){
+  try{
+    var SB='https://vhhwyzcnytenejtgrgzb.supabase.co/rest/v1/rpc/track_events', KEY='sb_publishable_OV2u3jH90Ncpsg3rwT18Ww_nyEOGlRi';
+    var bkAt=0, last={k:'',t:0};
+    function consented(){ try{ var v=localStorage.getItem('tv_cookie_consent_v1'); if(v) return !!JSON.parse(v).analytics; }catch(e){} var m=document.cookie.match(/(?:^|; )tv_cookie_consent_v1=([^;]*)/); return m?m[1]==='1':false; }
+    function ids(){ var s=window.TV_SESSION, v=window.TV_VISITOR; try{ s=s||localStorage.getItem('tv_sid'); v=v||localStorage.getItem('tv_vid'); }catch(e){} return {sid:s,vid:v}; }
+    function clean(q){
+      if(q==='__loc') return {q:null,kind:'location'};
+      if(!q) return {q:null,kind:'other'};
+      var pc=String(q).replace(/\s+/g,'').toUpperCase(), m=pc.match(/^([A-Z]{1,2}\d[A-Z\d]?)\d[A-Z]{2}$/);
+      if(m) return {q:m[1],kind:'postcode'};
+      if(/^[A-Z]{1,2}\d[A-Z\d]?$/.test(pc)) return {q:pc,kind:'outcode'};
+      var t=String(q).replace(/[^A-Za-z\s'-]/g,' ').replace(/\s+/g,' ').trim().slice(0,30);
+      return {q:t||null,kind:'town'};
+    }
+    function card(){ var r=document.getElementById('bkRes'); if(!r||Date.now()-bkAt>8000) return null; var t=r.textContent||''; if(/could not find/i.test(t)) return 'not_found'; if(r.querySelector('.bk-r')) return 'found'; return 'pending'; }
+    function send(props){
+      if(!consented()) return; var i=ids(); if(!i.sid) return;
+      var w=window.innerWidth||0, path=location.pathname.replace(/\/+$/,'')||'/';
+      var body=JSON.stringify({p:{sid:i.sid,vid:i.vid,path:path,device:w<640?'mobile':w<1024?'tablet':'desktop',events:[{name:'clinic_search',props:props}]}});
+      try{ fetch(SB,{method:'POST',mode:'cors',credentials:'omit',keepalive:true,headers:{'Content-Type':'application/json',apikey:KEY},body:body}).catch(function(){}); }catch(e){}
+    }
+    document.addEventListener('click',function(e){ try{ if(e.target&&e.target.closest&&e.target.closest('#bkGo')) bkAt=Date.now(); }catch(x){} },true);
+    document.addEventListener('keydown',function(e){ try{ if(e.key==='Enter'&&e.target&&e.target.id==='bkPc') bkAt=Date.now(); }catch(x){} },true);
+    document.addEventListener('tvmap:searched',function(e){
+      try{
+        var d=e.detail||{}, c=clean(d.q), props={q:c.q,kind:c.kind,ok:!!d.ok};
+        if(d.ok){ props.near_mi=d.near_mi; props.near=String(d.near||'').slice(0,40); props.home_mi=d.home_mi; props.n10=d.n10; } else props.why=d.why;
+        var k=JSON.stringify(props); if(k===last.k&&Date.now()-last.t<5000) return; last={k:k,t:Date.now()};
+        var n=0; setTimeout(function wait(){ var b=card(); if(b==='pending'&&n++<13){ setTimeout(wait,300); return; } if(b) props.card=b; send(props); },60);
+      }catch(x){}
+    });
+  }catch(e){}
 })();
