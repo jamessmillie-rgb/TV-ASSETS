@@ -6,7 +6,7 @@
    normal redirect flow, so a visitor can always pay. Card details go to Stripe inside Stripe's own frame; this file never sees them. */
 (function () {
   if (window.TVPAY) return;
-  var ON = false;
+  var ON = true; // switched on 1 Dec 2026 ~22:50 after James's £0 test ("ok I did it. I think it looks great"). Set false to turn off for everyone.
   var PK = 'pk_live_51RsMDO9Hq7Eqht5C7W8jElQoMiGBGw12x9iBB0At2yzM97gdBghm5vrS6sB1JJ78TzeJ8QLdE38qfP7S4hpGdtgj00da6YN7eP';
   var WORKER = 'https://truevitals-checkout.james-smillie-8c6.workers.dev/session';
   var SB = 'https://vhhwyzcnytenejtgrgzb.supabase.co/rest/v1/rpc/track_events', KEY = 'sb_publishable_OV2u3jH90Ncpsg3rwT18Ww_nyEOGlRi';
