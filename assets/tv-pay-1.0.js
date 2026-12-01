@@ -102,8 +102,8 @@
     el.innerHTML = '<div class="tp-sheet">'
       + '<div class="tp-head"><div class="tp-lock">' + LOCK + '</div><div><div class="tp-t">Secure checkout</div><div class="tp-s">Payments processed by Stripe</div></div><button class="tp-x" type="button" aria-label="Close checkout">&times;</button></div>'
       + '<div class="tp-trust"><span><i></i>Encrypted by Stripe</span><span><i></i>Card, Klarna or Clearpay</span><span><i></i>Free cancellation before your appointment</span></div>'
-      + '<div class="tp-body"><div class="tp-wait"><div class="tp-spin"></div>Opening secure checkout&hellip;</div><div class="tp-mount" id="tvpay-mount"></div></div>'
-      + '<div class="tp-foot">Your card details go straight to <b>Stripe</b>, the payments company used by millions of businesses, and are never seen or stored by TrueVitals. Stripe is certified to PCI Service Provider Level 1, the highest level of security in the payments industry.</div>'
+      + '<div class="tp-body"><div class="tp-wait"><div class="tp-spin"></div>Opening secure checkout&hellip;</div><div class="tp-mount" id="tvpay-mount"></div>'
+      + '<div class="tp-foot">Your card details go straight to <b>Stripe</b>, the payments company used by millions of businesses, and are never seen or stored by TrueVitals. Stripe is certified to PCI Service Provider Level 1, the highest level of security in the payments industry.</div></div>'
       + '</div>';
     document.body.appendChild(el);
     var onKey = function (e) { if (e.key === 'Escape') close('close'); };
