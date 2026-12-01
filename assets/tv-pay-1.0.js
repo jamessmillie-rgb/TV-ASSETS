@@ -20,11 +20,22 @@
     } catch (e) { return false; }
   }
   var enabled = ON || mine();
+  // One-off test (1 Dec 2026, James's £0 run): ?tvpaycs=<client secret of a session made by hand> opens that session in the
+  // sheet on page load, skipping the Worker. A client secret only lets someone pay that one session. Removed from the address
+  // bar straight away. Nothing is tracked for it.
+  var TEST = null;
+  try {
+    var tq = new URLSearchParams(location.search).get('tvpaycs');
+    if (tq && /^cs_(live|test)_[A-Za-z0-9]+_secret_[A-Za-z0-9%_-]+$/.test(tq)) {
+      TEST = tq; enabled = true;
+      var u = new URL(location.href); u.searchParams.delete('tvpaycs'); history.replaceState(null, '', u.pathname + u.search + u.hash);
+    }
+  } catch (e) {}
 
   function consented() { try { var v = localStorage.getItem('tv_cookie_consent_v1'); if (v) return !!JSON.parse(v).analytics; } catch (e) {} var m = document.cookie.match(/(?:^|; )tv_cookie_consent_v1=([^;]*)/); return m ? m[1] === '1' : false; }
   function track(props) {
     try {
-      if (!consented()) return;
+      if (TEST || !consented()) return;
       var s = window.TV_SESSION, v = window.TV_VISITOR; try { s = s || localStorage.getItem('tv_sid'); v = v || localStorage.getItem('tv_vid'); } catch (e) {}
       if (!s) return;
       var w = window.innerWidth || 0;
@@ -137,6 +148,7 @@
       if (order.firm) body.firm = order.firm;
       if (order.friend) body.friend = order.friend;
       var fetchClientSecret = function () {
+        if (TEST) return Promise.resolve(TEST);
         return fetch(WORKER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
           .then(function (r) { return r.json(); })
           .then(function (j) {
@@ -164,4 +176,8 @@
   }
 
   window.TVPAY = { on: enabled, go: go, close: function () { close('close'); }, version: '1.1' };
+  if (TEST) {
+    var openTest = function () { go({ panel: 'test', method: 'test' }, function () {}); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openTest); else openTest();
+  }
 })();
