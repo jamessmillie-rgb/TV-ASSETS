@@ -82,6 +82,11 @@
 
   var state = null, skipOnce = false;
 
+  function firmLink() {
+    try { var f = JSON.parse(localStorage.getItem('tv_firm') || 'null'); if (f && f.code && f.pct > 0 && f.ts && Date.now() - f.ts < 7776e6) return f; } catch (e) {}
+    return null;
+  }
+
   function loadStripe(cb) {
     if (window.Stripe) return cb(null);
     var s = document.querySelector('script[data-tvpay-stripe]');
@@ -147,10 +152,18 @@
       var body = { panel: order.panel, method: order.method, addons: order.addons || [], ref: order.ref || undefined, people: order.people || undefined, embedded: true };
       if (order.firm) body.firm = order.firm;
       if (order.friend) body.friend = order.friend;
+      // Partner (firm) links, 1 Dec 2026: /client-offer?firm=<code> stores tv_firm for 90 days. The booking page lost its own
+      // firm code in the 21 Nov rollback, so partner clients were charged full price; pass it here so their 10% applies.
+      if (!body.firm) { var fm = firmLink(); if (fm) body.firm = fm.code; }
+      var post = function () { return fetch(WORKER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }); };
       var fetchClientSecret = function () {
         if (TEST) return Promise.resolve(TEST);
-        return fetch(WORKER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-          .then(function (r) { return r.json(); })
+        return post()
+          .then(function (j) {
+            // A partner code the Worker no longer knows: forget it and pay at the normal price rather than failing.
+            if (j && j.error === 'unknown firm link' && body.firm) { try { localStorage.removeItem('tv_firm'); } catch (e) {} delete body.firm; return post(); }
+            return j;
+          })
           .then(function (j) {
             if (!j || !j.client_secret) throw new Error((j && j.error) || 'worker');
             try { sessionStorage.setItem('tv_pay_sid', j.id); localStorage.setItem('tv_pay_sid', j.id); } catch (e) {}

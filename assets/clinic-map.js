@@ -240,6 +240,6 @@ function mount(ROOT, LOCDATA, LAND){
 (function(){
   try{
     if(!/^\/phlebotomy\/?$/.test(location.pathname)||window.TVPAY||document.querySelector('script[data-tvpay]')) return;
-    var s=document.createElement('script'); s.src='https://results.truevitals.co.uk/assets/tv-pay-1.0.js?v=3'; s.async=true; s.setAttribute('data-tvpay','1'); document.head.appendChild(s);
+    var s=document.createElement('script'); s.src='https://results.truevitals.co.uk/assets/tv-pay-1.0.js?v=4'; s.async=true; s.setAttribute('data-tvpay','1'); document.head.appendChild(s);
   }catch(e){}
 })();
