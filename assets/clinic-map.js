@@ -211,6 +211,7 @@ function mount(ROOT, LOCDATA, LAND){
       var pc=String(q).replace(/\s+/g,'').toUpperCase(), m=pc.match(/^([A-Z]{1,2}\d[A-Z\d]?)\d[A-Z]{2}$/);
       if(m) return {q:m[1],kind:'postcode'};
       if(/^[A-Z]{1,2}\d[A-Z\d]?$/.test(pc)) return {q:pc,kind:'outcode'};
+      m=pc.match(/^([A-Z]{1,2}\d[A-Z\d]?)\d[A-Z]?$/); if(m) return {q:m[1],kind:'partial'};
       var t=String(q).replace(/[^A-Za-z\s'-]/g,' ').replace(/\s+/g,' ').trim().slice(0,30);
       return {q:t||null,kind:'town'};
     }
