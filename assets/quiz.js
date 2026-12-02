@@ -6,6 +6,12 @@
    browser back to this file, ?tvnext=1 clears that. To roll everyone back, revert this commit. Original note: Preview switch (12 Nov 2026): adding ?tvnext=1 to a page address loads the next version of the quiz and results files
    for that browser only; ?tvnext=0 switches it back. Everyone else gets this file exactly as before. */
 try{if(/\/thank-you/.test(document.referrer||''))sessionStorage.setItem('tv_quiz_buyer','1')}catch(e){}
+/* 2 Dec 2026 (James: "anywhere that uses the body map thing needs updating to new body map"): the example card and the build screen get the new
+   body figure from tv-bodyfig-1.0.js. If it fails to load, the old figure in the page stays. */
+(function(){try{var go=function(){var s=document.createElement('script');s.src='https://results.truevitals.co.uk/assets/tv-bodyfig-1.0.js?v=1';s.onload=function(){try{
+  var a=document.querySelector('.tvq .ih-map svg');if(a&&TVBodyFig.fill(a,{extras:false}))a.setAttribute('viewBox','40 0 280 470');
+  var b=document.querySelector('#build svg > g');if(b)TVBodyFig.fill(b,{extras:false});}catch(e){}};document.head.appendChild(s)};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();}catch(e){}})();
 (function(){try{var s=location.search;if(/[?&]tvnext=0(&|$)/.test(s))localStorage.setItem('tvnext','0');else if(/[?&]tvnext=1(&|$)/.test(s))localStorage.removeItem('tvnext');else if(/[?&]tvnext=5(&|$)/.test(s))localStorage.setItem('tvnext','5');else if(/[?&]tvnext=4(&|$)/.test(s))localStorage.setItem('tvnext','4');var v=localStorage.getItem('tvnext');window.__tvNext=(v==='4'||v==='5');window.__tvFive=(window.TV_QUIZ_DEFAULT!==4&&v!=='4')}catch(e){window.__tvNext=false;window.__tvFive=false}})();
 (function(){
 if(window.__tvNext){var nx=document.createElement('script');nx.src='https://results.truevitals.co.uk/assets/'+(window.__tvFive?'quiz-5.js':'quiz-4.js');if(window.__tvFive)nx.onerror=function(){var f=document.createElement('script');f.src='https://results.truevitals.co.uk/assets/quiz-4.js';document.head.appendChild(f)};document.head.appendChild(nx);return}
