@@ -831,7 +831,7 @@ const chev='<svg class="x-chev" viewBox="0 0 14 14" fill="none" stroke="currentC
 const rchev='<svg class="x-rc2" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5l5 5.5-5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const lv=l=>LVWORD[l];
 const track=(a,p)=>{try{v8track(a,Object.assign({mode:mode,state:bought?'bought':opt.member?'member':'guest'},p||{}))}catch(e){}};
-let bought=false,dead=false; /* dead: taken away again (dashboard buyers); every late callback checks it */
+let bought=false,buyUnc=false,dead=false; /* dead: taken away again (dashboard buyers); every late callback checks it */
 
 /* ================= 1 dark: your reading ================= */
 const safe=(D.cap||[]).filter(c=>c.cls==='t7-safe'),notes=(D.cap||[]).filter(c=>c.cls!=='t7-safe');
@@ -960,7 +960,7 @@ document.body.appendChild(layer);
 document.body.classList.add('t8-on');
 /* the old buying bar, and the old journey card for non-buyers ("Retest and compare", 96542679) */
 document.querySelectorAll('.rbar').forEach(e=>{e.style.display='none'});
-const jseen=new Set();function hideJcards(){if(dead)return;document.querySelectorAll('.w-embed').forEach(e=>{if(jseen.has(e)||e.contains(root)||bought)return;if(/Retest and compare/.test(e.textContent||'')){jseen.add(e);e.dataset.tv8j=e.style.display||'-';e.style.display='none'}})}
+const jseen=new Set();function hideJcards(){if(dead)return;document.querySelectorAll('.w-embed').forEach(e=>{if(jseen.has(e)||e.contains(root)||(bought&&!buyUnc))return;if(/Retest and compare/.test(e.textContent||'')){jseen.add(e);e.dataset.tv8j=e.style.display||'-';e.style.display='none'}})}
 function showJcards(){jseen.forEach(e=>{e.style.display=e.dataset.tv8j==='-'?'':e.dataset.tv8j;delete e.dataset.tv8j});jseen.clear()}
 hideJcards();setTimeout(hideJcards,1200);
 /* nav: "Panels" becomes "Your panel" to the pick's page */
@@ -1165,16 +1165,19 @@ const onResize=()=>{relayout();clearTimeout(jt);jt=setTimeout(joinTop,200)};let 
 setTimeout(()=>{bleed();joinTop()},900);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{bleed();joinTop()});
 
 /* ================= a member who has bought (from /my-journey, which may answer after the page is drawn) ================= */
-function setBought(panel){if(bought||dead)return;bought=true;
+function setBought(panel,unconfirmed){if(bought||dead)return;bought=true;buyUnc=!!unconfirmed;if(buyUnc)hideJcards();
   tvx.classList.add('x8-bought');layer.classList.add('x8-bought');dock.remove();
   const pn={ultimate:'Ultimate',advanced:'Advanced',signature:'Signature'}[String(panel||'').toLowerCase()]||'';
   const line=document.createElement('div');line.className='x-booked';
-  line.innerHTML='<p>You’ve booked '+esc(pn||'your test')+'. Your order and report live on your dashboard.</p><a class="x-btn" data-w2="dashboard" href="/dashboard">Dashboard</a>';
-  read.insertBefore(line,read.firstChild);line.querySelector('a').addEventListener('click',()=>track('dashboard'),true);
+  /* unconfirmed email (new account straight after paying): never sell, but name nothing from the order and keep the old journey card
+     (order stages, report links) hidden, because /my-journey matches by email (R2-signup-handoff F2) */
+  if(unconfirmed)line.innerHTML='<p>You’ve already booked your test, so there’s nothing more to buy here. Once you’ve confirmed your email (we’ve sent you a link), your dashboard will show your order and, later, your report.</p>';
+  else line.innerHTML='<p>You’ve booked '+esc(pn||'your test')+'. Your order and report live on your dashboard.</p><a class="x-btn" data-w2="dashboard" href="/dashboard">Dashboard</a>';
+  read.insertBefore(line,read.firstChild);const la=line.querySelector('a');if(la)la.addEventListener('click',()=>track('dashboard'),true);
   const ol=tvx.querySelector('.x-steps');if(ol)ol.innerHTML=stepsHTML();
-  navBack();showJcards();
+  navBack();if(!unconfirmed)showJcards();
   if(openK)sheet.innerHTML=sheetHTML(openK);
-  requestAnimationFrame(()=>restLines(false));track('view_bought')}
+  requestAnimationFrame(()=>restLines(false));track('view_bought',unconfirmed?{unconfirmed:1}:{})}
 /* the dashboard keeps today's page for buyers: take everything of ours away again */
 function teardown(){if(dead)return;try{finalState()}catch(e){}dead=true;timers.forEach(clearTimeout);clearTimeout(rsT);clearTimeout(jt);if(io)io.disconnect();if(io2)io2.disconnect();
   document.removeEventListener('keydown',onKey);window.removeEventListener('resize',onResize);window.removeEventListener('pointerup',onUp);window.removeEventListener('pointercancel',onUp);if(ro)ro.disconnect();
@@ -1200,9 +1203,11 @@ function x8mount(root,q,first,m){
   const api=x8render(root,D,{mode:mode,member:!!(m&&m.id)});
   window.__tv8=api;
   /* /quiz-results for a member who has bought: same results, no dock, no Book buttons, no prices, a line to the dashboard.
-     Not for an account whose email is unconfirmed (R2-signup-handoff F2: /my-journey matches by email). */
-  if(mode==='results'&&m&&m.id&&m.verified!==false){getJourney(m).then(j=>{const msUrl=m.customFields&&m.customFields['dashboard-url'];const purchased=!!(j&&(j.live_order||(j.reports&&j.reports.length)))||(!j&&!!msUrl);
-    if(purchased&&window.__tv8===api)try{api.setBought(x8panelOf(j))}catch(e){console.error('tv results v8 bought',e)}}).catch(()=>{})}
+     2 Dec 2026 22:0x (James: buyers who sign up after paying were being sold to): an account whose email is still unconfirmed gets the
+     same no-selling page, but with general wording, no panel name and the old journey card kept hidden (R2-signup-handoff F2:
+     /my-journey matches by email, so nothing from the order is shown until the email is confirmed). */
+  if(mode==='results'&&m&&m.id){getJourney(m).then(j=>{const msUrl=m.customFields&&m.customFields['dashboard-url'];const purchased=!!(j&&(j.live_order||(j.reports&&j.reports.length)))||(!j&&!!msUrl);
+    const unc=m.verified===false;if(purchased&&window.__tv8===api)try{api.setBought(unc?'':x8panelOf(j),unc)}catch(e){console.error('tv results v8 bought',e)}}).catch(()=>{})}
   return api;
 }
 function x8fallback(root,e){try{console.error('tv results v8',e)}catch(_){}
