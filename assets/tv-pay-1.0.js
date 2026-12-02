@@ -95,9 +95,14 @@
     s.addEventListener('error', function () { cb('stripe_js'); });
   }
 
+  // Phones: people press Back (or swipe back) to dismiss a sheet. Without this, Back left the booking page with the sheet
+  // still open (2 Dec 2026: two of the first three phone visitors who opened the form left the page this way).
+  function onPop() { if (state) close('back'); }
   function close(why) {
     if (!state) return;
     var st = state; state = null;
+    window.removeEventListener('popstate', onPop);
+    if (why !== 'back' && st.hist) { try { if (history.state && history.state.tvpay) history.back(); } catch (e) {} }
     try { if (st.checkout) st.checkout.destroy(); } catch (e) {}
     document.removeEventListener('keydown', st.onKey, true);
     document.documentElement.style.overflow = st.overflow;
@@ -137,6 +142,7 @@
     state = { el: el, order: order, fallback: fallback, t0: Date.now(), shown: false, checkout: null, onKey: onKey, focus: document.activeElement, overflow: document.documentElement.style.overflow };
     document.documentElement.style.overflow = 'hidden';
     document.addEventListener('keydown', onKey, true);
+    try { history.pushState({ tvpay: 1 }, '', location.href); state.hist = true; window.addEventListener('popstate', onPop); } catch (e) {}
     el.querySelector('.tp-x').addEventListener('click', function () { close('close'); });
     el.addEventListener('click', function (e) { if (e.target === el) close('close'); });
     requestAnimationFrame(function () { el.classList.add('in'); });
