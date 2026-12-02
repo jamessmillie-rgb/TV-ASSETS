@@ -5,6 +5,7 @@
    LIVE 12 Nov 2026 13:30: the next version (-4 files) is now the default for everyone; ?tvnext=0 on a page address switches that
    browser back to this file, ?tvnext=1 clears that. To roll everyone back, revert this commit. Original note: Preview switch (12 Nov 2026): adding ?tvnext=1 to a page address loads the next version of the quiz and results files
    for that browser only; ?tvnext=0 switches it back. Everyone else gets this file exactly as before. */
+try{if(/\/thank-you/.test(document.referrer||''))sessionStorage.setItem('tv_quiz_buyer','1')}catch(e){}
 (function(){try{var s=location.search;if(/[?&]tvnext=0(&|$)/.test(s))localStorage.setItem('tvnext','0');else if(/[?&]tvnext=1(&|$)/.test(s))localStorage.removeItem('tvnext');else if(/[?&]tvnext=5(&|$)/.test(s))localStorage.setItem('tvnext','5');else if(/[?&]tvnext=4(&|$)/.test(s))localStorage.setItem('tvnext','4');var v=localStorage.getItem('tvnext');window.__tvNext=(v==='4'||v==='5');window.__tvFive=(window.TV_QUIZ_DEFAULT!==4&&v!=='4')}catch(e){window.__tvNext=false;window.__tvFive=false}})();
 (function(){
 if(window.__tvNext){var nx=document.createElement('script');nx.src='https://results.truevitals.co.uk/assets/'+(window.__tvFive?'quiz-5.js':'quiz-4.js');if(window.__tvFive)nx.onerror=function(){var f=document.createElement('script');f.src='https://results.truevitals.co.uk/assets/quiz-4.js';document.head.appendChild(f)};document.head.appendChild(nx);return}
@@ -153,6 +154,12 @@ function finish(){
   document.getElementById('quiz').classList.remove('on');document.getElementById('build').classList.add('on');window.scrollTo(0,0);
   const started=Date.now();
   function go(url){const wait=Math.max(0,1700-(Date.now()-started));setTimeout(()=>{window.location.href=url},wait)}
+  /* 2 Dec 2026 23:xx (James: results before sign-up): a signed-out finisher goes straight to their results, where a "Save your results"
+     card creates the account. Buyers (came to the quiz from the thank-you page, or this browser paid) still create the account first,
+     because their report needs their quiz on file. */
+  function guestTo(){let buyer=false;try{buyer=sessionStorage.getItem('tv_quiz_buyer')==='1'||/\/thank-you/.test(document.referrer||'');
+      for(let i=0;!buyer&&i<localStorage.length;i++){if(/^tv_fb_purchase_/.test(localStorage.key(i)||''))buyer=true}}catch(e){}
+    return buyer?'/join?redirect=/dashboard':'/quiz-results'}
   function save(){
     try{
       const t=setInterval(()=>{
@@ -160,11 +167,11 @@ function finish(){
         window.$memberstackDom.getCurrentMember().then(r=>{
           const m=r&&r.data;
           if(m&&m.id){ window.$memberstackDom.updateMember({customFields:{"quiz-data":quizJSON}}).then(()=>go('/dashboard')).catch(()=>go('/dashboard')) }
-          else go('/join?redirect=/dashboard');
-        }).catch(()=>go('/join?redirect=/dashboard'));
+          else go(guestTo());
+        }).catch(()=>go(guestTo()));
       },100);
-      setTimeout(()=>{if(!window.$memberstackDom)go('/join')},4000);
-    }catch(e){go('/join')}
+      setTimeout(()=>{if(!window.$memberstackDom)go(guestTo())},4000);
+    }catch(e){go(guestTo())}
   }
   save();
 }
