@@ -58,6 +58,9 @@ body{background:#0a0d12;color:#eef1f5;font-family:Outfit,system-ui,-apple-system
   function show(html){
     // 23 Nov 2026: reports published before this date reveal sections at 8% visibility, so a summary taller than ~12 screens never appeared on phones. Show each section as soon as it reaches the screen.
     html=String(html).replace(/\{threshold:0\.08\}/g,"{threshold:0,rootMargin:'0px 0px -5% 0px'}");
+    // 2 Dec 2026: Save as PDF came out blank (Nikki Kapp, 1 Dec). Sections stay invisible until scrolled into view and fade in, and Safari prints
+    // mid-fade / Export as PDF uses screen styles. Show every section for print, and all of them 2.5 s after opening.
+    if(html.indexOf('tv-printfix')<0){var FIX='<style id="tv-printfix">@media print{*,*::before,*::after{transition:none!important;animation:none!important}.reveal{opacity:1!important;transform:none!important}.node{opacity:1!important;transform:none!important}}</style><script id="tv-printfix-js">(function(){function all(){document.querySelectorAll(".reveal").forEach(function(e){e.classList.add("in")});document.querySelectorAll(".node").forEach(function(n){n.classList.add("on")})}window.addEventListener("beforeprint",all);try{var mq=matchMedia("print");if(mq.addEventListener)mq.addEventListener("change",function(m){if(m.matches)all()});else if(mq.addListener)mq.addListener(function(m){if(m.matches)all()})}catch(e){}setTimeout(all,2500)})();<\/script>';var at=html.toLowerCase().lastIndexOf('</body>');html=at>=0?html.slice(0,at)+FIX+html.slice(at):html+FIX;}
     try{sessionStorage.setItem(KEY+':ok','1');}catch(e){}
     document.open();document.write(html);document.close();
   }
