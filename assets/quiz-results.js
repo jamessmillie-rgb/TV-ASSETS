@@ -222,6 +222,10 @@ async function init(){
   let {q,m}=await loadQuiz();
   // answers completed while logged out live in localStorage; once the person logs in, save them to their account
   if(m&&m.id&&!(m.customFields&&m.customFields['quiz-data'])){try{const l=localStorage.getItem('truevitalsQuiz');if(l){await window.$memberstackDom.updateMember({customFields:{'quiz-data':l}});q=JSON.parse(l)}}catch(e){}}
+  // 2 Dec 2026: people now see their results straight after creating an account, before confirming their email. The CRM quiz
+  // record is written on Memberstack's member.updated, which until now came from the confirmation; re-save the answers once so it
+  // still arrives (the report pipeline needs the tested person's own quiz).
+  try{const t=+localStorage.getItem('tv_signup_at')||0;if(m&&m.id&&!m.verified&&t&&Date.now()-t<30*60e3&&!localStorage.getItem('tv_qd_resaved')){setTimeout(()=>{try{const qd=(m.customFields&&m.customFields['quiz-data'])||localStorage.getItem('truevitalsQuiz');if(qd)Promise.resolve(window.$memberstackDom.updateMember({customFields:{'quiz-data':typeof qd==='string'?qd:JSON.stringify(qd)}})).then(()=>{try{localStorage.setItem('tv_qd_resaved','1')}catch(e){}}).catch(()=>{})}catch(e){}},6000)}}catch(e){}
   const first=m&&m.customFields&&m.customFields['first-name'];
   if(!q){root.querySelector('.rhead h1').textContent='Complete your assessment to build your map.';root.querySelector('.rhead p').innerHTML='About three minutes. <a href="/quiz" style="color:#2ce4ad;font-weight:600">Start the assessment</a>.';document.querySelectorAll('.results .sec,.results .close,.rbar').forEach(e=>e.style.display='none');return}
   renderResults(q);
