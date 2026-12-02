@@ -198,6 +198,7 @@ function renderResults(q){
   fitFigure();
 }
 function openIdx(k){document.querySelectorAll('.idx li').forEach(l=>l.classList.remove('open'));const el=document.querySelector('.idx li[data-sys="'+k+'"]');if(el){el.classList.add('open');el.scrollIntoView({behavior:'smooth',block:'center'})}}
+window.openIdx=openIdx;
 function fitFigure(){const svg=document.getElementById('fig');const mobile=window.innerWidth<720;svg.setAttribute('viewBox',mobile?'240 0 360 470':'0 0 840 470');document.getElementById('labels').style.display=mobile?'none':'';}
 
 async function loadQuiz(){
