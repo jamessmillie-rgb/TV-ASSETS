@@ -5,7 +5,9 @@
    LIVE 12 Nov 2026 13:30: the next version (-4 files) is now the default for everyone; ?tvnext=0 on a page address switches that
    browser back to this file, ?tvnext=1 clears that. To roll everyone back, revert this commit. Original note: Preview switch (12 Nov 2026): adding ?tvnext=1 to a page address loads the next version of the quiz and results files
    for that browser only; ?tvnext=0 switches it back. Everyone else gets this file exactly as before. */
-try{if(/\/thank-you/.test(document.referrer||''))sessionStorage.setItem('tv_quiz_buyer','1')}catch(e){}
+try{if(/\/thank-you/.test(document.referrer||'')||/[?&]from=order\b/.test(location.search))sessionStorage.setItem('tv_quiz_buyer','1')}catch(e){}
+/* 3 Dec 2026: the quiz button in the order confirmation and chaser emails carries ?from=order, so a buyer who opens it on another
+   device still signs up first (their report needs the quiz on an account), instead of the guest results page. */
 /* 2 Dec 2026 (James: "anywhere that uses the body map thing needs updating to new body map"): the example card and the build screen get the new
    body figure from tv-bodyfig-1.0.js. If it fails to load, the old figure in the page stays. */
 (function(){try{var go=function(){var s=document.createElement('script');s.src='https://results.truevitals.co.uk/assets/tv-bodyfig-1.0.js?v=1';s.onload=function(){try{
