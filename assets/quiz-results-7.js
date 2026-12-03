@@ -1242,7 +1242,10 @@ const X8CSS="#tvx8,:is(#tvx8,#tvx8l) .x-dock,:is(#tvx8,#tvx8l) .x-sheet,:is(#tvx
 function x8css(){if(document.getElementById('tvx8-css'))return;const st=document.createElement('style');st.id='tvx8-css';st.textContent=X8CSS;document.head.appendChild(st);
   /* Inter Tight 400 (the page's body weight) alongside the site's own 500-900; a font link, not an inlined file */
   try{if(![...document.querySelectorAll('link[href*="fonts.googleapis.com"]')].some(l=>/Inter\+Tight[^&]*400/.test(l.href))){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap';document.head.appendChild(l)}}catch(e){}}
-function x8panelOf(j){try{const o=(j&&j.live_order)||(j&&j.orders&&j.orders[0])||(j&&j.reports&&j.reports[0])||{};return o.panel||''}catch(e){return ''}}
+/* 3 Dec 2026: /my-journey's live_order leaves out some stages a buyer sits in (a Signature order once its Randox appointment is booked is
+   'booked'), so a Signature buyer opening /dashboard got the selling page (Vasilka, 3 Dec 04:45, pressed Book). Any paid order counts. */
+function x8bought(j){try{return !!(j&&(j.live_order||(j.reports&&j.reports.length)||(j.orders||[]).some(o=>o&&o.status==='paid')))}catch(e){return false}}
+function x8panelOf(j){try{const o=(j&&j.live_order)||(j&&j.orders&&j.orders[0])||(j&&j.reports&&j.reports[0])||{};const p=String(o.panel||o.panel_type||'').toLowerCase();return p==='randox'?'signature':p}catch(e){return ''}}
 function x8mount(root,q,first,m){
   const mode=root.dataset.mode==='dashboard'?'dashboard':'results';
   const D=x8data(q,mode,first);
@@ -1253,7 +1256,7 @@ function x8mount(root,q,first,m){
      2 Dec 2026 22:0x (James: buyers who sign up after paying were being sold to): an account whose email is still unconfirmed gets the
      same no-selling page, but with general wording, no panel name and the old journey card kept hidden (R2-signup-handoff F2:
      /my-journey matches by email, so nothing from the order is shown until the email is confirmed). */
-  if(mode==='results'&&m&&m.id){getJourney(m).then(j=>{const msUrl=m.customFields&&m.customFields['dashboard-url'];const purchased=!!(j&&(j.live_order||(j.reports&&j.reports.length)))||(!j&&!!msUrl);
+  if(mode==='results'&&m&&m.id){getJourney(m).then(j=>{const msUrl=m.customFields&&m.customFields['dashboard-url'];const purchased=x8bought(j)||(!j&&!!msUrl);
     const unc=m.verified===false;if(purchased&&window.__tv8===api)try{api.setBought(unc?'':x8panelOf(j),unc)}catch(e){console.error('tv results v8 bought',e)}}).catch(()=>{})}
   return api;
 }
@@ -1285,7 +1288,7 @@ async function init(){
     getJourney(m).then(j=>{
       // same fallback as the journey card: if the CRM lookup fails, a Memberstack dashboard-url means a report exists
       const msUrl=m&&m.customFields&&m.customFields['dashboard-url'];
-      const purchased=!!(j&&(j.live_order||(j.reports&&j.reports.length)))||(!j&&!!msUrl);
+      const purchased=(typeof x8bought==='function'?x8bought(j):!!(j&&(j.live_order||(j.reports&&j.reports.length))))||(!j&&!!msUrl);
       if(purchased){
         // purchasers never see the preview map: it gets mistaken for the report
         try{if(window.__tv8)window.__tv8.teardown();window.__tv8=null}catch(e){}root.style.display='none';document.querySelectorAll('.rbar').forEach(e=>e.style.display='none');
