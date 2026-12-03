@@ -1,4 +1,4 @@
-/* TrueVitals embedded checkout 1.1 (1 Dec 2026, #119; James: "super premium super high trust. mention stripe"; 1.1 white sheet).
+/* TrueVitals embedded checkout 1.2 (1 Dec 2026, #119; James: "super premium super high trust. mention stripe"; 1.1 white sheet; 1.2 3 Dec: reopens an unpaid form when the visitor comes back within 24 h).
    Shows Stripe Checkout inside the booking page instead of sending people to checkout.stripe.com.
    Loaded on /phlebotomy by clinic-map.js. The booking page's pay() calls TVPAY.go(order, fallback) and stops if it returns true.
    Switch: off for everyone unless ON below is true. One browser: ?tvpay=1 turns it on, ?tvpay=0 turns it off.
@@ -82,6 +82,16 @@
 
   var state = null, skipOnce = false;
 
+  // Carry on where you left off (3 Dec 2026, James: "absolutely that should happen"). Two of the first non-buyers opened the form,
+  // left the page within seconds and one came back to a reloaded booking page with the form gone. Every time the sheet opens, the
+  // order is kept for 24 hours; when that browser comes back to /phlebotomy and the order was not paid, the sheet opens again with a
+  // fresh Stripe session for the same order. Never after a deliberate close (X, Escape, Back) or a payment; at most 3 times per order.
+  var RKEY = 'tv_pay_resume', RMAX = 3, RAGE = 864e5;
+  var PAID = 'https://truevitals-stripe-webhook.james-smillie-8c6.workers.dev/session?session_id=';
+  function rGet() { try { var r = JSON.parse(localStorage.getItem(RKEY) || 'null'); return r && r.o && r.t && Date.now() - r.t < RAGE ? r : null; } catch (e) { return null; } }
+  function rSet(r) { try { localStorage.setItem(RKEY, JSON.stringify(r)); } catch (e) {} }
+  function rDrop() { try { localStorage.removeItem(RKEY); } catch (e) {} }
+
   function firmLink() {
     try { var f = JSON.parse(localStorage.getItem('tv_firm') || 'null'); if (f && f.code && f.pct > 0 && f.ts && Date.now() - f.ts < 7776e6) return f; } catch (e) {}
     return null;
@@ -109,6 +119,7 @@
     st.el.classList.remove('in');
     setTimeout(function () { if (st.el.parentNode) st.el.parentNode.removeChild(st.el); }, 200);
     try { if (st.focus && st.focus.focus) st.focus.focus(); } catch (e) {}
+    if (why === 'close' || why === 'back') rDrop();
     if (why) track({ step: why, panel: st.order.panel, method: st.order.method, secs: Math.round((Date.now() - st.t0) / 1000) });
   }
 
@@ -116,21 +127,23 @@
     if (!state || state.shown) return;
     var fb = state.fallback, o = state.order;
     track({ step: 'fallback', reason: reason, panel: o.panel, method: o.method });
+    rDrop(); // they go on to the normal payment link; that payment is not one this script can check
     close(null);
     // The page's fallback calls pay() again; let that one call through to the normal redirect.
     skipOnce = true;
     if (typeof fb === 'function') { try { fb(); } finally { skipOnce = false; } } else skipOnce = false;
   }
 
-  function go(order, fallback) {
+  function go(order, fallback, resumed) {
     if (!enabled || state || skipOnce) return false;
     order = order || {};
+    if (!TEST && !resumed) rSet({ o: { panel: order.panel, method: order.method, addons: order.addons || [], ref: order.ref, people: order.people }, t: Date.now(), n: 0 });
     if (!document.getElementById('tvpay-css')) { var c = document.createElement('style'); c.id = 'tvpay-css'; c.textContent = CSS; document.head.appendChild(c); }
     var el = document.createElement('div');
     el.id = 'tvpay';
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Secure payment');
     el.innerHTML = '<div class="tp-sheet"><div class="tp-grab" aria-hidden="true"></div>'
-      + '<div class="tp-head"><div><div class="tp-t">Secure payment</div><div class="tp-s">' + LOCK + 'Processed by <b>Stripe</b></div></div><button class="tp-x" type="button" aria-label="Close and go back">&times;</button></div>'
+      + '<div class="tp-head"><div><div class="tp-t">' + (resumed ? 'Carry on where you left off' : 'Secure payment') + '</div><div class="tp-s">' + LOCK + 'Processed by <b>Stripe</b></div></div><button class="tp-x" type="button" aria-label="Close and go back">&times;</button></div>'
       + '<div class="tp-body"><div class="tp-wait"><div class="tp-spin"></div>Opening secure payment&hellip;</div><div class="tp-mount" id="tvpay-mount"></div>'
       + '<div class="tp-after">'
       + '<div class="tp-row"><img src="' + MD + '" alt="" loading="lazy"><span>Your report is reviewed by our clinical team, overseen by our Medical Director, <b>Dr Wycliffe Mbagaya</b>.</span></div>'
@@ -174,6 +187,7 @@
             if (!j || !j.client_secret) throw new Error((j && j.error) || 'worker');
             try { sessionStorage.setItem('tv_pay_sid', j.id); localStorage.setItem('tv_pay_sid', j.id); } catch (e) {}
             me.sid = j.id;
+            if (!TEST) { var rr = rGet(); if (rr) { rr.sid = j.id; rSet(rr); } }
             return j.client_secret;
           });
       };
@@ -194,7 +208,31 @@
     return true;
   }
 
-  window.TVPAY = { on: enabled, go: go, close: function () { close('close'); }, version: '1.1' };
+  window.TVPAY = { on: enabled, go: go, close: function () { close('close'); }, version: '1.2' };
+
+  function resume() {
+    var r = rGet();
+    if (!r) { rDrop(); return; }
+    if (!r.sid || (r.n || 0) >= RMAX || !/\/phlebotomy\/?$/.test(location.pathname)) return;
+    var want = (location.search.match(/[?&]panel=([a-z]+)/) || [])[1];
+    if (want && want !== r.o.panel) return;
+    if (/[?&]tvpay=0/.test(location.search)) return;
+    // Paid already? The payment Worker only knows sessions that became orders. If the check fails, do nothing.
+    fetch(PAID + encodeURIComponent(r.sid), { credentials: 'omit' }).then(function (x) { return x.json(); }).then(function (j) {
+      if (!j || j.found !== false) { if (j && j.found) rDrop(); return; }
+      if (state) return;
+      var o = r.o, s = window.TV_SESSION; try { s = s || localStorage.getItem('tv_sid'); } catch (e) {}
+      var base = String(o.ref || '').replace(/(^|_)s-[^_]*$/, '');
+      o.ref = [base, s ? 's-' + s : ''].filter(Boolean).join('_').substring(0, 190) || undefined;
+      r.n = (r.n || 0) + 1; rSet(r);
+      track({ step: 'resume', panel: o.panel, method: o.method, mins: Math.round((Date.now() - r.t) / 6e4), n: r.n });
+      go(o, function () {}, true);
+    }).catch(function () {});
+  }
+  if (enabled && !TEST) {
+    var startResume = function () { setTimeout(resume, 700); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startResume); else startResume();
+  }
   if (TEST) {
     var openTest = function () { go({ panel: 'test', method: 'test' }, function () {}); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openTest); else openTest();
