@@ -23,6 +23,14 @@
   var LOGO_W = A + '/press/truevitals-logo-white.png', LOGO_D = A + '/press/truevitals-logo.png';
   var SITE = 'https://www.truevitals.co.uk/gifts';
   var XMAS = Date.parse('2026-12-25T07:00:00Z');
+  var GUIDES = [
+    ['/gift-for-a-man-who-wont-go-to-the-doctor', 'A gift for a man who won’t go to the doctor'],
+    ['/christmas-gift-for-dad-who-has-everything', 'What to get the dad who has everything'],
+    ['/christmas-gift-for-mum-who-has-everything', 'What to get the mum who has everything'],
+    ['/christmas-gifts-for-parents-over-60', 'Christmas gifts for parents over 60'],
+    ['/gifts-for-health-and-fitness-lovers-uk', 'Gifts for health and fitness lovers'],
+    ['/last-minute-christmas-gifts-uk', 'Last-minute gifts that don’t look it']
+  ];
   var SB = 'https://vhhwyzcnytenejtgrgzb.supabase.co/rest/v1/rpc/track_events', KEY = 'sb_publishable_OV2u3jH90Ncpsg3rwT18Ww_nyEOGlRi';
 
   var PANELS = {
@@ -245,6 +253,9 @@
       + faq('What if they don’t live near a clinic?', 'Advanced and Ultimate are drawn at one of our 103 partner clinics around the UK, and a nurse can visit them at home for £29 extra. Signature visits are at one of 62 Randox Health clinics.')
       + faq('Can I change my mind?', 'Yes. Until they’ve booked their appointment you can cancel for a full refund. Just reply to your gift email.')
       + faq('Who looks at the results?', 'Samples are analysed by a UKAS-accredited laboratory, and every report is reviewed by a clinician on our team before it is released. Our clinical standards are overseen by our Medical Director, Dr Wycliffe Mbagaya, a consultant in metabolic medicine.')
+      + '</div></div></section>'
+      + '<section class="tg-white tg-section" style="padding-top:0"><div class="tg-wrap"><h2 class="tg-h2">Gift ideas by who it’s for</h2><div class="tg-guides">'
+      + GUIDES.map(function (g) { return '<a href="' + g[0] + '">' + esc(g[1]) + '</a>'; }).join('')
       + '</div></div></section>'
       + '<section class="tg-dark tg-section tg-end"><div class="tg-wrap"><h2 class="tg-h2">Give the people you love more Christmases</h2><p class="tg-lede">Ready in two minutes. Opened on Christmas morning.</p><a class="tg-btn" href="#tg-choose">Choose their gift</a>'
       + '<form class="tg-redeem" id="tgRedeem" novalidate><label for="tgCode">Been given a TrueVitals gift card?</label><div><input id="tgCode" type="text" placeholder="TVG-XXXX-XXXX" autocomplete="off" autocapitalize="characters" maxlength="14"><button type="submit" class="tg-ghost">Open it</button></div><span class="tg-err" id="tgCodeErr"></span></form></div></section>';
