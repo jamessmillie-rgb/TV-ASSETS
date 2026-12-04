@@ -210,10 +210,10 @@
     var html = ''
       + '<section class="tg-dark tg-hero"><div class="tg-wrap"><div>'
       + '<h1>This Christmas, give them more Christmases.</h1>'
-      + '<p class="tg-sub">A TrueVitals blood test gift card. Up to 230 biomarkers and a clinician-reviewed report that shows them what to look after now, for all the years ahead. They book whenever they’re ready.</p>'
-      + '<div class="tg-ctas"><a class="tg-btn" href="#tg-choose">Choose their gift</a><span class="tg-from">From <b>£269</b><br>Emailed on Christmas morning, or printed to give in person</span></div>'
-      + '<div class="tg-trust"><span>UKAS-accredited laboratory</span><span>103 partner clinics</span><span>Results go only to them</span><span>Valid for 12 months</span></div>'
-      + '</div><div class="tg-figwrap">' + figSVG('tg-herofig hat-wait', 'A body map in a Santa hat, every system lit up like Christmas lights') + '</div></div></section>'
+      + '<p class="tg-sub">A blood test gift card for someone you want around for a long time. Up to 230 biomarkers, a report reviewed by a clinician, and they book whenever they’re ready.</p>'
+      + '<div class="tg-ctas"><a class="tg-btn" href="#tg-choose">Choose their gift card</a><span class="tg-from">From <b>£269</b><br>' + (Date.now() < XMAS ? 'Order up to Christmas morning and it arrives at 7am on the 25th.<br>Or print it to give in person.' : 'Emailed to them straight away, or printed to give in person.') + '</span></div>'
+      + '<div class="tg-trust"><span>UKAS-accredited laboratory</span><span>Results go only to them</span><span>Valid for 12 months</span></div>'
+      + '</div><div class="tg-figwrap tg-herovis">' + figSVG('tg-herofig hat-wait', 'A body map in a Santa hat, every system lit up like Christmas lights') + '<div class="tg-herocard">' + cardFront({ panel: 'ultimate', to_name: 'Mum', from_name: 'Tom', message: 'Happy Christmas, Mum. Here’s to many more. Love, Tom' }) + '</div></div></div></section>'
       + '<section class="tg-white tg-section" id="tg-choose"><div class="tg-wrap"><h2 class="tg-h2">Choose their gift</h2><p class="tg-lede">Every gift card includes the blood draw and a clinician-reviewed report in plain English. Print it to give on the day, or we’ll email it to them on Christmas morning.</p>'
       + '<div class="tg-cards">' + panelCards() + '</div></div></section>'
       + '<section class="tg-builder" id="tg-build" hidden><div class="tg-wrap"><h2 class="tg-h2">Make it theirs</h2><p class="tg-lede">Your card builds as you type. Choose how it arrives, then pay securely on this page.</p>'
@@ -249,7 +249,7 @@
       + '<section class="tg-dark tg-section tg-end"><div class="tg-wrap"><h2 class="tg-h2">Give the people you love more Christmases</h2><p class="tg-lede">Ready in two minutes. Opened on Christmas morning.</p><a class="tg-btn" href="#tg-choose">Choose their gift</a>'
       + '<form class="tg-redeem" id="tgRedeem" novalidate><label for="tgCode">Been given a TrueVitals gift card?</label><div><input id="tgCode" type="text" placeholder="TVG-XXXX-XXXX" autocomplete="off" autocapitalize="characters" maxlength="14"><button type="submit" class="tg-ghost">Open it</button></div><span class="tg-err" id="tgCodeErr"></span></form></div></section>';
     ROOT.innerHTML = html;
-    fillFigs().then(function () { litOnView($('.tg-herofig'), 150); $$('.tg-show svg.tg-fig').forEach(function (f) { litOnView(f, 90); }); });
+    fillFigs().then(function () { lightUp($('.tg-herocard svg.tg-fig'), 0); litOnView($('.tg-herofig'), 150); $$('.tg-show svg.tg-fig').forEach(function (f) { litOnView(f, 90); }); });
     $('#tgRedeem').addEventListener('submit', function (e) { e.preventDefault(); var c = $('#tgCode').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.indexOf('TVG') === 0) c = c.slice(3); if (c.length !== 8) { $('#tgCodeErr').textContent = 'Gift codes look like TVG-K7QP-M3XA.'; return; } location.href = SITE + '?g=TVG-' + c.slice(0, 4) + '-' + c.slice(4); });
     $$('[data-give]').forEach(function (b) { b.addEventListener('click', function () { openBuilder(b.getAttribute('data-give')); }); });
     wireBuilder();

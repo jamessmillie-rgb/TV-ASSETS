@@ -30,6 +30,9 @@ html.tvg-open .tvtr { display: none !important; }
 #tvgift .tg-hero .tg-from b { color: var(--text); }
 :is(#tvgift,#tvgift-print) .tg-figwrap { position: relative; height: min(600px, 62vw); display: flex; align-items: center; justify-content: center; }
 :is(#tvgift,#tvgift-print) .tg-figwrap svg { height: 100%; width: auto; overflow: visible; }
+#tvgift .tg-herovis { justify-content: flex-end; padding-right: 6%; }
+#tvgift .tg-herocard { position: absolute; left: 0; bottom: 5%; width: min(360px, 64%); transform: rotate(-5deg); transform-origin: 30% 80%; z-index: 2; }
+#tvgift .tg-herocard .tg-gc { border-color: rgba(255,255,255,.14); box-shadow: 0 34px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(0,0,0,.3); }
 #tvgift .tg-trust { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 13px; color: var(--muted); }
 #tvgift .tg-trust span::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); margin-right: 8px; vertical-align: middle; }
 
@@ -226,6 +229,8 @@ html.tvg-open .tvtr { display: none !important; }
   #tvgift .tg-hero .tg-wrap, #tvgift .tg-opened { grid-template-columns: 1fr; }
   #tvgift .tg-hero { padding: 40px 0 64px; }
   #tvgift .tg-hero .tg-figwrap { order: -1; height: 300px; margin-bottom: -6px; }
+  #tvgift .tg-hero .tg-herovis { height: 290px; padding-right: 6%; margin-bottom: 10px; }
+  #tvgift .tg-herocard { width: min(280px, 58%); bottom: 2%; left: 1%; }
   #tvgift .tg-opened .tg-figwrap { height: 300px; }
   #tvgift .tg-cards, #tvgift .tg-steps { grid-template-columns: 1fr; }
   #tvgift .tg-card.pick { order: -1; }
