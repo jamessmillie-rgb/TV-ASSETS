@@ -212,7 +212,7 @@
       + '<h1>This Christmas, give them more Christmases.</h1>'
       + '<p class="tg-sub">A blood test gift card for someone you want around for a long time. Up to 230 biomarkers, a report reviewed by a clinician, and they book whenever they’re ready.</p>'
       + '<div class="tg-ctas"><a class="tg-btn" href="#tg-choose">Choose their gift card</a><span class="tg-from">From <b>£269</b><br>' + (Date.now() < XMAS ? 'Order up to Christmas morning and it arrives at 7am on the 25th.<br>Or print it to give in person.' : 'Emailed to them straight away, or printed to give in person.') + '</span></div>'
-      + '<div class="tg-trust"><span>UKAS-accredited laboratory</span><span>Results go only to them</span><span>Valid for 12 months</span></div>'
+      + '<div class="tg-trust"><span>UKAS-accredited lab</span><span>Results go only to them</span><span>Valid 12 months</span></div>'
       + '</div><div class="tg-figwrap tg-herovis">' + figSVG('tg-herofig hat-wait', 'A body map in a Santa hat, every system lit up like Christmas lights') + '<div class="tg-herocard">' + cardFront({ panel: 'ultimate', to_name: 'Mum', from_name: 'Tom', message: 'Happy Christmas, Mum. Here’s to many more. Love, Tom' }) + '</div></div></div></section>'
       + '<section class="tg-white tg-section" id="tg-choose"><div class="tg-wrap"><h2 class="tg-h2">Choose their gift</h2><p class="tg-lede">Every gift card includes the blood draw and a clinician-reviewed report in plain English. Print it to give on the day, or we’ll email it to them on Christmas morning.</p>'
       + '<div class="tg-cards">' + panelCards() + '</div></div></section>'

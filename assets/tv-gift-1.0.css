@@ -33,7 +33,7 @@ html.tvg-open .tvtr { display: none !important; }
 #tvgift .tg-herovis { justify-content: flex-end; padding-right: 6%; }
 #tvgift .tg-herocard { position: absolute; left: 0; bottom: 5%; width: min(360px, 64%); transform: rotate(-5deg); transform-origin: 30% 80%; z-index: 2; }
 #tvgift .tg-herocard .tg-gc { border-color: rgba(255,255,255,.14); box-shadow: 0 34px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(0,0,0,.3); }
-#tvgift .tg-trust { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 13px; color: var(--muted); }
+#tvgift .tg-trust { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 13px; color: var(--muted); }
 #tvgift .tg-trust span::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); margin-right: 8px; vertical-align: middle; }
 
 /* body figure as fairy lights */
