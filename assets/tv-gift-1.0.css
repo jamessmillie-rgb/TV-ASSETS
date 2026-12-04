@@ -42,6 +42,11 @@ html.tvg-open .tvtr { display: none !important; }
 :is(#tvgift,#tvgift-print) .tg-fig .organ.lit { fill-opacity: .62; stroke-opacity: 1; filter: drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 16px var(--c)); }
 :is(#tvgift,#tvgift-print) .tg-fig.twinkle .organ.lit { animation: tgTwinkle 4.8s ease-in-out infinite; animation-delay: var(--d, 0s); }
 @keyframes tgTwinkle { 0%, 100% { fill-opacity: .62; } 50% { fill-opacity: .38; } }
+:is(#tvgift,#tvgift-print) .tg-fig .tg-hat { transition: transform .7s cubic-bezier(.3,1.5,.5,1), opacity .45s ease; }
+:is(#tvgift,#tvgift-print) .tg-fig.hat-wait .tg-hat { opacity: 0; transform: translateY(-26px); }
+:is(#tvgift,#tvgift-print) .tg-fig .tg-hat .hat-cone { filter: drop-shadow(0 0 4px rgba(255,80,100,.8)) drop-shadow(0 0 14px rgba(255,60,90,.45)); }
+:is(#tvgift,#tvgift-print) .tg-fig .tg-hat .hat-brim, :is(#tvgift,#tvgift-print) .tg-fig .tg-hat .hat-pom { filter: drop-shadow(0 0 4px rgba(255,255,255,.7)) drop-shadow(0 0 12px rgba(255,255,255,.3)); }
+@media (prefers-reduced-motion: reduce) { :is(#tvgift,#tvgift-print) .tg-fig .tg-hat { transition: none; } }
 @media (prefers-reduced-motion: reduce) { :is(#tvgift,#tvgift-print) .tg-fig .organ { transition: none; } :is(#tvgift,#tvgift-print) .tg-fig.twinkle .organ.lit { animation: none; } }
 
 /* ---------- gift choice ---------- */
@@ -288,3 +293,6 @@ html.tvg-open .tvtr { display: none !important; }
 #tvgift .tg-redeem input { flex: 1; min-height: 48px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--ink2); color: var(--text); font: inherit; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
 #tvgift .tg-redeem .tg-ghost { color: var(--text); }
 #tvgift .tg-redeem .tg-err { text-align: center; color: #ff8a7a; }
+#tvgift-print.ink .tg-gc .gc-fig .tg-hat * { filter: none !important; }
+#tvgift-print.ink .tg-gc .gc-fig .tg-hat .hat-brim { stroke: #dfe3e8; }
+#tvgift-print.ink .tg-gc .gc-fig .tg-hat .hat-pom { fill: #dfe3e8; }

@@ -34,7 +34,7 @@
     ultimate: { key: 'ultimate', name: 'Ultimate', full: 'TrueVitals Ultimate blood test', price: 399, markers: 140,
       short: '140 biomarkers and a clinician-reviewed report',
       line: '140 biomarkers, a clinician-reviewed report and a blood draw at one of our 103 partner clinics.',
-      forWho: 'The full picture for someone you want to look after properly.',
+      forWho: 'Everything that matters, for someone you want to look after properly.',
       points: ['Hormones, heart (incl. ApoB and Lp(a)), liver, kidneys, thyroid, vitamins, iron and inflammation', 'Biological age and TrueScore in their report', 'Blood draw at one of 103 partner clinics'] },
     signature: { key: 'signature', name: 'Signature', full: 'TrueVitals Signature blood test', price: 799, markers: 230,
       short: '230 biomarkers and a clinician-reviewed report',
@@ -72,22 +72,35 @@
 
   /* ---------- the body figure ---------- */
   var figReady = window.TVBodyFig ? Promise.resolve() : loadScript(A + '/assets/tv-bodyfig-1.0.js').catch(function () {});
-  function figSVG(cls, label) { return '<svg class="tg-fig ' + (cls || '') + '" viewBox="64 6 232 456" role="img" aria-label="' + esc(label || 'The TrueVitals body map lit up like Christmas lights') + '"></svg>'; }
+  function figSVG(cls, label) { return '<svg class="tg-fig ' + (cls || '') + '" viewBox="64 -36 232 498" role="img" aria-label="' + esc(label || 'The TrueVitals body map lit up like Christmas lights') + '"></svg>'; }
   function fillFigs(scope) {
     return figReady.then(function () {
       $$('svg.tg-fig', scope).forEach(function (svg) {
         if (svg.getAttribute('data-tvbf') || !window.TVBodyFig) return;
         window.TVBodyFig.fill(svg, { extras: true });
+        addHat(svg);
         LIGHTS.forEach(function (l, i) { $$('.organ[data-sys="' + l[0] + '"]', svg).forEach(function (o) { o.style.setProperty('--c', l[1]); o.style.setProperty('--d', (-(i * 0.7)) + 's'); }); });
       });
     });
+  }
+  /* a Santa hat on the figure (inline attributes so the phone picture keeps it) */
+  function addHat(svg) {
+    if (svg.querySelector('.tg-hat')) return;
+    var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'tg-hat');
+    g.innerHTML = '<g transform="rotate(-10 180 22)">'
+      + '<path class="hat-cone" d="M153 19 C154 -2 167 -22 190 -25 C209 -27 226 -17 234 -1 L225 3 C219 -6 212 -10 205 -6 C208 1 209 10 208 19 Z" fill="#e23a4f" stroke="#ff7b88" stroke-width="1.4" stroke-linejoin="round"/>'
+      + '<path d="M163 11 C167 -5 178 -16 193 -19" fill="none" stroke="#ffa3ad" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".5"/>'
+      + '<path class="hat-brim" d="M151 23 Q180 12 209 23" fill="none" stroke="#f4f6fb" stroke-width="13" stroke-linecap="round"/>'
+      + '<circle class="hat-pom" cx="231" cy="5" r="8" fill="#f4f6fb"/></g>';
+    svg.appendChild(g);
   }
   function lightUp(svg, gap, done) {
     if (!svg) return;
     var organs = [];
     LIGHTS.forEach(function (l) { $$('.organ[data-sys="' + l[0] + '"]', svg).forEach(function (o) { organs.push(o); }); });
-    if (reduce || !gap) { organs.forEach(function (o) { o.classList.add('lit'); }); if (done) done(); return; }
-    organs.forEach(function (o, i) { setTimeout(function () { o.classList.add('lit'); if (i === organs.length - 1) { setTimeout(function () { svg.classList.add('twinkle'); if (done) done(); }, 900); } }, 300 + i * gap); });
+    if (reduce || !gap) { organs.forEach(function (o) { o.classList.add('lit'); }); svg.classList.remove('hat-wait'); if (done) done(); return; }
+    organs.forEach(function (o, i) { setTimeout(function () { o.classList.add('lit'); if (i === organs.length - 1) { setTimeout(function () { svg.classList.add('twinkle'); svg.classList.remove('hat-wait'); if (done) done(); }, 900); } }, 300 + i * gap); });
   }
   function litOnView(svg, gap) {
     if (!svg) return;
@@ -160,7 +173,7 @@
       x.fillStyle = '#0b0e13'; x.fillRect(0, 0, 1080, 1350);
       var gr = x.createRadialGradient(760, 380, 20, 760, 380, 700); gr.addColorStop(0, 'rgba(255,207,110,.22)'); gr.addColorStop(.45, 'rgba(44,228,173,.08)'); gr.addColorStop(1, 'rgba(11,14,19,0)');
       x.fillStyle = gr; x.fillRect(0, 0, 1080, 1350);
-      if (r[1]) { x.save(); x.shadowColor = 'rgba(255,207,110,.55)'; x.shadowBlur = 40; var h = 760, w = h * 232 / 456; x.drawImage(r[1], 1080 - w - 70, 110, w, h); x.restore(); }
+      if (r[1]) { x.save(); x.shadowColor = 'rgba(255,207,110,.55)'; x.shadowBlur = 40; var h = 760, w = h * 232 / 498; x.drawImage(r[1], 1080 - w - 70, 110, w, h); x.restore(); }
       if (r[0]) x.drawImage(r[0], 90, 96, 300, 300 * r[0].height / r[0].width);
       x.fillStyle = '#f2f5f8'; x.font = '800 92px Montserrat, system-ui, sans-serif';
       var y = wrapText(x, g.to_name ? 'A gift for ' + g.to_name : 'A gift for you', 90, 930, 900, 98, 2);
@@ -196,12 +209,12 @@
   function renderShop() {
     var html = ''
       + '<section class="tg-dark tg-hero"><div class="tg-wrap"><div>'
-      + '<h1>This Christmas, give them the full picture.</h1>'
-      + '<p class="tg-sub">A TrueVitals blood test, wrapped and ready to open. Up to 230 biomarkers, a report reviewed by a clinician, and a clear view of how their body is really doing. They book whenever they’re ready.</p>'
-      + '<div class="tg-ctas"><a class="tg-btn" href="#tg-choose">Choose their gift</a><span class="tg-from">From <b>£269</b><br>Sent by email on Christmas morning, or printed to give in person</span></div>'
+      + '<h1>This Christmas, give them more Christmases.</h1>'
+      + '<p class="tg-sub">A TrueVitals blood test gift card. Up to 230 biomarkers and a clinician-reviewed report that shows them what to look after now, for all the years ahead. They book whenever they’re ready.</p>'
+      + '<div class="tg-ctas"><a class="tg-btn" href="#tg-choose">Choose their gift</a><span class="tg-from">From <b>£269</b><br>Emailed on Christmas morning, or printed to give in person</span></div>'
       + '<div class="tg-trust"><span>UKAS-accredited laboratory</span><span>103 partner clinics</span><span>Results go only to them</span><span>Valid for 12 months</span></div>'
-      + '</div><div class="tg-figwrap">' + figSVG('tg-herofig', 'A body map with every system lit up like Christmas lights') + '</div></div></section>'
-      + '<section class="tg-white tg-section" id="tg-choose"><div class="tg-wrap"><h2 class="tg-h2">Choose their gift</h2><p class="tg-lede">Every gift includes the blood draw, a clinician-reviewed report in plain English, and a card to give on the day.</p>'
+      + '</div><div class="tg-figwrap">' + figSVG('tg-herofig hat-wait', 'A body map in a Santa hat, every system lit up like Christmas lights') + '</div></div></section>'
+      + '<section class="tg-white tg-section" id="tg-choose"><div class="tg-wrap"><h2 class="tg-h2">Choose their gift</h2><p class="tg-lede">Every gift card includes the blood draw and a clinician-reviewed report in plain English. Print it to give on the day, or we’ll email it to them on Christmas morning.</p>'
       + '<div class="tg-cards">' + panelCards() + '</div></div></section>'
       + '<section class="tg-builder" id="tg-build" hidden><div class="tg-wrap"><h2 class="tg-h2">Make it theirs</h2><p class="tg-lede">Your card builds as you type. Choose how it arrives, then pay securely on this page.</p>'
       + '<div class="tg-build"><form class="tg-form" id="tgForm" novalidate>'
@@ -214,7 +227,7 @@
       + '<div class="tg-err" id="tgErr" role="alert"></div>'
       + '<div class="tg-pay"><button type="submit" class="tg-btn" id="tgPay">Continue to payment</button><p class="tg-small">Secure payment by Stripe: card, Apple Pay, Google Pay, Klarna or Clearpay. Until they book their appointment you can cancel for a full refund.</p></div>'
       + '</form><div class="tg-previewcol"><div id="tgPreview"></div><p class="tg-small">Their card. The back has a QR code they scan to open it.</p></div></div></div></section>'
-      + '<section class="tg-dark tg-section"><div class="tg-wrap"><h2 class="tg-h2">What they’ll unwrap</h2><p class="tg-lede">Not a voucher in an envelope. Their own page opens with your message, their body lights up, and everything is ready for them.</p>'
+      + '<section class="tg-dark tg-section"><div class="tg-wrap"><h2 class="tg-h2">What they’ll unwrap</h2><p class="tg-lede">A gift card that opens like a present: your message first, then their body lights up and everything is ready for them.</p>'
       + '<div class="tg-show"><div>' + cardFront({ panel: 'ultimate', to_name: 'Mum', from_name: 'Tom', message: 'Happy Christmas, Mum. I want you around for a very long time. Love, Tom' }) + '</div>'
       + '<div class="tg-phone" aria-label="Their gift page on a phone"><div class="ph-screen"><div class="ph-fig">' + figSVG('tg-phonefig', 'Body map lit up') + '</div><div class="ph-h">Mum, this one is all about you.</div><div class="ph-p">Tom has given you a TrueVitals Ultimate blood test.</div><div class="ph-q">I want you around for a very long time.</div><div class="ph-b">Start when you\u2019re ready</div></div></div></div>'
       + '<div class="tg-steps"><div class="tg-step"><div class="n">1</div><h3>They open it</h3><p>On Christmas morning by email, or by scanning the card you give them. Your message is the first thing they see.</p></div>'
@@ -233,8 +246,8 @@
       + faq('Can I change my mind?', 'Yes. Until they’ve booked their appointment you can cancel for a full refund. Just reply to your gift email.')
       + faq('Who looks at the results?', 'Samples are analysed by a UKAS-accredited laboratory, and every report is reviewed by a clinician on our team before it is released. Our clinical standards are overseen by our Medical Director, Dr Wycliffe Mbagaya, a consultant in metabolic medicine.')
       + '</div></div></section>'
-      + '<section class="tg-dark tg-section tg-end"><div class="tg-wrap"><h2 class="tg-h2">Give someone you love the full picture</h2><p class="tg-lede">Ready in two minutes. Opened on Christmas morning.</p><a class="tg-btn" href="#tg-choose">Choose their gift</a>'
-      + '<form class="tg-redeem" id="tgRedeem" novalidate><label for="tgCode">Been given a TrueVitals gift?</label><div><input id="tgCode" type="text" placeholder="TVG-XXXX-XXXX" autocomplete="off" autocapitalize="characters" maxlength="14"><button type="submit" class="tg-ghost">Open it</button></div><span class="tg-err" id="tgCodeErr"></span></form></div></section>';
+      + '<section class="tg-dark tg-section tg-end"><div class="tg-wrap"><h2 class="tg-h2">Give the people you love more Christmases</h2><p class="tg-lede">Ready in two minutes. Opened on Christmas morning.</p><a class="tg-btn" href="#tg-choose">Choose their gift</a>'
+      + '<form class="tg-redeem" id="tgRedeem" novalidate><label for="tgCode">Been given a TrueVitals gift card?</label><div><input id="tgCode" type="text" placeholder="TVG-XXXX-XXXX" autocomplete="off" autocapitalize="characters" maxlength="14"><button type="submit" class="tg-ghost">Open it</button></div><span class="tg-err" id="tgCodeErr"></span></form></div></section>';
     ROOT.innerHTML = html;
     fillFigs().then(function () { litOnView($('.tg-herofig'), 150); $$('.tg-show svg.tg-fig').forEach(function (f) { litOnView(f, 90); }); });
     $('#tgRedeem').addEventListener('submit', function (e) { e.preventDefault(); var c = $('#tgCode').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.indexOf('TVG') === 0) c = c.slice(3); if (c.length !== 8) { $('#tgCodeErr').textContent = 'Gift codes look like TVG-K7QP-M3XA.'; return; } location.href = SITE + '?g=TVG-' + c.slice(0, 4) + '-' + c.slice(4); });
@@ -300,7 +313,7 @@
     var P = PANELS[g.panel];
     closeSheet();
     var el = document.createElement('div'); el.id = 'tvgift-pay';
-    el.innerHTML = '<div class="gp-sheet" role="dialog" aria-modal="true" aria-label="Pay for the gift"><div class="gp-head"><div><div class="gp-t">' + esc(P.name) + ' gift for ' + esc(g.to_name) + ' · £' + P.price + '</div><div class="gp-s">Secure payment, processed by Stripe</div></div><button type="button" class="gp-x" aria-label="Close">&times;</button></div><div class="gp-body"><div class="gp-wait">Opening secure payment…</div><div id="tvgift-mount"></div></div></div>';
+    el.innerHTML = '<div class="gp-sheet" role="dialog" aria-modal="true" aria-label="Pay for the gift"><div class="gp-head"><div><div class="gp-t">' + esc(P.name) + ' gift card for ' + esc(g.to_name) + ' · £' + P.price + '</div><div class="gp-s">Secure payment, processed by Stripe</div></div><button type="button" class="gp-x" aria-label="Close">&times;</button></div><div class="gp-body"><div class="gp-wait">Opening secure payment…</div><div id="tvgift-mount"></div></div></div>';
     document.body.appendChild(el);
     document.documentElement.style.overflow = 'hidden';
     sheet = { el: el };
@@ -348,7 +361,7 @@
       : g.delivery === 'now' ? 'We’ve emailed it to ' + to + (g.recipient_email ? ' at ' + esc(g.recipient_email) : '') + '.'
       : 'Print the card or send the picture to ' + to + '’s phone whenever you like.';
     ROOT.innerHTML = '<section class="tg-dark tg-ready"><div class="tg-wrap">'
-      + '<h1>Your gift for ' + to + ' is ready.</h1>'
+      + '<h1>Your gift card for ' + to + ' is ready.</h1>'
       + '<p class="tg-sub">' + esc(P.full) + '. ' + when + ' We’ve also sent this card to your inbox.</p>'
       + '<div class="tg-pair"><div>' + cardFront(g, { twinkle: true }) + '</div><div>' + cardBack(g) + '</div></div>'
       + '<div class="tg-actions"><button type="button" class="tg-btn" id="tgPrint">Print the card</button><button type="button" class="tg-ghost" id="tgShare">Send to their phone</button><a class="tg-ghost" href="' + SITE + '?g=' + encodeURIComponent(g.code) + '&preview=1">Preview what they’ll see</a></div>'
