@@ -327,7 +327,7 @@
 (function () {
   if (!/^\/signature-phlebotomy\/?$/.test(location.pathname)) return;
   if (!window.TVPAY && !document.querySelector('script[data-tvpay]')) {
-    var s = document.createElement('script'); s.src = 'https://results.truevitals.co.uk/assets/tv-pay-1.0.js?v=7'; s.async = true; s.setAttribute('data-tvpay', '1'); document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = 'https://results.truevitals.co.uk/assets/tv-pay-1.0.js?v=8'; s.async = true; s.setAttribute('data-tvpay', '1'); document.head.appendChild(s);
   }
   var pass = false;
   window.addEventListener('click', function (e) {

@@ -21,7 +21,7 @@
   }
   // Signature on its own booking page (4 Dec 2026, James: "I thought signature was already on page like the others?"). Separate
   // switch so it can be tested on one browser (?tvpay=1) before it goes on for everyone; sig-book.js hands Pay presses here.
-  var SIG_ON = false;
+  var SIG_ON = true; // on for everyone 4 Dec 2026 ~22:00 (James: "Just do it. I trust u have done it right I cba testing"); set false to send Signature back to the payment link
   var MINE = mine();
   var enabled = ON || MINE;
   // One-off test (1 Dec 2026, James's £0 run): ?tvpaycs=<client secret of a session made by hand> opens that session in the
