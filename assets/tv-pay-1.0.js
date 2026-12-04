@@ -1,4 +1,4 @@
-/* TrueVitals embedded checkout 1.2 (1 Dec 2026, #119; James: "super premium super high trust. mention stripe"; 1.1 white sheet; 1.2 3 Dec: reopens an unpaid form when the visitor comes back within 24 h).
+/* TrueVitals embedded checkout 1.3 (1.3, 4 Dec 2026: Signature on /signature-phlebotomy behind SIG_ON, loaded there by sig-book.js) (1 Dec 2026, #119; James: "super premium super high trust. mention stripe"; 1.1 white sheet; 1.2 3 Dec: reopens an unpaid form when the visitor comes back within 24 h).
    Shows Stripe Checkout inside the booking page instead of sending people to checkout.stripe.com.
    Loaded on /phlebotomy by clinic-map.js. The booking page's pay() calls TVPAY.go(order, fallback) and stops if it returns true.
    Switch: off for everyone unless ON below is true. One browser: ?tvpay=1 turns it on, ?tvpay=0 turns it off.
@@ -19,7 +19,11 @@
       return localStorage.getItem('tvpay') === '1';
     } catch (e) { return false; }
   }
-  var enabled = ON || mine();
+  // Signature on its own booking page (4 Dec 2026, James: "I thought signature was already on page like the others?"). Separate
+  // switch so it can be tested on one browser (?tvpay=1) before it goes on for everyone; sig-book.js hands Pay presses here.
+  var SIG_ON = false;
+  var MINE = mine();
+  var enabled = ON || MINE;
   // One-off test (1 Dec 2026, James's £0 run): ?tvpaycs=<client secret of a session made by hand> opens that session in the
   // sheet on page load, skipping the Worker. A client secret only lets someone pay that one session. Removed from the address
   // bar straight away. Nothing is tracked for it.
@@ -137,6 +141,7 @@
   function go(order, fallback, resumed) {
     if (!enabled || state || skipOnce) return false;
     order = order || {};
+    if (order.panel === 'signature' && !(SIG_ON || MINE || TEST)) return false;
     if (!TEST && !resumed) rSet({ o: { panel: order.panel, method: order.method, addons: order.addons || [], ref: order.ref, people: order.people }, t: Date.now(), n: 0 });
     if (!document.getElementById('tvpay-css')) { var c = document.createElement('style'); c.id = 'tvpay-css'; c.textContent = CSS; document.head.appendChild(c); }
     var el = document.createElement('div');
@@ -208,12 +213,14 @@
     return true;
   }
 
-  window.TVPAY = { on: enabled, go: go, close: function () { close('close'); }, version: '1.2' };
+  window.TVPAY = { on: enabled, sig: SIG_ON || MINE, go: go, close: function () { close('close'); }, version: '1.3' };
 
   function resume() {
     var r = rGet();
     if (!r) { rDrop(); return; }
-    if (!r.sid || (r.n || 0) >= RMAX || !/\/phlebotomy\/?$/.test(location.pathname)) return;
+    // Ultimate/Advanced reopen on /phlebotomy, Signature on /signature-phlebotomy, never the other way round.
+    var onSig = /^\/signature-phlebotomy\/?$/.test(location.pathname), onBk = /^\/phlebotomy\/?$/.test(location.pathname);
+    if (!r.sid || (r.n || 0) >= RMAX || !(onSig ? r.o.panel === 'signature' : onBk && r.o.panel !== 'signature')) return;
     var want = (location.search.match(/[?&]panel=([a-z]+)/) || [])[1];
     if (want && want !== r.o.panel) return;
     if (/[?&]tvpay=0/.test(location.search)) return;

@@ -317,3 +317,29 @@
     ref: toRef, parseRef: fromRef, saved: saved
   };
 })();
+
+/* On-page payment for Signature (4 Dec 2026, James: "I thought signature was already on page like the others?").
+   On /signature-phlebotomy only: loads tv-pay (the same on-page Stripe form as the Ultimate/Advanced booking page) and hands a
+   one-person Pay press to it, so the payment opens on our page in pounds with Klarna and Clearpay. The old payment link always
+   converted the price to the visitor's own currency (a buyer on 4 Dec saw £799 in Kazakh tenge, card only). Groups and firm links
+   keep their own route (the page takes the href off those buttons). tv-pay decides whether Signature is on (SIG_ON, or ?tvpay=1
+   for one browser); if it is off, missing or fails, the press carries on to the payment link exactly as before. */
+(function () {
+  if (!/^\/signature-phlebotomy\/?$/.test(location.pathname)) return;
+  if (!window.TVPAY && !document.querySelector('script[data-tvpay]')) {
+    var s = document.createElement('script'); s.src = 'https://results.truevitals.co.uk/assets/tv-pay-1.0.js?v=7'; s.async = true; s.setAttribute('data-tvpay', '1'); document.head.appendChild(s);
+  }
+  var pass = false;
+  window.addEventListener('click', function (e) {
+    if (pass || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest && e.target.closest('a.bk-pay[href*="buy.stripe.com"]');
+    if (!a || !window.TVPAY || !window.TVPAY.sig) return;
+    var parts = [];
+    try { if (typeof window.TV_REF === 'function') { var r = window.TV_REF(); if (r) parts.push(r); } } catch (x) {}
+    var sid = window.TV_SESSION; try { sid = sid || localStorage.getItem('tv_sid'); } catch (x) {}
+    if (sid) parts.push('s-' + sid);
+    var ref = parts.join('_').substring(0, 190) || undefined;
+    var ok = window.TVPAY.go({ panel: 'signature', method: 'clinic', addons: [], ref: ref }, function () { pass = true; try { a.click(); } finally { pass = false; } });
+    if (ok) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+})();
