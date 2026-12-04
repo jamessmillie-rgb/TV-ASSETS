@@ -153,7 +153,8 @@
   }
   function makePicture(g, svg) {
     var P = PANELS[g.panel] || PANELS.ultimate;
-    return Promise.all([loadImg(LOGO_W), svg ? svgImage(svg) : Promise.resolve(null)]).then(function (r) {
+    var fonts = (document.fonts && document.fonts.load) ? Promise.all(['800 92px Montserrat', '500 34px Montserrat', '600 32px Montserrat'].map(function (f) { return document.fonts.load(f).catch(function () {}); })) : Promise.resolve();
+    return Promise.all([loadImg(LOGO_W), svg ? svgImage(svg) : Promise.resolve(null), fonts]).then(function (r) {
       var c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
       var x = c.getContext('2d');
       x.fillStyle = '#0b0e13'; x.fillRect(0, 0, 1080, 1350);
