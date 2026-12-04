@@ -523,7 +523,7 @@
   /* ---------- go ---------- */
   ROOT.classList.remove('tg-nojs');
   ROOT.setAttribute('data-tvpc-off', '1');
-  if (q.get('g')) renderOpen();
+  if (q.get('g')) { document.documentElement.classList.add('tvg-open'); renderOpen(); }
   else if (q.get('session_id') || q.get('card')) renderReady();
   else renderShop();
   qrReady.then(function () {});

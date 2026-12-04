@@ -1,6 +1,7 @@
 /* tv-gift-1.0.css (4 Dec 2026): /gifts — the Christmas gift shop, the buyer's gift card and the opening experience.
    Loaded by the /gifts page embed with tv-gift-1.0.js. Palette: ink #0b0e13, mint #2ce4ad, fairy-light gold #ffcf6e. */
 #tvub, #tvrs { display: none !important; }
+html.tvg-open .tvtr { display: none !important; }
 #tvgift { --ink: #0b0e13; --ink2: #141922; --line: #232a35; --text: #f2f5f8; --muted: #a3abb6; --mint: #2ce4ad; --gold: #ffcf6e; --paper: #ffffff; --soft: #f4f6f8; --dark: #0b0e13;
   font-family: Montserrat, system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
 #tvgift *, #tvgift *::before, #tvgift *::after { box-sizing: border-box; }
