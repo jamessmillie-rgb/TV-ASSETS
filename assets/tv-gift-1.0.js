@@ -166,7 +166,7 @@
   }
   function makePicture(g, svg) {
     var P = PANELS[g.panel] || PANELS.ultimate;
-    var fonts = (document.fonts && document.fonts.load) ? Promise.all(['560 92px "TV Fraunces"', '500 34px Montserrat', '600 32px Montserrat'].map(function (f) { return document.fonts.load(f).catch(function () {}); })) : Promise.resolve();
+    var fonts = (document.fonts && document.fonts.load) ? Promise.all(['800 92px "TV Inter Tight"', '500 34px Montserrat', '600 32px Montserrat'].map(function (f) { return document.fonts.load(f).catch(function () {}); })) : Promise.resolve();
     return Promise.all([loadImg(LOGO_W), svg ? svgImage(svg) : Promise.resolve(null), fonts]).then(function (r) {
       var c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
       var x = c.getContext('2d');
@@ -175,7 +175,7 @@
       x.fillStyle = gr; x.fillRect(0, 0, 1080, 1350);
       if (r[1]) { x.save(); x.shadowColor = 'rgba(255,207,110,.55)'; x.shadowBlur = 40; var h = 760, w = h * 232 / 498; x.drawImage(r[1], 1080 - w - 70, 110, w, h); x.restore(); }
       if (r[0]) x.drawImage(r[0], 90, 96, 300, 300 * r[0].height / r[0].width);
-      x.fillStyle = '#f2f5f8'; x.font = '560 96px "TV Fraunces", Georgia, serif';
+      x.fillStyle = '#f2f5f8'; x.font = '800 94px "TV Inter Tight", Montserrat, system-ui, sans-serif';
       var y = wrapText(x, g.to_name ? 'A gift for ' + g.to_name : 'A gift for you', 90, 930, 900, 98, 2);
       x.fillStyle = '#2ce4ad'; x.font = '800 40px Montserrat, system-ui, sans-serif'; x.fillText(P.full, 90, y + 22);
       y += 90;

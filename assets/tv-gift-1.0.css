@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
-@font-face { font-family: 'TV Fraunces'; font-style: normal; font-display: swap; font-weight: 100 900; src: url('fonts/fraunces-latin-full-normal.woff2') format('woff2-variations'), url('fonts/fraunces-latin-full-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: 'TV Fraunces'; font-style: italic; font-display: swap; font-weight: 100 900; src: url('fonts/fraunces-latin-full-italic.woff2') format('woff2-variations'), url('fonts/fraunces-latin-full-italic.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'TV Inter Tight'; font-style: normal; font-display: swap; font-weight: 100 900; src: url('fonts/inter-tight-latin-wght-normal.woff2') format('woff2-variations'), url('fonts/inter-tight-latin-wght-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 /* tv-gift-1.0.css (4 Dec 2026): /gifts — the Christmas gift shop, the buyer's gift card and the opening experience.
    Loaded by the /gifts page embed with tv-gift-1.0.js. Palette: ink #0b0e13, mint #2ce4ad, fairy-light gold #ffcf6e. */
 #tvub, #tvrs { display: none !important; }
@@ -304,13 +303,13 @@ html.tvg-open .tvtr { display: none !important; }
 #tvgift-print.ink .tg-gc .gc-fig .tg-hat .hat-brim { stroke: #dfe3e8; }
 #tvgift-print.ink .tg-gc .gc-fig .tg-hat .hat-pom { fill: #dfe3e8; }
 
-/* ---------- premium pass (4 Dec 14:4x): display serif for headings, foil-edged shimmering cards, hero card off the figure ---------- */
-:is(#tvgift,#tvgift-print) { --serif: 'TV Fraunces', Fraunces, Georgia, 'Times New Roman', serif; }
+/* ---------- premium pass (4 Dec 14:4x): bold display sans for headings (James: bold, modern, white on black), foil-edged shimmering cards, hero card off the figure ---------- */
+:is(#tvgift,#tvgift-print) { --display: 'TV Inter Tight', 'Inter Tight', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
 #tvgift .tg-hero h1, #tvgift .tg-h2, #tvgift .tg-ready h1, #tvgift .tg-wrapped h1, #tvgift .tg-opened h1, #tvgift .tg-flow h2, :is(#tvgift,#tvgift-print) .tg-gc .gc-for {
-  font-family: var(--serif); font-weight: 520; letter-spacing: -.022em; font-variation-settings: 'opsz' 144, 'SOFT' 40, 'WONK' 0; }
-#tvgift .tg-hero h1 { font-size: clamp(46px, 6.1vw, 88px); line-height: .98; max-width: 10.5ch; font-weight: 500; letter-spacing: -.018em; }
-#tvgift .tg-h2 { font-weight: 540; }
-:is(#tvgift,#tvgift-print) .tg-gc .gc-for { font-weight: 560; letter-spacing: -.02em; }
+  font-family: var(--display); font-weight: 800; letter-spacing: -.035em; }
+#tvgift .tg-hero h1 { font-size: clamp(46px, 6vw, 86px); line-height: .97; max-width: 11ch; font-weight: 800; letter-spacing: -.036em; }
+#tvgift .tg-h2 { font-weight: 800; }
+:is(#tvgift,#tvgift-print) .tg-gc .gc-for { font-weight: 800; letter-spacing: -.035em; }
 #tvgift .tg-gc { border: 1px solid transparent; background: linear-gradient(160deg, #161c27 0%, #0b0e13 62%) padding-box, linear-gradient(125deg, #ffe9ad 0%, #b8862f 26%, #fff4cf 50%, #a8772a 74%, #ffdc8f 100%) border-box; }
 #tvgift .tg-gc::after { content: ''; position: absolute; top: -30%; bottom: -30%; left: -80%; width: 70%; z-index: 3; pointer-events: none;
   background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,236,190,.10) 35%, rgba(255,255,255,.30) 50%, rgba(255,236,190,.10) 65%, rgba(255,255,255,0) 100%);
@@ -325,4 +324,4 @@ html.tvg-open .tvtr { display: none !important; }
   #tvgift .tg-herocard { left: 0; bottom: 4%; width: min(250px, 50%); }
 }
 @media (prefers-reduced-motion: reduce) { #tvgift .tg-gc::after, #tvgift .tg-herocard .tg-gc { animation: none; } #tvgift .tg-gc::after { display: none; } }
-#tvgift .tg-phone .ph-h { font-family: var(--serif); font-weight: 560; letter-spacing: -.015em; font-variation-settings: 'opsz' 72, 'SOFT' 40, 'WONK' 0; }
+#tvgift .tg-phone .ph-h { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; }
