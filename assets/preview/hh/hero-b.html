@@ -52,3 +52,14 @@
     </div>
   </div>
 </section>
+<script>
+(function(){
+  /* the scroll story's "Scroll to see how it works" cue: only when the story is near, never over this first screen */
+  var host=null,tick=false,st=null;
+  function find(){if(host)return host;var a=document.querySelectorAll('div,section');for(var i=0;i<a.length;i++){var s=a[i].shadowRoot;if(s&&s.getElementById&&s.getElementById('scue')){host=a[i];break}}return host}
+  function upd(){tick=false;var h=find();if(!h)return;if(!st){st=document.createElement('style');st.textContent='.scue{visibility:hidden!important}'}var far=h.getBoundingClientRect().top>window.innerHeight;if(far&&!st.isConnected)h.shadowRoot.appendChild(st);else if(!far&&st.isConnected)st.remove()}
+  function req(){if(!tick){tick=true;(window.requestAnimationFrame||setTimeout)(upd)}}
+  window.addEventListener('scroll',req,{passive:true});
+  var n=0,iv=setInterval(function(){upd();if(find()||++n>40)clearInterval(iv)},250);
+})();
+</script>
