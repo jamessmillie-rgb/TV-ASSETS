@@ -84,7 +84,7 @@ const ART={rings:'<svg viewBox="0 0 300 300" fill="none" stroke="C" stroke-width
  pen:'<svg viewBox="0 0 300 300" fill="none" stroke="C" stroke-width="1.5"><path d="M60 240L200 100l30 30L90 270l-40 10z" opacity=".7"/><path d="M60 120h80M60 150h60M60 180h40" opacity=".35"/></svg>'};
 let idx=0, order=[];
 function visible(){return Q.filter(q=>!q.cond||q.cond())}
-function startQuiz(){document.getElementById('intro').style.display='none';document.getElementById('quiz').classList.add('on');idx=0;render();window.scrollTo(0,0)}
+function startQuiz(){pageAt=Date.now();document.getElementById('intro').style.display='none';document.getElementById('quiz').classList.add('on');idx=0;render();window.scrollTo(0,0)}
 function render(){
   order=visible(); const q=order[idx]; const host=document.getElementById('qhost'); host.innerHTML='';const T=THEME[q.sec]||THEME['Goals'];document.documentElement.style.setProperty('--sec',T.c);
   document.getElementById('prog').style.width=((idx)/(order.length-1)*100)+'%';
@@ -118,8 +118,9 @@ function render(){
   // bind
   if(q.type==='single'||q.type==='multi'){
     el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+      if(Date.now()-pageAt<350)return; // a second tap of Continue landing on the next page's answers
       const v=b.dataset.v;
-      if(q.type==='single'){ A[q.key]=v==='__none'?'__none':v; const o=q.opts.find(x=>Array.isArray(x)&&x[0]===v); if(o){const [k,val]=o[1].split(':');A[k]=val} const at=idx; render(); setTimeout(()=>{if(idx===at&&!finished)go(1)},180); }
+      if(q.type==='single'){ A[q.key]=v==='__none'?'__none':v; const o=q.opts.find(x=>Array.isArray(x)&&x[0]===v); if(o){const [k,val]=o[1].split(':');A[k]=val} render(); /* 5 Dec 2026 (James): no auto-jump; tap the answer, then Continue */ }
       else {
         if(v==='__none'){A[q.key]='__none';render();return}
         let cur=Array.isArray(A[q.key])?A[q.key].slice():[];
@@ -128,7 +129,7 @@ function render(){
       }
     });
   }
-  el.querySelectorAll('.gchip').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;const row=(q.rows||[]).find(r=>r.key===k);if(row&&row.multi){if(v==='__none'){A[k]='__none'}else{let c=Array.isArray(A[k])?A[k].slice():[];const adding=!c.includes(v);c=adding?c.concat(v):c.filter(x=>x!==v);if(adding&&EXCL[v])c=c.filter(x=>!EXCL[v].includes(x));A[k]=c}}else{A[k]=v}
+  el.querySelectorAll('.gchip').forEach(b=>b.onclick=()=>{if(Date.now()-pageAt<350)return;const k=b.dataset.k,v=b.dataset.v;const row=(q.rows||[]).find(r=>r.key===k);if(row&&row.multi){if(v==='__none'){A[k]='__none'}else{let c=Array.isArray(A[k])?A[k].slice():[];const adding=!c.includes(v);c=adding?c.concat(v):c.filter(x=>x!==v);if(adding&&EXCL[v])c=c.filter(x=>!EXCL[v].includes(x));A[k]=c}}else{A[k]=v}
     // contraception that cannot go with the pregnancy answer is cleared, and the other way round
     if(k==='pregnancyStatus'&&PREG_EXCL[v]&&Array.isArray(A.hormonalMeds)){A.hormonalMeds=A.hormonalMeds.filter(x=>!PREG_EXCL[v].includes(x));if(!A.hormonalMeds.length)A.hormonalMeds=undefined}
     if(k==='hormonalMeds'&&v!=='__none'&&A.pregnancyStatus&&(PREG_EXCL[A.pregnancyStatus]||[]).includes(v))A.pregnancyStatus='None of these';
@@ -148,7 +149,8 @@ function collect(){
   return true;
 }
 let finished=false;
-function go(d){ if(finished)return; order=visible(); if(idx>=order.length)return; if(d>0&&!collect())return; idx+=d; if(idx<0)idx=0; if(idx>=order.length){finished=true;finish();return} render(); }
+let pageAt=0; // when the page last changed (5 Dec 2026): taps in the first moment after a page change are ignored
+function go(d){ if(finished)return; if(d>0&&Date.now()-pageAt<450)return; order=visible(); if(idx>=order.length)return; if(d>0&&!collect())return; idx+=d; pageAt=Date.now(); if(idx<0)idx=0; if(idx>=order.length){finished=true;finish();return} render(); }
 function skipQ(){const q=order[idx];if(q.rows)q.rows.forEach(r=>A[r.key]=undefined);else A[q.key]=undefined;if(q.follow)A[q.follow.key]=undefined;go(1)}
 function finish(){
   const out={quiz_version:"v2"};
@@ -167,7 +169,11 @@ function finish(){
      because their report needs their quiz on file. */
   function guestTo(){let buyer=false;try{buyer=sessionStorage.getItem('tv_quiz_buyer')==='1'||/\/thank-you/.test(document.referrer||'');
       for(let i=0;!buyer&&i<localStorage.length;i++){if(/^tv_fb_purchase_/.test(localStorage.key(i)||''))buyer=true}}catch(e){}
-    return buyer?'/join?redirect=/dashboard':'/quiz-results'}
+    /* 5 Dec 2026 (James: "Put the account step back but take off email verification"): everyone signed out creates the account first
+       again (/join). /verification sends a new sign-up straight on to /quiz-results without waiting for the email to be confirmed
+       (published 2 Dec), so nobody has to verify to see their results. The results page keeps its Save card for anyone who arrives
+       signed out with answers. */
+    return '/join?redirect=/dashboard'}
   function save(){
     try{
       const t=setInterval(()=>{
