@@ -1,0 +1,23 @@
+/* /compare-panels premium sections (5 Dec 2026): coverage ladder with Apex + type fixes against compare.css. Plain link, no SRI. */
+.tvx .tvxh{display:grid;gap:40px;align-items:center}
+.tvxl{list-style:none;display:grid;gap:18px;padding:26px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),#0b1011;border:1px solid rgba(255,255,255,.09);box-shadow:0 30px 80px -40px rgba(44,228,173,.35)}
+.tvxl-r{padding-bottom:6px;display:grid;grid-template-columns:minmax(0,1fr) 56px;grid-template-areas:"t n" "b n";column-gap:16px;row-gap:8px;align-items:center}
+.tvxl-t{grid-area:t;display:flex;align-items:baseline;gap:10px;font-size:15px;color:rgba(255,255,255,.7)}
+.tvxl-t b{color:#fff;font-size:16px}.tvxl-t em{font-style:normal;font-size:11.5px;font-weight:700;color:#04110c;background:var(--teal,#2ce4ad);border-radius:999px;padding:3px 9px}.tvxl-t span{margin-left:auto}
+.tvxl-bar{grid-area:b;display:flex;height:10px;border-radius:999px;background:rgba(255,255,255,.07)}
+.tvxl-bar>i:first-child{border-radius:999px 0 0 999px}.tvxl-bar>i:last-child{border-radius:0 999px 999px 0}.tvxl-bar>i:only-child{border-radius:999px}
+.tvxl-base{display:block;height:100%;background:rgba(255,255,255,.28)}
+.tvxl-add{position:relative;display:block;height:100%;background:var(--teal,#2ce4ad)}
+.tvxl-add span{position:absolute;right:0;top:15px;font-size:12px;font-weight:700;color:var(--teal,#2ce4ad);font-style:normal;white-space:nowrap}
+.tvxl-r.s .tvxl-add{background:#c9a45c}.tvxl-r.s .tvxl-add span{color:#c9a45c}
+.tvxl-r.x .tvxl-add{background:#b794f6}.tvxl-r.x .tvxl-add span{color:#b794f6}
+.tvxl-n{grid-area:n;text-align:right;font-size:28px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.tvx p.tvxl-cap{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.55)}
+@media(min-width:900px){.tvx .tvxh{grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:72px}}
+/* the compare page styles every .cp p (margin 0, inherited size): put the premium sizes back */
+.tvx p.tvx-lead{margin-top:16px;font-size:clamp(16px,1.35vw,19px);line-height:1.5}
+.tvx p.tvx-small{font-size:13px;line-height:1.45}
+.tvx p.tvx-pc-t{margin-top:6px;font-size:14.5px;line-height:1.45}
+.tvx p.tvx-pc-p{margin-top:16px}
+.tvx p.tvx-pc-m{margin-top:8px;font-size:13.5px}
+.tvx p.tvx-small a{color:var(--tx);font-weight:700;border-bottom:2px solid var(--teal);white-space:nowrap}
