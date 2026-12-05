@@ -1,0 +1,170 @@
+<link rel="preload" href="https://results.truevitals.co.uk/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap');
+@font-face{font-family:'TV Inter Tight';src:url('https://results.truevitals.co.uk/assets/fonts/inter-tight-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+.tvh *{box-sizing:border-box;margin:0;padding:0}
+.tvh{--ink:#040506;--teal:#2ce4ad;--sub:#a9b2ba;--fine:#8b949c;--line:rgba(255,255,255,.09);background:var(--ink);color:#fff;font-family:'Montserrat',sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.tvh a{color:inherit;text-decoration:none}
+.tvh-in{max-width:1240px;margin:0 auto;padding:20px 24px 40px}
+.tvh-h1{font-family:'TV Inter Tight','Inter Tight',sans-serif;font-weight:800;font-size:clamp(30px,8.7vw,40px);line-height:1.06;letter-spacing:-.03em}
+.tvh-h1 span{display:block;white-space:nowrap}
+.tvh-h1 span:first-child{color:var(--teal)}
+.tvh-sub{margin-top:12px;font-weight:500;font-size:15px;line-height:22px;color:var(--sub);max-width:520px}
+.tvh-act{margin-top:20px;max-width:420px}
+.tvh-buy{display:flex;flex-direction:column;align-items:center;justify-content:center;height:60px;border-radius:100px;background:var(--teal);color:var(--ink)!important;text-align:center;transition:background .2s,box-shadow .2s}
+.tvh-buy b{font-weight:800;font-size:14px;letter-spacing:.07em;text-transform:uppercase;line-height:1.2}
+.tvh-buy small{font-weight:600;font-size:12.5px;opacity:.75;margin-top:3px;line-height:1.2}
+.tvh-buy:hover{background:#24d4a0;box-shadow:0 10px 32px rgba(44,228,173,.25)}
+.tvh-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tvh-two a{display:flex;align-items:center;justify-content:center;height:44px;border-radius:100px;border:1.5px solid rgba(255,255,255,.22);font-weight:700;font-size:13.5px;transition:border-color .2s,color .2s}
+.tvh-two a:hover{border-color:var(--teal);color:var(--teal)}
+.tvh a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.tvh-g{margin-top:16px;font-weight:500;font-size:13.5px;line-height:19px;color:#c7cdd4;max-width:520px}
+.tvh-g b{color:#fff;font-weight:700}
+.tvh-card{display:block;margin-top:24px;background:#0b0d10;border:1px solid var(--line);border-radius:20px;padding:16px;transition:border-color .2s}
+.tvh-card:hover{border-color:rgba(44,228,173,.35)}
+.tvh-ch{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tvh-ch em{font-style:normal;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--teal)}
+.tvh-ch span{font-weight:600;font-size:12.5px;color:var(--sub);white-space:nowrap}
+.tvh-ct{margin-top:6px;font-family:'TV Inter Tight','Inter Tight',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.tvh-cb{display:grid;grid-template-columns:128px 1fr;gap:16px;align-items:center;margin-top:12px}
+.tvh-fig{width:100%;height:auto;aspect-ratio:232/456;display:block}
+.tvh-sys{list-style:none;display:grid;gap:12px}
+.tvh-sys li{display:grid;grid-template-columns:10px 1fr;column-gap:9px;align-items:baseline}
+.tvh-sys i{width:8px;height:8px;border-radius:50%;background:var(--c);transform:translateY(-1px)}
+.tvh-sys b{font-weight:700;font-size:13.5px;line-height:1.25}
+.tvh-sys small{grid-column:2;font-size:12.5px;color:var(--sub);line-height:1.3}
+.tvh-cf{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--fine)}
+.tvh-md{display:flex;align-items:center;gap:12px;margin-top:22px}
+.tvh-md img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--ink),0 0 0 3.5px var(--teal);flex:none}
+.tvh-md p{font-size:13.5px;line-height:1.45;color:#dfe4e8}
+.tvh-md small{display:block;font-size:12.5px;color:var(--fine);margin-top:2px}
+.tvh-tp{display:none}
+.tvh-deep{margin-top:34px}
+.tvh-deep h2{font-family:'TV Inter Tight','Inter Tight',sans-serif;font-weight:800;font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.tvh-rows{margin-top:14px;display:grid}
+.tvh-row{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:3px;padding:14px 0;border-top:1px solid var(--line);align-items:baseline}
+.tvh-row:last-child{border-bottom:1px solid var(--line)}
+.tvh-row b{font-family:'TV Inter Tight','Inter Tight',sans-serif;font-weight:800;font-size:18px}
+.tvh-row b em{font-style:normal;font-family:'Montserrat',sans-serif;font-weight:800;font-size:10px;letter-spacing:.12em;color:var(--teal);margin-left:8px;vertical-align:2px}
+.tvh-row strong{font-weight:700;font-size:15px;justify-self:end}
+.tvh-row small{grid-column:1/-1;font-size:13px;color:var(--sub)}
+.tvh-row u{grid-column:1/-1;display:block;height:2px;border-radius:2px;background:rgba(255,255,255,.08);text-decoration:none;margin-top:6px;overflow:hidden}
+.tvh-row u:after{content:'';display:block;height:100%;width:var(--w);background:var(--teal);border-radius:2px}
+.tvh-row:hover b{color:var(--teal)}
+.tvh-fine{margin-top:14px;font-size:12.5px;line-height:1.55;color:var(--fine)}
+/* body figure: the report's own colours (the live /our-report example, second state) */
+.tvh-fig{--red:#ff5a5f;--orange:#ff9a4d;--amber:#e8c15a;--lime:#b6e05a;--green:#2ce4ad;--k2:var(--orange);--k3:var(--amber);--k4:var(--lime);--k5:var(--green)}
+.tvh-fig .organ{stroke:var(--c,#74747e);fill:var(--c,#74747e);fill-opacity:var(--o,.08);stroke-opacity:var(--so,.35);stroke-width:1.4;transition:fill .5s,stroke .5s,fill-opacity .5s,stroke-opacity .5s}
+.tvh-fig .organ .detail{stroke:#08080a;fill:none;stroke-width:1.2;stroke-opacity:.8}.tvh-fig .organ .detail2{fill:none;stroke-width:1.2;stroke-opacity:.6}.tvh-fig .organ .thick{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.tvh-fig .organ .thin{fill:none;stroke-width:1.2}
+.tvh-fig .organ .fat{opacity:.7}.tvh-fig .organ .lob{fill-opacity:.05;stroke-opacity:.45;stroke-width:1}
+.tvh-fig .organ[data-sys]{--so:1;--o:.32}
+.tvh-fig .organ[data-sys=lungs]{--so:.35;--o:.08}
+.tvh-fig .organ[data-sys=thyroid],.tvh-fig .organ[data-sys=urinary],.tvh-fig .organ[data-sys=prostate]{--c:var(--k5);--o:.16}
+.tvh-fig .organ[data-sys=hormones],.tvh-fig .organ[data-sys=kidneys]{--c:var(--k3);--o:.32}
+.tvh-fig .organ[data-sys=heart],.tvh-fig .organ[data-sys=immune]{--c:var(--k2);--o:.55}
+.tvh-fig .organ[data-sys=metabolic],.tvh-fig .organ[data-sys=gut]{--c:var(--k3)}
+.tvh-fig .organ[data-sys=liver],.tvh-fig .organ[data-sys=bone],.tvh-fig .organ[data-sys=vitamins]{--c:var(--k4)}
+.tvh-fig .organ[data-sys=nutrients],.tvh-fig .organ[data-sys=brain],.tvh-fig .organ[data-sys=screening]{--c:var(--k4)}
+.tvh-fig.pre .organ{stroke:#74747e;fill:#74747e;fill-opacity:.08;stroke-opacity:.35}
+@media (max-width:370px){.tvh-in{padding-left:20px;padding-right:20px}}
+@media (min-width:900px){
+.tvh-in{padding:72px 32px 56px;display:grid;grid-template-columns:600px 520px;column-gap:48px;justify-content:center;align-items:center}
+.tvh-l{grid-column:1;grid-row:1}
+.tvh-card{grid-column:2;grid-row:1;margin-top:0;padding:24px}
+.tvh-cb{grid-template-columns:230px 1fr;gap:28px}
+.tvh-ct{font-size:22px}
+.tvh-sys b{font-size:15px}.tvh-sys small{font-size:13.5px}
+.tvh-h1{font-size:64px;line-height:1.04}
+.tvh-sub{font-size:18px;line-height:28px;margin-top:20px}
+.tvh-act{margin-top:30px;max-width:380px}
+.tvh-two{gap:12px;margin-top:12px}.tvh-two a{height:48px;font-size:14px}
+.tvh-g{font-size:15px;line-height:23px;margin-top:22px}
+.tvh-md{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.tvh-tp{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13px;font-weight:600;color:#dfe4e8}
+.tvh-tp img{height:22px;width:auto}
+.tvh-deep{grid-column:1/-1;grid-row:2;margin-top:56px}
+.tvh-deep h2{font-size:28px}
+.tvh-rows{grid-template-columns:repeat(4,1fr);column-gap:28px}
+.tvh-row,.tvh-row:last-child{border-bottom:1px solid var(--line)}
+.tvh-fine{grid-column:1/-1;grid-row:3}
+}
+@media (min-width:900px) and (max-width:1199px){.tvh-in{grid-template-columns:minmax(0,1fr) minmax(0,440px)}.tvh-h1{font-size:52px}.tvh-cb{grid-template-columns:170px 1fr}}
+@media (prefers-reduced-motion:reduce){.tvh-fig .organ{transition:none}}
+</style>
+
+<section class="tvh" id="tvHero" aria-labelledby="tvhH">
+<div class="tvh-in">
+  <div class="tvh-l">
+    <h1 class="tvh-h1" id="tvhH"><span>140 biomarkers.</span><span>One blood test.</span><span>Explained for you.</span></h1>
+    <p class="tvh-sub">An AI model reads every result with your answers. A clinician approves every report.</p>
+    <div class="tvh-act">
+      <a class="tvh-buy" href="/ultimate-panel"><b>See Ultimate · £399</b><small>Our most chosen panel · clinic draw included</small></a>
+      <div class="tvh-two"><a href="/panels">Compare panels</a><a href="/quiz">3-minute quiz</a></div>
+    </div>
+    <p class="tvh-g"><b>No findings, no fee.</b> On Ultimate, Signature and Apex: if every marker is within our optimal ranges, we refund the panel price in full.</p>
+    <a class="tvh-md" href="/medical-director"><img src="https://cdn.prod.website-files.com/6825a8869d9afdbdbc4d8881/6b0d6e9adefbd4a4bf6491bc_dr-wycliffe-mbagaya-square.jpg" alt="Dr Wycliffe Mbagaya" width="44" height="44" loading="lazy"><p>TrueVitals' clinical standards are overseen by our Medical Director, Dr Wycliffe Mbagaya.<small>Consultant in Metabolic Medicine</small></p></a>
+    <a class="tvh-tp" href="https://uk.trustpilot.com/review/truevitals.co.uk" target="_blank" rel="noopener"><img src="https://cdn.trustpilot.net/brand-assets/4.3.0/logo-white.svg" alt="Trustpilot" width="90" height="22" loading="lazy">Rated Excellent</a>
+  </div>
+
+  <a class="tvh-card" href="/our-report" aria-label="See a full example report">
+    <div class="tvh-ch"><em>EXAMPLE REPORT</em><span>See the full report ›</span></div>
+    <p class="tvh-ct">Where your results land</p>
+    <div class="tvh-cb">
+      <svg class="tvh-fig" id="tvhFig" viewBox="64 6 232 456" role="img" aria-label="Body map from an example report: thyroid optimal, heart and vessels needs attention, liver mostly good, kidneys and hormones room to improve"><defs><linearGradient id="tvhfg" gradientUnits="userSpaceOnUse" x1="0" y1="400.4" x2="0" y2="452.5"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="tvhfm" maskUnits="userSpaceOnUse" x="20" y="0" width="320" height="480"><rect x="20" y="0" width="320" height="480" fill="url(#tvhfg)"/></mask></defs><g fill="none" stroke="rgba(255,255,255,.32)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M 180 9 C 174.9 9 168.8 9.4 164.7 11 C 160.5 12.6 157.2 15.3 155 18.7 C 152.8 22.1 152.2 27.3 151.6 31.6 C 151.1 35.9 151.5 40.2 151.8 44.5 C 152.1 48.8 152.6 53.2 153.4 57.4 C 154.2 61.5 155.5 66.3 156.6 69.5 C 157.7 72.7 158.5 74.5 159.8 76.7 C 161.2 79 162.7 81.2 164.7 83.2 C 166.7 85.1 169.4 87.4 171.9 88.4 C 174.5 89.5 177.3 89.6 180 89.6 C 182.7 89.6 185.5 89.5 188.1 88.4 C 190.6 87.4 193.3 85.1 195.3 83.2 C 197.3 81.2 198.8 79 200.2 76.7 C 201.5 74.5 202.3 72.7 203.4 69.5 C 204.5 66.3 205.8 61.5 206.6 57.4 C 207.4 53.2 207.9 48.8 208.2 44.5 C 208.5 40.2 208.9 35.9 208.4 31.6 C 207.8 27.3 207.2 22.1 205 18.7 C 202.8 15.3 199.5 12.6 195.3 11 C 191.2 9.4 185.1 9 180 9 Z"/><path d="M 159.8 76.7 C 159.9 78.2 160.3 83 160.3 85.6 C 160.3 88.2 160.5 89.9 159.8 92.1 C 159.2 94.2 158.6 96.6 156.6 98.5 C 154.6 100.4 151.4 101.8 147.7 103.3 C 144.1 104.8 139.1 106.1 134.8 107.5 C 130.5 109 125.9 110.5 121.9 111.8 C 117.9 113.2 114.1 114.4 110.8 115.6 C 107.5 116.8 104.7 117.2 102.1 119 C 99.5 120.9 96.9 123.7 95.2 126.7 C 93.6 129.8 92.9 133.5 92.5 137.6 C 92 141.6 92.2 146.4 92.6 151 C 92.9 155.6 94 160.3 94.5 165.4 C 95 170.4 95.3 174.5 95.3 181.4 C 95.4 188.3 95 198.5 95 206.6 C 94.9 214.7 95.1 223.5 95.2 230.1 C 95.2 236.8 95.6 242 95.3 246.5 C 95.1 251 94 253.2 93.6 257.4 C 93.2 261.6 92.9 266.2 92.9 271.6 C 92.9 277.1 93.5 283.7 93.8 290.1 C 94.1 296.6 94.5 304.2 94.8 310.4 C 95 316.5 95.2 323.3 95.2 327.2 C 95.3 331.1 95.4 331.7 95.1 333.7 C 94.9 335.8 94.4 337.5 93.7 339.6 C 93 341.7 92.1 343.8 91.2 346.2 C 90.3 348.7 89.1 351.8 88.3 354.6 C 87.5 357.4 86.8 360.1 86.4 362.9 C 85.9 365.7 85.6 368.9 85.5 371.3 C 85.4 373.8 85.5 376.1 85.9 377.6 C 86.3 379.2 87.1 380.3 87.8 380.6 C 88.5 380.9 89.6 380.7 90.2 379.5 C 90.7 378.3 90.9 375.4 91.2 373.1 C 91.4 370.8 91.5 367.6 91.6 365.6 C 91.7 363.6 91.9 361 91.9 361 C 91.9 361 91.8 364.5 91.7 367.3 C 91.7 370 91.6 374.3 91.6 377.3 C 91.5 380.4 91.5 383.6 91.6 385.8 C 91.8 387.9 92 388.9 92.4 390 C 92.9 391 93.7 391.8 94.4 391.9 C 95.1 392 96.1 391.2 96.6 390.6 C 97.2 389.9 97.6 388 97.6 388 C 97.6 388 97.6 391.2 97.8 392.6 C 98 394 98.4 395.6 98.8 396.4 C 99.3 397.3 99.9 397.8 100.5 397.9 C 101.2 398 102.2 397.7 102.7 396.9 C 103.2 396.2 103.6 393.6 103.6 393.6 C 103.6 393.6 104.1 394.6 104.4 395 C 104.7 395.3 105 395.7 105.6 395.7 C 106.1 395.7 106.9 395.6 107.5 395.1 C 108.1 394.5 108.9 393.2 109.3 392.2 C 109.7 391.3 109.8 389.6 109.8 389.6 C 109.8 389.6 110.2 389.4 110.6 389.3 C 111 389.1 111.6 389.1 112.1 388.7 C 112.7 388.3 113.4 388 113.9 387.1 C 114.4 386.1 114.8 385.1 115.1 383 C 115.4 380.9 115.6 377.4 115.7 374.6 C 115.8 371.8 115.7 369.3 115.6 366.2 C 115.5 363.1 115.3 359.6 115 356.1 C 114.8 352.6 114.3 348.1 114 345.1 C 113.7 342.2 113.4 340.2 113.2 338.4 C 113.1 336.6 113.1 335.7 113.2 334.2 C 113.2 332.7 113.3 332.8 113.5 329.4 C 113.7 326.1 114.2 320.2 114.7 314.4 C 115.2 308.5 115.9 300.9 116.5 294.3 C 117.1 287.5 118 280 118.3 274.1 C 118.7 268.3 118.5 264.5 118.6 259 C 118.7 253.5 118.4 247.5 118.8 241.2 C 119.1 234.9 120 228.4 120.8 221.1 C 121.5 213.8 122.5 205.1 123.3 197.7 C 124 190.3 124.6 182.6 125.1 176.7 C 125.7 170.9 126.5 162.5 126.5 162.5"/><path d="M 200.2 76.7 C 200.1 78.2 199.7 83 199.7 85.6 C 199.7 88.2 199.5 89.9 200.2 92.1 C 200.8 94.2 201.4 96.6 203.4 98.5 C 205.4 100.4 208.6 101.8 212.3 103.3 C 215.9 104.8 220.9 106.1 225.2 107.5 C 229.5 109 234.1 110.5 238.1 111.8 C 242.1 113.2 245.9 114.4 249.2 115.6 C 252.5 116.8 255.3 117.2 257.9 119 C 260.5 120.9 263.1 123.7 264.8 126.7 C 266.4 129.8 267.1 133.5 267.6 137.6 C 268 141.6 267.8 146.4 267.4 151 C 267.1 155.6 266 160.3 265.5 165.4 C 265.1 170.4 264.7 174.5 264.7 181.4 C 264.6 188.3 265 198.5 265 206.6 C 265.1 214.7 264.9 223.5 264.8 230.1 C 264.8 236.8 264.4 242 264.7 246.5 C 264.9 251 266 253.2 266.4 257.4 C 266.8 261.6 267.1 266.2 267.1 271.6 C 267.1 277.1 266.6 283.7 266.3 290.1 C 265.9 296.6 265.5 304.2 265.2 310.4 C 265 316.5 264.8 323.3 264.8 327.2 C 264.7 331.1 264.6 331.7 264.9 333.7 C 265.1 335.8 265.6 337.5 266.3 339.6 C 266.9 341.7 267.9 343.8 268.8 346.2 C 269.7 348.7 270.9 351.8 271.7 354.6 C 272.5 357.4 273.1 360.1 273.6 362.9 C 274.1 365.7 274.4 368.9 274.5 371.3 C 274.6 373.8 274.4 376.1 274.1 377.6 C 273.7 379.2 272.9 380.3 272.2 380.6 C 271.5 380.9 270.4 380.7 269.8 379.5 C 269.3 378.3 269.1 375.4 268.8 373.1 C 268.6 370.8 268.5 367.6 268.4 365.6 C 268.3 363.6 268.1 361 268.1 361 C 268.1 361 268.2 364.5 268.3 367.3 C 268.3 370 268.4 374.3 268.4 377.3 C 268.4 380.4 268.5 383.6 268.4 385.8 C 268.2 387.9 268 388.9 267.6 390 C 267.1 391 266.3 391.8 265.6 391.9 C 264.9 392 263.9 391.2 263.4 390.6 C 262.9 389.9 262.4 388 262.4 388 C 262.4 388 262.4 391.2 262.2 392.6 C 262 394 261.6 395.6 261.2 396.4 C 260.7 397.3 260.1 397.8 259.5 397.9 C 258.8 398 257.8 397.7 257.3 396.9 C 256.8 396.2 256.4 393.6 256.4 393.6 C 256.4 393.6 255.9 394.6 255.6 395 C 255.3 395.3 255 395.7 254.4 395.7 C 253.9 395.7 253.1 395.6 252.5 395.1 C 251.9 394.5 251.1 393.2 250.7 392.2 C 250.3 391.3 250.2 389.6 250.2 389.6 C 250.2 389.6 249.8 389.4 249.4 389.3 C 249 389.1 248.4 389.1 247.9 388.7 C 247.3 388.3 246.6 388 246.1 387.1 C 245.6 386.1 245.2 385.1 244.9 383 C 244.6 380.9 244.4 377.4 244.3 374.6 C 244.2 371.8 244.3 369.3 244.4 366.2 C 244.5 363.1 244.7 359.6 244.9 356.1 C 245.2 352.6 245.7 348.1 246 345.1 C 246.3 342.2 246.6 340.2 246.8 338.4 C 246.9 336.6 246.9 335.7 246.8 334.2 C 246.8 332.7 246.8 332.8 246.5 329.4 C 246.3 326.1 245.8 320.2 245.3 314.4 C 244.8 308.5 244.1 300.9 243.5 294.3 C 242.9 287.5 242.1 280 241.7 274.1 C 241.3 268.3 241.4 264.5 241.4 259 C 241.3 253.5 241.6 247.5 241.2 241.2 C 240.9 234.9 240 228.4 239.2 221.1 C 238.5 213.8 237.5 205.1 236.8 197.7 C 236 190.3 235.4 182.6 234.9 176.7 C 234.3 170.9 233.4 162.5 233.4 162.5"/><path d="M 97.6 388 L 97.8 375.8 M 103.6 393.6 L 103.8 376.8 M 109.8 389.6 L 110 376.1"/><path d="M 262.4 388 L 262.3 375.8 M 256.4 393.6 L 256.1 376.8 M 250.2 389.6 L 250 376.1"/><g mask="url(#tvhfm)"><path d="M 125.8 161 C 125.8 161 125.4 170.8 125.5 176.7 C 125.6 182.7 125.9 189.9 126.5 196.9 C 127 203.9 128.1 211.5 129 218.7 C 130 225.8 131.6 233.2 132.1 239.6 C 132.6 246.1 132.4 251.2 131.8 257.4 C 131.2 263.6 129.6 269.7 128.4 276.7 C 127.2 283.7 125.5 291.5 124.8 299.3 C 124.2 307.1 124.2 314.8 124.4 323.5 C 124.5 332.2 125 341 125.7 351.7 C 126.3 362.5 127.5 375.9 128.6 388 C 129.6 400.1 130.7 412.2 131.8 424.3 C 132.8 436.4 134.3 454.5 134.8 460.6"/><path d="M 234.2 161 C 234.2 161 234.6 170.8 234.5 176.7 C 234.4 182.7 234.1 189.9 233.5 196.9 C 232.9 203.9 231.9 211.5 231 218.7 C 230 225.8 228.4 233.2 227.9 239.6 C 227.4 246.1 227.6 251.2 228.2 257.4 C 228.8 263.6 230.4 269.7 231.6 276.7 C 232.8 283.7 234.5 291.5 235.2 299.3 C 235.8 307.1 235.8 314.8 235.6 323.5 C 235.5 332.2 235.1 341 234.3 351.7 C 233.7 362.5 232.5 375.9 231.4 388 C 230.4 400.1 229.3 412.2 228.2 424.3 C 227.2 436.4 225.7 454.5 225.2 460.6"/><path d="M 180 330.4 C 180 330.4 178.1 331.1 177.2 333.2 C 176.2 335.3 174.9 337.7 174.2 342.9 C 173.5 348 173.2 354.9 172.9 363.8 C 172.6 372.7 172.6 384.6 172.6 396.1 C 172.6 407.5 172.7 421.6 172.9 432.4 C 173.1 443.1 173.6 455.9 173.7 460.6"/><path d="M 180 330.4 C 180 330.4 181.9 331.1 182.8 333.2 C 183.8 335.3 185.1 337.7 185.8 342.9 C 186.5 348 186.8 354.9 187.1 363.8 C 187.4 372.7 187.4 384.6 187.4 396.1 C 187.4 407.5 187.3 421.6 187.1 432.4 C 186.9 443.1 186.4 455.9 186.3 460.6"/></g></g><g fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"><path d="M 180 116.5 V 323.2"/><path d="M 143 138.4 C 163.4 145.9 196.6 145.9 217 138.4 M 141.4 155.2 C 162.6 163.6 197.4 163.6 218.6 155.2 M 140.5 172 C 162.2 180.4 197.8 180.4 219.5 172 M 141.4 188.8 C 162.6 197.2 197.4 197.2 218.6 188.8 M 144.7 205.6 C 164.1 213.1 195.9 213.1 215.3 205.6"/></g><g><g class="organ" data-sys="metabolic"><path class="fo fat" d="M 138.4 260.2 C 137.7 256.6 143.1 253.9 145.6 256.5 C 146.3 252.9 153.3 252.1 154.8 255.5 C 154.2 251.8 160.6 248.6 163.2 251.1 C 161.7 247.6 168.1 240.8 171.6 242.2 C 171.3 238.6 177.7 236.1 180 238.8 C 182.3 236.1 188.7 238.6 188.4 242.2 C 191.9 240.8 198.3 247.6 196.8 251.1 C 199.4 248.6 205.8 251.8 205.2 255.5 C 206.7 252.1 213.7 252.9 214.4 256.5 C 216.9 253.9 222.3 256.6 221.6 260.2 C 223.2 260.7 224.4 265.7 223.2 266.9 C 224.7 267.6 225.4 273.4 224 274.4 C 225.4 275.4 225.2 281.2 223.7 282 C 224.9 283.3 223.3 288.3 221.7 288.7 C 222.8 292.3 217.3 295.9 214.4 293.4 C 214 297.3 205.7 299.4 203.5 296.1 C 202.5 300 193.6 301 191.8 297.5 C 190.5 301.2 181.6 301.6 180 298 C 178.4 301.6 169.5 301.2 168.2 297.5 C 166.4 301 157.5 300 156.5 296.1 C 154.3 299.4 146 297.3 145.6 293.4 C 143.9 294.1 138.4 290.5 138.3 288.7 C 136.7 288.3 135.1 283.3 136.3 282 C 134.8 281.2 134.6 275.4 136 274.4 C 134.6 273.4 135.3 267.6 136.8 266.9 C 133.6 265.3 134.9 260.2 138.4 260.2 Z"/><circle class="lob" cx="141.9" cy="266.9" r="2.2"/><circle class="lob" cx="144.9" cy="277" r="1.9"/><circle class="lob" cx="140.9" cy="285.4" r="1.9"/><circle class="lob" cx="218.1" cy="266.9" r="2.2"/><circle class="lob" cx="215.1" cy="277" r="1.9"/><circle class="lob" cx="219.1" cy="285.4" r="1.9"/><circle class="lob" cx="167.1" cy="242.9" r="1.9"/><circle class="lob" cx="192.9" cy="242.9" r="1.9"/><circle class="lob" cx="161.5" cy="293.1" r="1.6"/><circle class="lob" cx="198.5" cy="293.1" r="1.6"/></g><g class="organ" data-sys="brain"><path class="fo" d="M 180 13.2 C 194.4 13.2 203.4 23.8 203.4 35.9 C 203.4 42.7 200.4 47.2 195.1 50.2 L 180 53.3 L 164.9 50.2 C 159.6 47.2 156.6 42.7 156.6 35.9 C 156.6 23.8 165.6 13.2 180 13.2 Z"/><path class="detail" d="M 180 16.2 L 180 51.8 M 165.6 26.8 C 173.2 23.8 178.5 30.6 185.3 25.3 M 168.7 39.7 C 177 34.4 183 42.7 191.3 37.4"/></g><g class="organ" data-sys="thyroid"><path class="fo" d="M 172.6 95.2 C 168.6 93.8 165.9 97.9 167.2 103.3 C 168.6 108.6 172.6 110 176.6 108.6 L 180 111.3 L 183.4 108.6 C 187.4 110 191.4 108.6 192.8 103.3 C 194.1 97.9 191.4 93.8 187.4 95.2 L 183.4 99.2 L 180 97.9 L 176.6 99.2 Z"/></g><g class="organ" data-sys="bone"><path class="fo" d="M 136.2 291.1 C 141.5 284.4 153.6 283 163 288.4 C 169.8 292.4 171.1 300.5 167.1 305.9 C 161.7 311.2 149.6 309.9 141.5 303.2 C 137.5 299.1 134.8 295.1 136.2 291.1 Z"/><path class="fo" d="M 223.8 291.1 C 218.5 284.4 206.4 283 197 288.4 C 190.3 292.4 188.9 300.5 192.9 305.9 C 198.3 311.2 210.4 309.9 218.5 303.2 C 222.5 299.1 225.2 295.1 223.8 291.1 Z"/><path class="fo" d="M 120.8 130.3 C 120.5 128.9 120.5 126.1 119.4 124.6 C 118.3 123.1 116.1 121.6 114.3 121.2 C 112.5 120.7 110.1 121 108.4 121.7 C 106.7 122.4 104.9 123.6 103.9 125.2 C 102.9 126.7 102.5 129.2 102.5 131.2 C 102.4 133.1 102.7 134.7 103.4 136.9 C 104.1 139.1 105.8 141.4 106.5 144.3 C 107.1 147.1 107.4 148.4 107.5 154 C 107.5 159.7 107.2 169.5 106.8 178.3 C 106.5 187 106.1 198.7 105.5 206.5 C 104.9 214.3 104.2 220.3 103.3 225 C 102.4 229.7 100.8 232.2 100.1 234.6 C 99.5 237 99.2 238 99.3 239.4 C 99.5 240.8 100.2 242.1 101 243.1 C 101.8 244.1 103.1 245.1 104.1 245.3 C 105.1 245.4 106 244.1 107 244.2 C 108 244.4 108.9 245.9 110 246 C 111.1 246.1 112.5 245.6 113.6 244.8 C 114.6 244.1 115.7 242.6 116.1 241.2 C 116.4 239.9 116.1 239.5 115.6 236.8 C 115 234.2 113.4 230.4 112.8 225.4 C 112.3 220.4 112.4 214.6 112.5 206.8 C 112.7 199 113.3 187.3 113.7 178.5 C 114.1 169.8 114.5 160 115 154.3 C 115.6 148.7 116.1 147.5 116.9 144.7 C 117.6 141.9 118.8 139.5 119.5 137.5 C 120.2 135.6 120.8 133.9 121.1 132.8 C 121.3 131.6 121.1 131.7 120.8 130.3 Z"/><path class="fo" d="M 116.3 249.4 C 115.9 248.8 115.6 248.2 114.6 248 C 113.7 247.7 111.5 247.6 110.6 247.8 C 109.6 248 109.1 248.2 108.9 249.1 C 108.6 250.1 108.9 251.2 109 253.7 C 109.2 256.1 109.7 256.5 109.7 263.8 C 109.7 271.1 109.1 287.6 109 297.4 C 108.9 307.2 109 317.1 109 322.6 C 109 328 109 328.4 109.3 330.1 C 109.5 331.9 109.9 332.8 110.3 333.2 C 110.8 333.6 111.5 333.5 111.9 332.8 C 112.2 332.1 112.3 330.7 112.3 329 C 112.3 327.3 111.8 327.9 111.9 322.7 C 111.9 317.4 112 307.3 112.3 297.5 C 112.7 287.7 113.4 271 113.9 263.9 C 114.5 256.8 115.3 256.9 115.7 254.7 C 116.2 252.6 116.5 251.9 116.5 251.1 C 116.6 250.2 116.6 249.9 116.3 249.4 Z"/><path class="fo" d="M 105.6 250 C 105.8 249.5 106.5 248.4 105.5 248 C 104.6 247.6 100.9 247.3 99.8 247.7 C 98.8 248 99.1 249.4 99.3 250 C 99.4 250.6 100.4 250.2 100.7 251.3 C 101 252.4 101 254.7 101.1 256.8 C 101.2 258.8 101.2 261 101.3 263.5 C 101.5 266 102 266.3 101.9 271.9 C 101.8 277.5 101.2 289.3 100.6 297.1 C 100 304.9 99 313.8 98.4 318.9 C 97.8 324 97.2 325.4 96.9 327.6 C 96.6 329.9 96.2 331.6 96.6 332.6 C 96.9 333.6 98 333.4 98.9 333.5 C 99.8 333.6 100.8 333.6 101.9 333.4 C 103.1 333.3 105 333.4 105.7 332.7 C 106.3 332 106.1 331.2 106 329.2 C 106 327.2 105.5 326.1 105.2 320.8 C 104.9 315.4 104.3 305.3 104.3 297.2 C 104.2 289.1 104.7 278.7 104.8 272 C 104.8 265.3 104.5 260.3 104.4 256.9 C 104.3 253.4 104 252.6 104.3 251.4 C 104.5 250.3 105.4 250.6 105.6 250 Z"/><path class="fo" d="M 94 344.9 L 90.2 357.2 A 1.6 1.6 0 0 0 93.3 358.2 L 97.1 345.8 A 1.6 1.6 0 0 0 94 344.9 Z"/><path class="fo" d="M 89.8 359.8 L 88.3 368.3 A 1.5 1.5 0 0 0 91.3 368.8 L 92.7 360.3 A 1.5 1.5 0 0 0 89.8 359.8 Z"/><path class="fo" d="M 88 370.6 L 87.2 376.8 A 1.4 1.4 0 0 0 90.1 377.1 L 90.8 370.9 A 1.4 1.4 0 0 0 88 370.6 Z"/><path class="fo" d="M 97.5 346.2 L 93.8 366.7 A 1.6 1.6 0 0 0 97.1 367.2 L 100.7 346.7 A 1.6 1.6 0 0 0 97.5 346.2 Z"/><path class="fo" d="M 93.5 369.4 L 93 379.9 A 1.7 1.7 0 0 0 96.4 380 L 96.9 369.6 A 1.7 1.7 0 0 0 93.5 369.4 Z"/><path class="fo" d="M 93.1 382.1 L 92.9 389.3 A 1.4 1.4 0 0 0 95.7 389.4 L 96 382.2 A 1.4 1.4 0 0 0 93.1 382.1 Z"/><path class="fo" d="M 100.9 346 L 99.5 368.2 A 1.7 1.7 0 0 0 102.9 368.4 L 104.3 346.2 A 1.7 1.7 0 0 0 100.9 346 Z"/><path class="fo" d="M 99.5 370.8 L 99.2 382.6 A 1.7 1.7 0 0 0 102.5 382.7 L 102.8 370.9 A 1.7 1.7 0 0 0 99.5 370.8 Z"/><path class="fo" d="M 99.4 384.8 L 99.1 395 A 1.4 1.4 0 0 0 102 395.1 L 102.2 384.8 A 1.4 1.4 0 0 0 99.4 384.8 Z"/><path class="fo" d="M 104.5 346.3 L 105.4 367.3 A 1.6 1.6 0 0 0 108.6 367.2 L 107.7 346.1 A 1.6 1.6 0 0 0 104.5 346.3 Z"/><path class="fo" d="M 105.5 369.8 L 105.4 381.1 A 1.6 1.6 0 0 0 108.6 381.1 L 108.7 369.9 A 1.6 1.6 0 0 0 105.5 369.8 Z"/><path class="fo" d="M 105.5 383.3 L 105.4 392.5 A 1.4 1.4 0 0 0 108.3 392.5 L 108.4 383.3 A 1.4 1.4 0 0 0 105.5 383.3 Z"/><path class="fo" d="M 108.1 346.1 L 110.7 365.9 A 1.5 1.5 0 0 0 113.7 365.5 L 111.1 345.7 A 1.5 1.5 0 0 0 108.1 346.1 Z"/><path class="fo" d="M 110.9 368.3 L 111.1 377.6 A 1.5 1.5 0 0 0 114.1 377.5 L 113.9 368.3 A 1.5 1.5 0 0 0 110.9 368.3 Z"/><path class="fo" d="M 111.2 379.7 L 111.3 386.3 A 1.4 1.4 0 0 0 114.1 386.3 L 114 379.7 A 1.4 1.4 0 0 0 111.2 379.7 Z"/><ellipse class="fo" cx="98.7" cy="337" rx="2.1" ry="1.9" transform="rotate(1.4 98.7 337)"/><ellipse class="fo" cx="102.6" cy="336.9" rx="2" ry="1.9" transform="rotate(1.4 102.6 336.9)"/><ellipse class="fo" cx="106.3" cy="337.2" rx="1.9" ry="1.8" transform="rotate(1.4 106.3 337.2)"/><ellipse class="fo" cx="109.7" cy="337.6" rx="1.8" ry="1.7" transform="rotate(1.4 109.7 337.6)"/><ellipse class="fo" cx="98.3" cy="341.7" rx="2" ry="1.9" transform="rotate(1.4 98.3 341.7)"/><ellipse class="fo" cx="102" cy="342.1" rx="1.9" ry="2.2" transform="rotate(1.4 102 342.1)"/><ellipse class="fo" cx="105.6" cy="342.2" rx="2" ry="2.2" transform="rotate(1.4 105.6 342.2)"/><ellipse class="fo" cx="109.3" cy="342.2" rx="1.9" ry="2.1" transform="rotate(1.4 109.3 342.2)"/><path class="thin" d="M 172.6 114.8 C 161.5 109.6 141.4 109.5 117.8 116.2 C 112.3 117.7 107.4 119.5 104.1 123.4"/><path class="thin" d="M 187.4 114.8 C 198.5 109.6 218.6 109.5 242.2 116.2 C 247.7 117.7 252.6 119.5 255.9 123.4"/><path class="thin" d="M 123.7 122.9 C 123.8 123.8 124.5 126.7 124.4 128.8 C 124.3 130.9 123.3 134.3 123.1 135.4"/></g><g class="organ" data-sys="lungs"><path class="fo" d="M 171.1 117.4 C 153.3 118.9 139 139.2 135.5 165.8 C 131.9 190.8 139 208 151.5 211.1 C 162.2 212.7 169.3 204.8 171.1 190.8 L 172.9 139.2 Z"/><path class="fo" d="M 188.9 117.4 C 206.7 118.9 221 139.2 224.5 165.8 C 228.1 190.8 221 208 208.5 211.1 C 197.8 212.7 190.7 204.8 188.9 190.8 L 187.1 139.2 Z"/></g><g class="organ" data-sys="heart"><path class="fo" d="M 186.1 156.6 C 180.2 147.7 168.3 152.1 169.8 164 C 171.3 175.8 183.1 186.1 190.5 193.5 C 200.9 184.7 208.3 172.8 205.3 162.5 C 202.3 150.7 192 147.7 186.1 156.6 Z"/><path class="thin" d="M 189 155.1 C 187.6 147.7 190.5 140.3 197.9 138.8 C 202.3 138.1 205.3 141.8 203.8 146.2"/></g><g class="organ" data-sys="nutrients"><path class="fo" d="M 180 119.5 C 177.2 123.6 174.5 126.3 174.5 129.8 C 174.5 133.2 177.2 135.3 180 135.3 C 182.8 135.3 185.5 133.2 185.5 129.8 C 185.5 126.3 182.8 123.6 180 119.5 Z"/></g><g class="organ" data-sys="liver"><path class="fo" d="M 134.6 207.4 C 132.8 197.7 143.3 191.3 159 192.9 L 195.7 197.7 C 204.5 199.3 206.2 207.4 199.2 212.3 C 183.5 225.2 160.8 230 143.3 225.2 C 134.6 223.5 134.6 215.5 134.6 207.4 Z"/></g><g class="organ" data-sys="kidneys"><path class="fo" d="M 151.4 219 C 143.7 219 140.6 228.3 142.2 239.1 C 143.7 249.9 149.9 254.6 156.1 253 C 160.7 251.5 160.7 243.7 157.6 237.6 L 156.1 229.8 C 156.1 223.6 154.5 219 151.4 219 Z"/><path class="fo" d="M 208.6 219 C 216.3 219 219.4 228.3 217.8 239.1 C 216.3 249.9 210.1 254.6 203.9 253 C 199.3 251.5 199.3 243.7 202.4 237.6 L 203.9 229.8 C 203.9 223.6 205.5 219 208.6 219 Z"/></g><g class="organ" data-sys="gut"><path class="thick" d="M 155.1 285 L 155.1 260.7 C 155.1 253.1 161.1 249.2 168.7 249.2 L 189.8 249.2 C 198.9 249.2 204.9 253.1 204.9 260.7 L 204.9 281.2 C 204.9 290.1 197.4 292.6 189.8 290.1 C 183.8 288.2 179.2 290.1 176.2 293.9"/><path class="detail2" d="M 161.1 262 C 167.2 258.2 173.2 265.8 179.2 262 C 185.3 258.2 191.3 265.8 197.4 262 M 161.1 272.2 C 167.2 268.4 173.2 276.1 179.2 272.2 C 185.3 268.4 191.3 276.1 197.4 272.2 M 161.1 282.4 C 167.2 278.6 173.2 286.3 179.2 282.4 C 185.3 278.6 191.3 286.3 197.4 282.4"/></g><g class="organ" data-sys="hormones"><path class="fo" d="M 171.1 298 C 168.5 298 167.2 301.8 168.5 305.6 L 173.6 317.1 C 176.2 322.2 183.8 322.2 186.4 317.1 L 191.5 305.6 C 192.8 301.8 191.5 298 188.9 298 Z"/></g><g class="organ" data-sys="immune"><path class="fo" d="M 215 200.1 C 222.4 197.2 228.3 201.6 228.3 210.5 C 228.3 219.3 222.4 223.8 216.5 220.8 C 212.1 217.9 210.6 204.6 215 200.1 Z"/><circle class="fo" cx="155.6" cy="107.7" r="3"/><circle class="fo" cx="204.4" cy="107.7" r="3"/><circle class="fo" cx="134.2" cy="151" r="3"/><circle class="fo" cx="225.8" cy="151" r="3"/></g><g class="organ" data-sys="urinary"><path class="fo" d="M 171.5 325.1 C 171.5 321.4 175.2 319 180 319 C 184.8 319 188.5 321.4 188.5 325.1 C 188.5 329.9 184.8 332.3 180 332.3 C 175.2 332.3 171.5 329.9 171.5 325.1 Z"/></g><g class="organ" data-sys="prostate"><circle class="fo" cx="180" cy="339.1" r="3.7"/></g><g class="organ" data-sys="vitamins"><circle class="fo" cx="80.9" cy="198.8" r="5"/></g><g class="organ" data-sys="screening"><circle class="fo" cx="279.1" cy="198.8" r="5"/></g></g></svg>
+      <ul class="tvh-sys">
+        <li style="--c:#2ce4ad"><i></i><b>Thyroid</b><small>Optimal</small></li>
+        <li style="--c:#ff9a4d"><i></i><b>Heart and vessels</b><small>Needs attention</small></li>
+        <li style="--c:#b6e05a"><i></i><b>Liver</b><small>Mostly good</small></li>
+        <li style="--c:#e8c15a"><i></i><b>Kidneys</b><small>Room to improve</small></li>
+        <li style="--c:#e8c15a"><i></i><b>Hormones</b><small>Room to improve</small></li>
+      </ul>
+    </div>
+    <p class="tvh-cf">Also in every report: Your summary · Findings to act on · To discuss with your GP · Every biomarker</p>
+  </a>
+
+  <div class="tvh-deep">
+    <h2>Choose how deep to go.</h2>
+    <div class="tvh-rows">
+      <a class="tvh-row" href="/advanced-panel"><b>Advanced</b><strong>£269</strong><small>93 biomarkers</small><u style="--w:36%"></u></a>
+      <a class="tvh-row" href="/ultimate-panel"><b>Ultimate<em>MOST CHOSEN</em></b><strong>£399</strong><small>140 biomarkers (139 for women)</small><u style="--w:54%"></u></a>
+      <a class="tvh-row" href="/signature-panel"><b>Signature</b><strong>£799</strong><small>230 biomarkers + six physical measurements</small><u style="--w:88%"></u></a>
+      <a class="tvh-row" href="/apex-longevity"><b>Apex<em>OUR MOST COMPREHENSIVE</em></b><strong>£1,499</strong><small>More than 260 health markers, including DNA</small><u style="--w:100%"></u></a>
+    </div>
+  </div>
+  <p class="tvh-fine">Advanced and Ultimate: blood draw included at 103 partner clinics, or at home for £29 more. Signature and Apex: at a Randox Health clinic. Analysed in UKAS-accredited UK laboratories.</p>
+</div>
+</section>
+<script>
+(function(){
+  /* organs light head to toe once, unless reduced motion */
+  var f=document.getElementById('tvhFig');
+  if(f&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    try{
+      var o=[].slice.call(f.querySelectorAll('.organ'));
+      o.sort(function(a,b){return a.getBBox().y-b.getBBox().y});
+      o.forEach(function(e,i){e.style.transitionDelay=(i*70)+'ms'});
+      f.classList.add('pre');
+      setTimeout(function(){f.classList.remove('pre')},300);
+    }catch(e){f.classList.remove('pre')}
+  }
+  /* the scroll story's "Scroll to see how it works" cue: only when the story is near, never over this first screen */
+  var host=null,tick=false,st=null;
+  function find(){
+    if(host)return host;
+    var all=document.querySelectorAll('div,section');
+    for(var i=0;i<all.length;i++){var s=all[i].shadowRoot;if(s&&s.getElementById&&s.getElementById('scue')){host=all[i];break}}
+    return host;
+  }
+  function upd(){
+    tick=false;var h=find();if(!h)return;
+    var sr=h.shadowRoot;
+    if(!st){st=document.createElement('style');st.textContent='.scue{visibility:hidden!important}'}
+    var far=h.getBoundingClientRect().top>window.innerHeight;
+    if(far&&!st.isConnected)sr.appendChild(st);else if(!far&&st.isConnected)st.remove();
+  }
+  function req(){if(!tick){tick=true;(window.requestAnimationFrame||setTimeout)(upd)}}
+  window.addEventListener('scroll',req,{passive:true});
+  var n=0,iv=setInterval(function(){upd();if(find()||++n>40)clearInterval(iv)},250);
+})();
+</script>
