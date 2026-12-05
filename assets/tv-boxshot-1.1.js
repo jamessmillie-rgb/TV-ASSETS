@@ -15,7 +15,7 @@ var CSS='.tvbx{position:relative;overflow:hidden;isolation:isolate}.tvbx-base{di
 '.tvbx.on .tvbx-scr{opacity:1}'+
 '.tvbx-rep{position:absolute;left:0;top:0;width:440px;height:960px;transform-origin:0 0;filter:saturate(1.04)}'+
 '.tvbx-refl{mix-blend-mode:screen;opacity:.95;width:auto;height:auto}'+
-'.tvbx.tvbx-slide{position:absolute;left:50%;top:0;height:100%;width:auto;aspect-ratio:4800/3584;transform:translateX(-50%)}'+
+'.tvbx.tvbx-slide{position:absolute;left:0;top:0;width:100%;height:100%}'+
 '.tvbx.tvbx-slide img.tvbx-base{position:static;inset:auto;width:100%;height:100%;object-fit:cover;filter:none;transform:none}'+
 '.tvbx-ex{position:absolute;right:14px;bottom:10px;z-index:2;font-size:11px;line-height:1;letter-spacing:.02em;color:rgba(20,20,20,.55);pointer-events:none;font-family:inherit}';
 var done=false;function css(){if(done)return;done=true;var s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s)}
@@ -56,7 +56,11 @@ function wrap(img){var k=img.getAttribute('data-tvbx-img'),b=BOX[k];if(!b||img.g
  d.setAttribute('data-crop',b.c.join(','));d.setAttribute('data-quad',b.q.map(function(p){return p.join(',')}).join(' '));
  d.setAttribute('data-mask',BA+'/'+k+'-mask.png');d.setAttribute('data-refl',BA+'/'+k+'-refl.webp');
  img.parentNode.insertBefore(d,img);d.appendChild(img);img.classList.add('tvbx-base');
- var ex=document.createElement('span');ex.className='tvbx-ex';ex.textContent='Illustrative example';d.parentNode.appendChild(ex)}
+ var ex=document.createElement('span');ex.className='tvbx-ex';ex.textContent='Illustrative example';d.parentNode.appendChild(ex);
+ /* cover the slide whatever its shape: the photo keeps its own proportions, overflow is cropped by the slide */
+ var sl=d.parentNode;function cover(){var W=sl.clientWidth,H=sl.clientHeight;if(!W||!H)return;var r=4800/3584,w=W,h=W/r;if(h<H){h=H;w=H*r}
+  d.style.width=w+'px';d.style.height=h+'px';d.style.left=((W-w)/2)+'px';d.style.top=((H-h)/2)+'px'}
+ cover();if(window.ResizeObserver)new ResizeObserver(cover).observe(sl);else window.addEventListener('resize',cover)}
 function auto(){[].forEach.call(document.querySelectorAll('img[data-tvbx-img]'),wrap);[].forEach.call(document.querySelectorAll('.tvbx[data-tvbx]'),function(el){mount(el)})}
 window.TVBoxShot={mount:mount,auto:auto,version:'1.1.0'};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',auto);else auto();
