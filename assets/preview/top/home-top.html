@@ -27,7 +27,7 @@ font-family:'TV Inter Tight','Inter Tight',system-ui,-apple-system,'Segoe UI',sa
 .tvt-copy{grid-area:copy;position:relative;z-index:2}
 .tvt h1{font-size:clamp(34px,9.2vw,46px);line-height:.98}
 .tvt-sub{margin-top:12px;font-size:15.5px;line-height:1.45;font-weight:450;color:var(--fg2);max-width:36ch}
-.tvt-stage{grid-area:stage;position:relative;width:min(100%,330px);aspect-ratio:1;margin:-38px auto -46px;container-type:inline-size}
+.tvt-stage{grid-area:stage;position:relative;width:min(100%,330px);aspect-ratio:1;margin:-38px auto -36px;container-type:inline-size}
 .tvt-plate{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask:radial-gradient(closest-side at 50% 50%,#000 72%,transparent 100%);mask:radial-gradient(closest-side at 50% 50%,#000 72%,transparent 100%)}
 .tvt-scr{position:absolute;left:34.86%;top:15.77%;width:30.27%;height:65.14%;border-radius:12.9%/6%;overflow:hidden;background:#06090a;container-type:size}
 .tvt-tube{position:absolute;left:34.86%;top:15.77%;width:30.27%;height:65.14%;pointer-events:none}
@@ -75,7 +75,7 @@ font-family:'TV Inter Tight','Inter Tight',system-ui,-apple-system,'Segoe UI',sa
 .tvt-c1{left:-3%;top:22%}
 .tvt-c2{right:-3%;top:53%}
 .tvt-c3{display:none}
-.tvt-ex{position:absolute;z-index:3;right:0;top:46%;font-size:11px;font-weight:500;color:var(--fg3)}
+.tvt-ex{position:absolute;z-index:3;right:-1%;top:82%;font-size:11px;font-weight:500;color:var(--fg3);text-align:right}
 .tvt-stage.go .tvt-ui{opacity:1}
 .tvt-stage.go .tvt-card{opacity:1;transform:none}
 .tvt-stage.go .tvt-c1{transition-delay:1.15s}.tvt-stage.go .tvt-c2{transition-delay:1.35s}.tvt-stage.go .tvt-c3{transition-delay:1.55s}
@@ -134,9 +134,9 @@ font-family:'TV Inter Tight','Inter Tight',system-ui,-apple-system,'Segoe UI',sa
 .tvt-doc .tvt-lead{color:var(--tx2);margin-top:14px;max-width:44ch}
 .tvt-docs{display:grid;gap:36px;margin-top:30px}
 .tvt-md{display:grid;gap:16px}
-.tvt-md figure,.tvt-dr figure{position:relative;overflow:hidden;background:var(--paper2)}
+.tvt-md figure,.tvt-dr figure{position:relative;overflow:hidden;background:#eceeec}
 .tvt-md figure{aspect-ratio:5/4;border-radius:20px}
-.tvt-md img,.tvt-dr img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tvt-md img,.tvt-dr img{width:100%;height:100%;object-fit:cover;display:block;mix-blend-mode:multiply;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .tvt-md img{transform:scale(1.28);transform-origin:50% 26%}
 .tvt-md:hover img{transform:scale(1.32)}
 .tvt-tag{display:inline-flex;font-size:12.5px;font-weight:700;color:#03140e;background:var(--teal);border-radius:99px;padding:5px 11px}
@@ -174,8 +174,7 @@ font-family:'TV Inter Tight','Inter Tight',system-ui,-apple-system,'Segoe UI',sa
 .tvt-eng-in{grid-template-columns:minmax(0,1fr) minmax(0,560px);grid-template-areas:"copy ring" "steps ring";column-gap:56px;row-gap:34px;align-items:end}
 .tvt-steps{align-self:start}.tvt-ring{align-self:center}
 .tvt-doc{padding:110px 40px 100px}
-.tvt-doc-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:end}
-.tvt-doc .tvt-lead{margin:0}
+.tvt-doc .tvt-lead{margin-top:18px;max-width:52ch}
 .tvt-docs{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;margin-top:52px;align-items:start}
 .tvt-md{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end}
 .tvt-md figure{aspect-ratio:4/5}
