@@ -68,7 +68,7 @@
 .tvh-fig .organ[data-sys=metabolic],.tvh-fig .organ[data-sys=gut]{--c:var(--k3)}
 .tvh-fig .organ[data-sys=liver],.tvh-fig .organ[data-sys=bone],.tvh-fig .organ[data-sys=vitamins]{--c:var(--k4)}
 .tvh-fig .organ[data-sys=nutrients],.tvh-fig .organ[data-sys=brain],.tvh-fig .organ[data-sys=screening]{--c:var(--k4)}
-.tvh-fig.pre .organ{stroke:#74747e;fill:#74747e;fill-opacity:.08;stroke-opacity:.35}
+.tvh-fig.pre .organ{stroke:#74747e;fill:#74747e;fill-opacity:.08;stroke-opacity:.35;transition:none}
 @media (max-width:370px){.tvh-in{padding-left:20px;padding-right:20px}}
 @media (min-width:900px){
 .tvh-in{padding:72px 32px 56px;display:grid;grid-template-columns:600px 520px;column-gap:48px;justify-content:center;align-items:center}
@@ -91,14 +91,14 @@
 .tvh-row,.tvh-row:last-child{border-bottom:1px solid var(--line)}
 .tvh-fine{grid-column:1/-1;grid-row:3}
 }
-@media (min-width:900px) and (max-width:1199px){.tvh-in{grid-template-columns:minmax(0,1fr) minmax(0,440px)}.tvh-h1{font-size:52px}.tvh-cb{grid-template-columns:170px 1fr}}
+@media (min-width:900px) and (max-width:1199px){.tvh-in{grid-template-columns:minmax(0,1fr) minmax(0,400px)}.tvh-h1{font-size:clamp(34px,4.2vw,52px)}.tvh-h1 span{white-space:normal}.tvh-cb{grid-template-columns:150px 1fr}}
 @media (prefers-reduced-motion:reduce){.tvh-fig .organ{transition:none}}
 </style>
 
 <section class="tvh" id="tvHero" aria-labelledby="tvhH">
 <div class="tvh-in">
   <div class="tvh-l">
-    <h1 class="tvh-h1" id="tvhH"><span>140 biomarkers.</span><span>One blood test.</span><span>Explained for you.</span></h1>
+    <h1 class="tvh-h1" id="tvhH"><span>140 biomarkers.</span> <span>One report that</span> <span>connects them.</span></h1>
     <p class="tvh-sub">An AI model reads every result with your answers. A clinician approves every report.</p>
     <div class="tvh-act">
       <a class="tvh-buy" href="/ultimate-panel"><b>See Ultimate · £399</b><small>Our most chosen panel · clinic draw included</small></a>
@@ -109,7 +109,7 @@
     <a class="tvh-tp" href="https://uk.trustpilot.com/review/truevitals.co.uk" target="_blank" rel="noopener"><img src="https://cdn.trustpilot.net/brand-assets/4.3.0/logo-white.svg" alt="Trustpilot" width="90" height="22" loading="lazy">Rated Excellent</a>
   </div>
 
-  <a class="tvh-card" href="/our-report" aria-label="See a full example report">
+  <a class="tvh-card" href="/our-report" aria-label="Example report: where your results land. See the full report">
     <div class="tvh-ch"><em>EXAMPLE REPORT</em><span>See the full report ›</span></div>
     <p class="tvh-ct">Where your results land</p>
     <div class="tvh-cb">
@@ -134,7 +134,7 @@
       <a class="tvh-row" href="/apex-longevity"><b>Apex<em>OUR MOST COMPREHENSIVE</em></b><strong>£1,499</strong><small>More than 260 health markers, including DNA</small><u style="--w:100%"></u></a>
     </div>
   </div>
-  <p class="tvh-fine">Advanced and Ultimate: blood draw included at 103 partner clinics, or at home for £29 more. Signature and Apex: at a Randox Health clinic. Analysed in UKAS-accredited UK laboratories.</p>
+  <p class="tvh-fine">Advanced and Ultimate: blood draw included at 103 partner clinics, or at home for £29 more. Ultimate also includes a urine test, with a sample kit posted to you. Signature and Apex: at a Randox Health clinic. Blood and urine samples are analysed in UKAS-accredited UK laboratories.</p>
 </div>
 </section>
 <script>
