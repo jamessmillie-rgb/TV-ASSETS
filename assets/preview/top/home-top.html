@@ -31,29 +31,11 @@ font-family:'TV Inter Tight','Inter Tight',system-ui,-apple-system,'Segoe UI',sa
 .tvt-plate{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask:radial-gradient(closest-side at 50% 50%,#000 72%,transparent 100%);mask:radial-gradient(closest-side at 50% 50%,#000 72%,transparent 100%)}
 .tvt-scr{position:absolute;left:34.86%;top:15.77%;width:30.27%;height:65.14%;border-radius:12.9%/6%;overflow:hidden;background:#06090a;container-type:size}
 .tvt-tube{position:absolute;left:34.86%;top:15.77%;width:30.27%;height:65.14%;pointer-events:none}
-.tvt-ui{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 42%,#0c1513 0%,#06090a 62%);padding:3.4cqh 7cqw 0;opacity:0;transition:opacity .7s ease}
-.tvt-sb{display:flex;justify-content:space-between;align-items:center;height:4.4cqh;font-size:5.2cqw;font-weight:600;color:#fff;padding:0 3cqw}
-.tvt-sb svg{width:17cqw;height:auto}
-.tvt-isl{position:absolute;left:35.5%;top:1.42%;width:28.8%;height:3.9%;border-radius:99px;background:#000}
-.tvt-ui-k{margin-top:4.6cqh;font-size:4.6cqw;color:var(--fg3);font-weight:600}
-.tvt-ui-t{font-size:8.2cqw;line-height:1.05;font-weight:700;letter-spacing:-.02em;color:#fff;margin-top:.8cqh}
-.tvt-fig{display:block;height:68cqh;width:auto;margin:4cqh auto 0;overflow:visible}
-.tvt-glare{position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 70%,rgba(255,255,255,.03) 100%);pointer-events:none}
-/* figure: three report colours only, matching the cards (heart optimal, three amber areas = the findings) */
-.tvt-fig .organ{--c:#74747e;--o:.08;--so:.35;stroke:var(--c);fill:var(--c);fill-opacity:var(--o);stroke-opacity:var(--so);stroke-width:1.4;transition:fill-opacity .5s ease,stroke-opacity .5s ease,stroke .5s ease,fill .5s ease}
-.tvt-fig .organ .detail{stroke:#08080a;fill:none;stroke-width:1.2;stroke-opacity:.8}.tvt-fig .organ .detail2{fill:none;stroke-width:1.2;stroke-opacity:.6}.tvt-fig .organ .thick{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.tvt-fig .organ .thin{fill:none;stroke-width:1.2}
-.tvt-fig .organ[data-sys]{--so:1;--o:.3}
-.tvt-fig .organ[data-sys=lungs]{--so:.35;--o:.08}
-.tvt-fig .organ[data-sys=heart],.tvt-fig .organ[data-sys=thyroid]{--c:var(--teal);--o:.32}
-.tvt-fig .organ[data-sys=immune]{--c:var(--teal);--o:.14;--so:.6}
-.tvt-fig .organ[data-sys=brain],.tvt-fig .organ[data-sys=liver],.tvt-fig .organ[data-sys=nutrients]{--c:var(--lime)}
-.tvt-fig .organ[data-sys=bone]{--c:var(--lime);--o:.08;--so:.45}
-.tvt-fig .organ[data-sys=kidneys],.tvt-fig .organ[data-sys=hormones],.tvt-fig .organ[data-sys=metabolic],.tvt-fig .organ[data-sys=gut]{--c:var(--amber)}
-.tvt-fig.pre .organ{--c:#5d636a!important;--o:.06!important;--so:.3!important;transition:none}
-.tvt-fig .organ.ping{animation:tvtPing .9s ease-out 1}
-@keyframes tvtPing{40%{fill-opacity:.8}}
+.tvt-ui{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+.tvt-refl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:screen;opacity:.8}
 /* annotation hairlines: each card points at the part of the body it describes */
-.tvt-ann{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.tvt-ann{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2;transition:opacity .35s ease}
+.tvt-ann.off{opacity:0}
 .tvt-ann path{fill:none;stroke:rgba(255,255,255,.42);stroke-width:.75}
 .tvt-ann circle{fill:#fff;opacity:0;transition:opacity .3s}
 .tvt-ann circle.k{fill:none;stroke:rgba(44,228,173,.7);stroke-width:1}
@@ -185,7 +167,7 @@ font-family:'TV Inter Tight','Inter Tight',system-ui,-apple-system,'Segoe UI',sa
 @media (min-width:900px) and (max-width:1199px){.tvt-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tvt h1{font-size:50px}.tvt-c2{right:-2%}.tvt-c1{left:0}.tvt-md{grid-template-columns:1fr}.tvt-md figure{aspect-ratio:5/4}}
 @media (min-width:600px) and (max-width:899px){.tvt-stage{width:440px;margin:-30px auto -36px}.tvt-act,.tvt-proof{max-width:560px;width:100%;margin-left:auto;margin-right:auto}}
 @media (max-width:370px){.tvt h1{font-size:33px}.tvt-stage{width:300px}}
-@media (prefers-reduced-motion:reduce){.tvt-ui,.tvt-card,.tvt-dot,.tvt-fig .organ,.tvt-mk,.tvt-cap,.tvt-ring-l path,.tvt-ann circle{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.tvt-ui,.tvt-card,.tvt-dot,.tvt-mk,.tvt-cap,.tvt-ring-l path,.tvt-ann circle{transition:none!important;animation:none!important}}
 </style>
 <div class="tvt">
 <section class="tvt-hero" aria-labelledby="tvtH">
@@ -198,18 +180,12 @@ font-family:'TV Inter Tight','Inter Tight',system-ui,-apple-system,'Segoe UI',sa
     <div class="tvt-stage" id="tvtStage" role="img" aria-label="Illustrative example: a blood sample beside a phone showing a TrueVitals report, with the body map of where results land, a biological age estimate and an ApoB result in its optimal range">
       <img class="tvt-plate" src="https://results.truevitals.co.uk/assets/preview/top/plate-1400.webp" srcset="https://results.truevitals.co.uk/assets/preview/top/plate-900.webp 900w, https://results.truevitals.co.uk/assets/preview/top/plate-1400.webp 1400w" sizes="(min-width:900px) 680px, 330px" alt="" fetchpriority="high">
       <div class="tvt-scr">
-        <div class="tvt-ui">
-          <div class="tvt-sb"><span>9:41</span><svg viewBox="0 0 34 11" aria-hidden="true"><g fill="#fff"><rect x="0" y="6" width="3" height="5" rx="1"/><rect x="4.5" y="4" width="3" height="7" rx="1"/><rect x="9" y="2" width="3" height="9" rx="1"/><rect x="21" y="1" width="11" height="9" rx="2.4" fill="none" stroke="#fff" stroke-width="1.2"/><rect x="22.6" y="2.6" width="7.8" height="5.8" rx="1.3"/><rect x="32.6" y="4" width="1.4" height="3" rx=".7"/></g></svg></div>
-          <i class="tvt-isl"></i>
-          <p class="tvt-ui-k">Your report</p>
-          <p class="tvt-ui-t">Where your results land</p>
-          <svg class="tvt-fig pre" viewBox="64 6 232 456" style="aspect-ratio:232/456" aria-hidden="true"><g id="tvtFig"></g></svg>
-        </div>
-        <i class="tvt-glare"></i>
+        <div class="tvt-ui" id="tvtUI"></div>
+        <img class="tvt-refl" src="https://results.truevitals.co.uk/assets/preview/top/screen-refl.webp" alt="">
       </div>
       <img class="tvt-tube" src="https://results.truevitals.co.uk/assets/preview/top/tube-cut.webp" alt="">
       <svg class="tvt-ann" id="tvtAnn" aria-hidden="true"></svg>
-      <div class="tvt-card tvt-c1" data-sys="brain" data-side="r" data-y=".74"><p class="tvt-ck">Biological age</p><p class="tvt-cv"><b>34.2</b>years</p><p class="tvt-cs">4.1 years below your actual age</p></div>
+      <div class="tvt-card tvt-c1" data-sys="brain" data-side="r" data-y=".74"><p class="tvt-ck">Biological age</p><p class="tvt-cv"><b>34.2</b>years</p><p class="tvt-cs">3.8 years below your actual age</p></div>
       <div class="tvt-card tvt-c2" data-sys="heart" data-side="l" data-y=".3"><p class="tvt-ck">ApoB<span class="tvt-pill">Optimal</span></p><p class="tvt-cv"><b>0.78</b>g/L</p><div class="tvt-bar"><i class="tvt-dot"></i></div><p class="tvt-bl"><span>Low</span><span>High</span></p></div>
       <div class="tvt-card tvt-c3" data-sys="kidneys" data-side="l" data-y=".3"><p class="tvt-ck">Your summary</p><p class="tvt-row"><i style="--c:var(--amber)"></i>3 findings to act on</p><p class="tvt-row"><i style="--c:var(--teal)"></i>2 to discuss with your GP</p></div>
       <p class="tvt-ex">Illustrative example</p>
@@ -279,17 +255,21 @@ font-family:'TV Inter Tight','Inter Tight',system-ui,-apple-system,'Segoe UI',sa
 </section>
 </div>
 <script src="https://results.truevitals.co.uk/assets/tv-bodyfig-1.0.js"></script>
+<script src="https://results.truevitals.co.uk/assets/tv-phone-report-1.0.js"></script>
 <script>
 (function(){
   var A='https://results.truevitals.co.uk/assets/preview/top',RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,NS='http://www.w3.org/2000/svg';
   function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
   /* ---- hero: real body figure, screen wakes, organs light head to toe, cards land, hairlines point at the body ---- */
-  var st=document.getElementById('tvtStage'),g=document.getElementById('tvtFig'),ann=document.getElementById('tvtAnn');
-  try{if(window.TVBodyFig)TVBodyFig.fill(g,{extras:false})}catch(e){}
-  var fig=g&&g.parentNode,cards=st?[].slice.call(st.querySelectorAll('.tvt-card')):[],lines=[],drawn=false;
+  var st=document.getElementById('tvtStage'),ann=document.getElementById('tvtAnn'),rep=null,g=null;
+  /* the phone shows a real-looking report that scrolls itself: body map, key findings, findings to act on, GP list, every biomarker */
+  try{if(window.TVPhoneReport)rep=TVPhoneReport.mount(document.getElementById('tvtUI'),{variant:'ultimate'})}catch(e){}
+  g=rep&&rep.fig;
+  var cards=st?[].slice.call(st.querySelectorAll('.tvt-card')):[],lines=[],drawn=false,atTop=true,stale=false;
+  if(rep)rep.onMove(function(p,top){if(top===atTop)return;atTop=top;ann.classList.toggle('off',!top);if(top&&stale){stale=false;draw(false)}});
   function vis(el){return el.offsetParent!==null&&getComputedStyle(el).display!=='none'}
   function draw(animate){
-    if(!st||!ann)return;var W=st.offsetWidth,H=st.offsetHeight,sr=st.getBoundingClientRect();if(!W)return;
+    if(!st||!ann||!g)return;var W=st.offsetWidth,H=st.offsetHeight,sr=st.getBoundingClientRect();if(!W)return;
     ann.setAttribute('viewBox','0 0 '+W+' '+H);while(ann.firstChild)ann.removeChild(ann.firstChild);lines=[];
     cards.forEach(function(c,i){
       if(!vis(c))return;var o=g.querySelector('.organ[data-sys='+c.getAttribute('data-sys')+']');if(!o)return;
@@ -309,16 +289,15 @@ font-family:'TV Inter Tight','Inter Tight',system-ui,-apple-system,'Segoe UI',sa
   function go(){
     if(!st||st.classList.contains('go'))return;
     st.classList.add('go');
-    var os=[].slice.call(g.querySelectorAll('.organ'));
-    os.sort(function(a,b){try{return a.getBBox().y-b.getBBox().y}catch(e){return 0}});
-    if(RM){fig.classList.remove('pre');draw(false);drawn=true;return}
-    os.forEach(function(o,i){o.style.transitionDelay=(0.45+i*0.06)+'s'});
-    requestAnimationFrame(function(){requestAnimationFrame(function(){fig.classList.remove('pre')})});
+    if(!rep)return;
+    rep.wake(.45);
+    if(RM){draw(false);drawn=true;return}
     draw(true);drawn=true;
+    rep.start(5.2);
   }
   if(document.readyState==='complete')setTimeout(go,150);else window.addEventListener('load',function(){setTimeout(go,150)});
   setTimeout(go,2500);
-  if(window.ResizeObserver&&st){var lw=0;new ResizeObserver(function(){if(drawn&&st.offsetWidth!==lw){lw=st.offsetWidth;draw(false)}}).observe(st)}
+  if(window.ResizeObserver&&st){var lw=0;new ResizeObserver(function(){if(drawn&&st.offsetWidth!==lw){lw=st.offsetWidth;if(atTop)draw(false);else stale=true}}).observe(st)}
   /* ---- engine: nine Ultimate markers round the ring; a group of three lights up and connects ---- */
   var ring=document.getElementById('tvtRing');
   if(ring){
