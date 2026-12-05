@@ -1,4 +1,4 @@
-/* TrueVitals embedded checkout 1.3 (1.3, 4 Dec 2026: Signature on /signature-phlebotomy behind SIG_ON, loaded there by sig-book.js) (1 Dec 2026, #119; James: "super premium super high trust. mention stripe"; 1.1 white sheet; 1.2 3 Dec: reopens an unpaid form when the visitor comes back within 24 h).
+/* TrueVitals embedded checkout 1.4 (1.4, 5 Dec 2026: Apex on /apex-longevity, loaded by the Apex page itself; Apex never stores or clears the come-back state) (1.3, 4 Dec 2026: Signature on /signature-phlebotomy behind SIG_ON, loaded there by sig-book.js) (1 Dec 2026, #119; James: "super premium super high trust. mention stripe"; 1.1 white sheet; 1.2 3 Dec: reopens an unpaid form when the visitor comes back within 24 h).
    Shows Stripe Checkout inside the booking page instead of sending people to checkout.stripe.com.
    Loaded on /phlebotomy by clinic-map.js. The booking page's pay() calls TVPAY.go(order, fallback) and stops if it returns true.
    Switch: off for everyone unless ON below is true. One browser: ?tvpay=1 turns it on, ?tvpay=0 turns it off.
@@ -123,7 +123,7 @@
     st.el.classList.remove('in');
     setTimeout(function () { if (st.el.parentNode) st.el.parentNode.removeChild(st.el); }, 200);
     try { if (st.focus && st.focus.focus) st.focus.focus(); } catch (e) {}
-    if (why === 'close' || why === 'back') rDrop();
+    if ((why === 'close' || why === 'back') && !st.noR) rDrop();
     if (why) track({ step: why, panel: st.order.panel, method: st.order.method, secs: Math.round((Date.now() - st.t0) / 1000) });
   }
 
@@ -131,7 +131,7 @@
     if (!state || state.shown) return;
     var fb = state.fallback, o = state.order;
     track({ step: 'fallback', reason: reason, panel: o.panel, method: o.method });
-    rDrop(); // they go on to the normal payment link; that payment is not one this script can check
+    if (!state.noR) rDrop(); // they go on to the normal payment link; that payment is not one this script can check
     close(null);
     // The page's fallback calls pay() again; let that one call through to the normal redirect.
     skipOnce = true;
@@ -142,7 +142,10 @@
     if (!enabled || state || skipOnce) return false;
     order = order || {};
     if (order.panel === 'signature' && !(SIG_ON || MINE || TEST)) return false;
-    if (!TEST && !resumed) rSet({ o: { panel: order.panel, method: order.method, addons: order.addons || [], ref: order.ref, people: order.people }, t: Date.now(), n: 0 });
+    // Apex (5 Dec 2026): paid from its own page, which has no come-back flow, so it neither saves nor clears the state that
+    // reopens an unpaid Ultimate/Advanced/Signature form on the booking pages.
+    var noR = order.panel === 'apex';
+    if (!TEST && !resumed && !noR) rSet({ o: { panel: order.panel, method: order.method, addons: order.addons || [], ref: order.ref, people: order.people }, t: Date.now(), n: 0 });
     if (!document.getElementById('tvpay-css')) { var c = document.createElement('style'); c.id = 'tvpay-css'; c.textContent = CSS; document.head.appendChild(c); }
     var el = document.createElement('div');
     el.id = 'tvpay';
@@ -151,13 +154,13 @@
       + '<div class="tp-head"><div><div class="tp-t">' + (resumed ? 'Carry on where you left off' : 'Secure payment') + '</div><div class="tp-s">' + LOCK + 'Processed by <b>Stripe</b></div></div><button class="tp-x" type="button" aria-label="Close and go back">&times;</button></div>'
       + '<div class="tp-body"><div class="tp-wait"><div class="tp-spin"></div>Opening secure payment&hellip;</div><div class="tp-mount" id="tvpay-mount"></div>'
       + '<div class="tp-after">'
-      + '<div class="tp-row"><img src="' + MD + '" alt="" loading="lazy"><span>Your report is reviewed by our clinical team, overseen by our Medical Director, <b>Dr Wycliffe Mbagaya</b>.</span></div>'
+      + '<div class="tp-row"><img src="' + MD + '" alt="" loading="lazy"><span>' + (noR ? 'Your Apex report is reviewed by our Medical Director, <b>Dr Wycliffe Mbagaya</b>, who adds his written comments.' : 'Your report is reviewed by our clinical team, overseen by our Medical Director, <b>Dr Wycliffe Mbagaya</b>.') + '</span></div>'
       + '<div class="tp-row"><span class="tp-ic">' + STAR + '</span><span>Rated <b>Excellent</b> on Trustpilot.</span></div>'
       + '<div class="tp-row"><span class="tp-ic">' + SHIELD + '</span><span>Your card details go straight to <b>Stripe</b> and are never seen or stored by TrueVitals.</span></div>'
       + '</div></div></div>';
     document.body.appendChild(el);
     var onKey = function (e) { if (e.key === 'Escape') close('close'); };
-    state = { el: el, order: order, fallback: fallback, t0: Date.now(), shown: false, checkout: null, onKey: onKey, focus: document.activeElement, overflow: document.documentElement.style.overflow };
+    state = { el: el, order: order, fallback: fallback, noR: noR, t0: Date.now(), shown: false, checkout: null, onKey: onKey, focus: document.activeElement, overflow: document.documentElement.style.overflow };
     document.documentElement.style.overflow = 'hidden';
     document.addEventListener('keydown', onKey, true);
     try { history.pushState({ tvpay: 1 }, '', location.href); state.hist = true; window.addEventListener('popstate', onPop); } catch (e) {}
@@ -192,7 +195,7 @@
             if (!j || !j.client_secret) throw new Error((j && j.error) || 'worker');
             try { sessionStorage.setItem('tv_pay_sid', j.id); localStorage.setItem('tv_pay_sid', j.id); } catch (e) {}
             me.sid = j.id;
-            if (!TEST) { var rr = rGet(); if (rr) { rr.sid = j.id; rSet(rr); } }
+            if (!TEST && !noR) { var rr = rGet(); if (rr) { rr.sid = j.id; rSet(rr); } }
             return j.client_secret;
           });
       };
@@ -213,7 +216,7 @@
     return true;
   }
 
-  window.TVPAY = { on: enabled, sig: SIG_ON || MINE, go: go, close: function () { close('close'); }, version: '1.3' };
+  window.TVPAY = { on: enabled, sig: SIG_ON || MINE, go: go, close: function () { close('close'); }, version: '1.4' };
 
   function resume() {
     var r = rGet();
