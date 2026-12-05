@@ -1,0 +1,362 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TrueVitals home: new top (preview)</title>
+<style>
+body{margin:0;background:#040506}
+.pv-bar{background:#00b67a;color:#fff;font:700 13.5px/1 Montserrat,system-ui,sans-serif;text-align:center;padding:14px 8px;letter-spacing:.02em}
+.pv-nav{background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:59px;font:600 13px Montserrat,system-ui,sans-serif;color:#111}
+.pv-nav img{height:34px;width:auto;display:block}
+.pv-nav b{background:#2ce4ad;color:#06281e;border-radius:99px;padding:12px 22px;font-size:12.5px;letter-spacing:.08em}
+.pv-note{font:500 13px/1.5 system-ui,sans-serif;color:#77818a;text-align:center;padding:28px 20px 60px;background:#fff}
+@media(min-width:900px){.pv-bar{display:none}.pv-nav{height:64px;padding:0 112px}}
+</style></head><body>
+<div class="pv-bar">&#9733;&#9733;&#9733;&#9733;&#9733;&nbsp; Rated Excellent on Trustpilot</div>
+<div class="pv-nav"><img src="https://cdn.prod.website-files.com/6825a8869d9afdbdbc4d8881/68500811c613b28045a91878_Copy%20of%20TrueVitals%20(1).png" alt="TrueVitals"><b>PANELS</b></div>
+<link rel="preload" href="https://results.truevitals.co.uk/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'TV Inter Tight';src:url('https://results.truevitals.co.uk/assets/fonts/inter-tight-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+.tvt{--ink:#040506;--fg:#f3f5f6;--fg2:#aab3ba;--fg3:#7d8790;--teal:#2ce4ad;--lime:#b6e05a;--amber:#e8c15a;--paper:#fff;--paper2:#eef1ef;--tx:#0b0d0e;--tx2:#59636a;
+font-family:'TV Inter Tight','Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;color:var(--fg);background:var(--ink)}
+.tvt *{box-sizing:border-box;margin:0;padding:0}
+.tvt a{color:inherit;text-decoration:none}
+.tvt a:focus-visible,.tvt button:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:8px}
+.tvt h1,.tvt h2{font-weight:800;letter-spacing:-.03em;word-spacing:.03em;text-wrap:balance}
+.tvt-lead{font-size:clamp(16px,1.35vw,19px);line-height:1.5;font-weight:450;color:var(--fg2);text-wrap:pretty}
+
+/* ---------- 1. hero ---------- */
+.tvt-hero{position:relative;overflow:hidden;isolation:isolate}
+.tvt-in{max-width:1280px;margin:0 auto;padding:22px 20px 30px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "stage" "act" "proof"}
+.tvt-copy{grid-area:copy;position:relative;z-index:2}
+.tvt h1{font-size:clamp(34px,9.2vw,46px);line-height:.98}
+.tvt-sub{margin-top:12px;font-size:15.5px;line-height:1.45;font-weight:450;color:var(--fg2);max-width:36ch}
+.tvt-stage{grid-area:stage;position:relative;width:min(100%,330px);aspect-ratio:1;margin:-38px auto -46px;container-type:inline-size}
+.tvt-plate{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask:radial-gradient(closest-side at 50% 50%,#000 72%,transparent 100%);mask:radial-gradient(closest-side at 50% 50%,#000 72%,transparent 100%)}
+.tvt-scr{position:absolute;left:34.86%;top:15.77%;width:30.27%;height:65.14%;border-radius:12.9%/6%;overflow:hidden;background:#06090a;container-type:size}
+.tvt-tube{position:absolute;left:34.86%;top:15.77%;width:30.27%;height:65.14%;pointer-events:none}
+.tvt-ui{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 42%,#0c1513 0%,#06090a 62%);padding:3.4cqh 7cqw 0;opacity:0;transition:opacity .7s ease}
+.tvt-sb{display:flex;justify-content:space-between;align-items:center;height:4.4cqh;font-size:5.2cqw;font-weight:600;color:#fff;padding:0 3cqw}
+.tvt-sb svg{width:17cqw;height:auto}
+.tvt-isl{position:absolute;left:35.5%;top:1.42%;width:28.8%;height:3.9%;border-radius:99px;background:#000}
+.tvt-ui-k{margin-top:4.6cqh;font-size:4.6cqw;color:var(--fg3);font-weight:600}
+.tvt-ui-t{font-size:8.2cqw;line-height:1.05;font-weight:700;letter-spacing:-.02em;color:#fff;margin-top:.8cqh}
+.tvt-fig{display:block;height:68cqh;width:auto;margin:4cqh auto 0;overflow:visible}
+.tvt-glare{position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 70%,rgba(255,255,255,.03) 100%);pointer-events:none}
+/* figure: three report colours only, matching the cards (heart optimal, three amber areas = the findings) */
+.tvt-fig .organ{--c:#74747e;--o:.08;--so:.35;stroke:var(--c);fill:var(--c);fill-opacity:var(--o);stroke-opacity:var(--so);stroke-width:1.4;transition:fill-opacity .5s ease,stroke-opacity .5s ease,stroke .5s ease,fill .5s ease}
+.tvt-fig .organ .detail{stroke:#08080a;fill:none;stroke-width:1.2;stroke-opacity:.8}.tvt-fig .organ .detail2{fill:none;stroke-width:1.2;stroke-opacity:.6}.tvt-fig .organ .thick{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.tvt-fig .organ .thin{fill:none;stroke-width:1.2}
+.tvt-fig .organ[data-sys]{--so:1;--o:.3}
+.tvt-fig .organ[data-sys=lungs]{--so:.35;--o:.08}
+.tvt-fig .organ[data-sys=heart],.tvt-fig .organ[data-sys=thyroid]{--c:var(--teal);--o:.32}
+.tvt-fig .organ[data-sys=immune]{--c:var(--teal);--o:.14;--so:.6}
+.tvt-fig .organ[data-sys=brain],.tvt-fig .organ[data-sys=liver],.tvt-fig .organ[data-sys=nutrients]{--c:var(--lime)}
+.tvt-fig .organ[data-sys=bone]{--c:var(--lime);--o:.08;--so:.45}
+.tvt-fig .organ[data-sys=kidneys],.tvt-fig .organ[data-sys=hormones],.tvt-fig .organ[data-sys=metabolic],.tvt-fig .organ[data-sys=gut]{--c:var(--amber)}
+.tvt-fig.pre .organ{--c:#5d636a!important;--o:.06!important;--so:.3!important;transition:none}
+.tvt-fig .organ.ping{animation:tvtPing .9s ease-out 1}
+@keyframes tvtPing{40%{fill-opacity:.8}}
+/* annotation hairlines: each card points at the part of the body it describes */
+.tvt-ann{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.tvt-ann path{fill:none;stroke:rgba(255,255,255,.42);stroke-width:.75}
+.tvt-ann circle{fill:#fff;opacity:0;transition:opacity .3s}
+.tvt-ann circle.k{fill:none;stroke:rgba(44,228,173,.7);stroke-width:1}
+.tvt-ann .on{opacity:1}
+/* report cards */
+.tvt-card{position:absolute;z-index:3;width:clamp(124px,37cqw,232px);padding:clamp(9px,2.6cqw,15px) clamp(11px,3cqw,17px);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.025)),rgba(10,14,15,.58);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 60px -24px #000;font-size:clamp(11px,2.5cqw,14px);line-height:1.3;color:var(--fg);opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.tvt-ck{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--fg2);font-weight:600}
+.tvt-cv{margin-top:2px;font-weight:500;color:var(--fg2)}
+.tvt-cv b{font-size:2.05em;line-height:1.05;font-weight:700;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums;margin-right:3px}
+.tvt-cs{margin-top:3px;color:var(--teal);font-weight:600}
+.tvt-pill{font-size:.84em;font-weight:700;color:var(--teal);background:rgba(44,228,173,.12);border-radius:99px;padding:2px 8px}
+.tvt-bar{position:relative;height:6px;border-radius:99px;margin:9px 0 3px;background:rgba(255,255,255,.1)}
+.tvt-bar::before{content:'';position:absolute;left:18%;right:22%;top:0;bottom:0;border-radius:99px;background:rgba(255,255,255,.12)}
+.tvt-bar::after{content:'';position:absolute;left:30%;right:42%;top:0;bottom:0;border-radius:99px;background:rgba(44,228,173,.5)}
+.tvt-dot{position:absolute;z-index:1;top:50%;left:6%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(44,228,173,.4);transition:left 1.1s cubic-bezier(.2,.7,.2,1) .2s}
+.tvt-bl{display:flex;justify-content:space-between;font-size:.82em;color:rgba(255,255,255,.55);font-weight:500}
+.tvt-c3 .tvt-row{display:flex;align-items:center;gap:7px;color:#fff;font-weight:600;margin-top:5px}
+.tvt-c3 .tvt-row i{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+.tvt-c1{left:-3%;top:22%}
+.tvt-c2{right:-3%;top:53%}
+.tvt-c3{display:none}
+.tvt-ex{position:absolute;z-index:3;right:0;top:46%;font-size:11px;font-weight:500;color:var(--fg3)}
+.tvt-stage.go .tvt-ui{opacity:1}
+.tvt-stage.go .tvt-card{opacity:1;transform:none}
+.tvt-stage.go .tvt-c1{transition-delay:1.15s}.tvt-stage.go .tvt-c2{transition-delay:1.35s}.tvt-stage.go .tvt-c3{transition-delay:1.55s}
+.tvt-stage.go .tvt-dot{left:37%;transition-delay:1.9s}
+/* actions */
+.tvt-act{grid-area:act;position:relative;z-index:2;display:grid;gap:10px}
+.tvt-buy{display:flex;align-items:center;justify-content:center;gap:14px;height:56px;border-radius:99px;font-size:16px;font-weight:700;white-space:nowrap;background:var(--teal);color:#03140e!important;transition:background .2s,transform .2s}
+.tvt-buy span{font-weight:800;opacity:.85}
+.tvt-buy:hover{background:#45ecbb;transform:translateY(-1px)}
+.tvt-facts{font-size:13px;line-height:1.4;color:var(--fg2);font-weight:450}
+.tvt-links{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;font-weight:600}
+.tvt-links a{color:#fff;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:1px}
+.tvt-links a:hover{border-color:var(--teal)}
+.tvt-proof{grid-area:proof;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px;font-weight:600;color:#c3cad0}
+.tvt-proof span{display:flex;align-items:center;gap:6px}
+.tvt-proof img{height:15px;width:auto;display:block}
+.tvt-guar{flex-basis:100%;font-size:13.5px;line-height:1.45;font-weight:450;color:var(--fg2)}
+.tvt-guar b{color:#fff;font-weight:700}
+.tvt-glow{position:absolute;z-index:-1;left:50%;top:46%;width:620px;height:620px;margin:-310px 0 0 -310px;background:radial-gradient(closest-side,rgba(44,228,173,.05),rgba(44,228,173,0));pointer-events:none}
+
+/* ---------- 2. engine ---------- */
+.tvt-eng{position:relative;padding:60px 20px 72px;background:linear-gradient(180deg,var(--ink) 0%,#060a0a 50%,var(--ink) 100%)}
+.tvt-eng-in{max-width:1180px;margin:0 auto;display:grid;gap:26px;grid-template-areas:"copy" "ring" "steps"}
+.tvt-eng-copy{grid-area:copy}.tvt-ring{grid-area:ring}
+.tvt h2{font-size:clamp(31px,8.2vw,56px);line-height:1}
+.tvt-eng .tvt-lead{margin-top:14px;max-width:34ch}
+.tvt-steps{grid-area:steps;list-style:none;display:grid;gap:18px;counter-reset:s}
+.tvt-steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:2px 12px;align-items:baseline}
+.tvt-steps li::before{content:counter(s);grid-row:span 2;width:30px;height:30px;border-radius:50%;border:1px solid rgba(44,228,173,.45);color:var(--teal);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;align-self:start}
+.tvt-steps b{font-size:17px;font-weight:700;letter-spacing:-.01em;color:#fff}
+.tvt-steps span{font-size:15px;line-height:1.5;color:var(--fg2)}
+.tvt-ring{position:relative;width:min(100%,560px);margin:0 auto;container-type:inline-size}
+.tvt-ring-box{position:relative;aspect-ratio:1}
+.tvt-ring-p{opacity:.72}
+.tvt-ring-v,.tvt-ring-p{position:absolute;inset:7%;width:86%;height:86%;object-fit:cover;border-radius:50%;mix-blend-mode:screen;-webkit-mask:radial-gradient(closest-side,#000 68%,transparent 86%);mask:radial-gradient(closest-side,#000 68%,transparent 86%)}
+.tvt-ring-v{opacity:0;transition:opacity .8s}
+.tvt-ring-v.on{opacity:.72}
+.tvt-ring-l{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.tvt-ring-l path{fill:none;stroke:#e9fff8;stroke-width:.18;stroke-linecap:round;opacity:0;transition:opacity .5s}
+.tvt-ring-l path.sp{stroke:rgba(255,255,255,.22);opacity:1}
+.tvt-ring-l path.sp.on{stroke:rgba(44,228,173,.9)}
+.tvt-ring-l circle{fill:#fff;opacity:0;transition:opacity .4s}
+.tvt-ring-l .on{opacity:1}
+.tvt-mk{position:absolute;left:calc(50% + var(--x));top:calc(50% + var(--y));transform:translate(-50%,-50%);font:inherit;font-size:clamp(11.5px,2.6cqw,14px);font-weight:600;white-space:nowrap;color:var(--fg2);padding:5px 10px;border-radius:99px;background:rgba(10,14,15,.78);border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:color .4s,background .4s,border-color .4s}
+.tvt-mk.on{color:var(--teal);background:rgba(44,228,173,.1);border-color:rgba(44,228,173,.55)}
+.tvt-cap{min-height:96px;text-align:center;margin-top:10px;transition:opacity .35s}
+.tvt-cap b{display:block;font-size:17px;font-weight:700;color:#fff;letter-spacing:-.01em}
+.tvt-cap span{display:block;margin:4px auto 0;font-size:14.5px;line-height:1.5;color:var(--fg2);max-width:42ch}
+.tvt-cap.fade{opacity:0}
+.tvt-ring-note{display:table;margin:8px auto 0;font-size:14px;font-weight:600;color:#fff!important;border-bottom:1px solid rgba(44,228,173,.6);padding-bottom:1px}
+
+/* ---------- 3. doctors ---------- */
+.tvt-doc{background:var(--paper);color:var(--tx);padding:64px 20px 60px}
+.tvt-doc-in{max-width:1180px;margin:0 auto}
+.tvt-doc h2{color:var(--tx);max-width:16ch}
+.tvt-doc .tvt-lead{color:var(--tx2);margin-top:14px;max-width:44ch}
+.tvt-docs{display:grid;gap:36px;margin-top:30px}
+.tvt-md{display:grid;gap:16px}
+.tvt-md figure,.tvt-dr figure{position:relative;overflow:hidden;background:var(--paper2)}
+.tvt-md figure{aspect-ratio:5/4;border-radius:20px}
+.tvt-md img,.tvt-dr img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tvt-md img{transform:scale(1.28);transform-origin:50% 26%}
+.tvt-md:hover img{transform:scale(1.32)}
+.tvt-tag{display:inline-flex;font-size:12.5px;font-weight:700;color:#03140e;background:var(--teal);border-radius:99px;padding:5px 11px}
+.tvt-md h3,.tvt-dr h3{font-weight:700;letter-spacing:-.015em;color:var(--tx)}
+.tvt-md h3{margin-top:10px;font-size:24px;line-height:1.15}
+.tvt-dr-f{margin-top:3px;font-size:15px;font-weight:600;color:var(--tx)}
+.tvt-dr-p{margin-top:4px;font-size:13.5px;line-height:1.45;color:var(--tx2)}
+.tvt-md .tvt-dr-x{margin-top:10px;font-size:15px;line-height:1.5;color:var(--tx2);max-width:42ch}
+.tvt-more{display:inline-flex;margin-top:14px;font-size:15px;font-weight:700;color:var(--tx)!important;border-bottom:2px solid var(--teal);padding-bottom:2px}
+.tvt-net h3.tvt-net-h{font-size:19px;font-weight:700;letter-spacing:-.015em}
+.tvt-net-p{margin-top:6px;font-size:15px;line-height:1.5;color:var(--tx2);max-width:40ch}
+.tvt-net-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.tvt-dr{display:block}
+.tvt-dr figure{aspect-ratio:1;border-radius:16px}
+.tvt-dr:hover img{transform:scale(1.03)}
+.tvt-dr h3{margin-top:10px;font-size:16px;line-height:1.2}
+.tvt-dr .tvt-dr-f{font-size:13.5px}
+.tvt-dr .tvt-dr-p{font-size:12.5px}
+
+/* ---------- laptop ---------- */
+@media (min-width:900px){
+.tvt-in{grid-template-columns:minmax(0,540px) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;grid-template-areas:". stage" "copy stage" "act stage" "proof stage" ". stage";column-gap:24px;align-items:start;align-content:center;min-height:clamp(640px,calc(100svh - 64px),800px);padding:56px 40px 48px}
+.tvt h1{font-size:clamp(54px,5vw,72px)}
+.tvt-sub{font-size:19px;max-width:34ch;margin-top:20px}
+.tvt-stage{width:100%;max-width:640px;margin:-30px 0 -30px auto;align-self:center}
+.tvt-act{justify-items:start;gap:14px;margin-top:34px}
+.tvt-buy{padding:0 34px}
+.tvt-facts{font-size:14px}
+.tvt-proof{margin-top:28px;max-width:540px}
+.tvt-c1{left:-2%;top:20%}
+.tvt-c2{right:-4%;top:41%}
+.tvt-ex{right:auto;left:0;width:100%;text-align:center;top:auto;bottom:3%;font-size:12px}
+.tvt-glow{left:auto;right:-80px;top:50%;width:900px;height:900px;margin:-450px 0 0}
+.tvt-eng{padding:84px 40px 120px}
+.tvt-eng-in{grid-template-columns:minmax(0,1fr) minmax(0,560px);grid-template-areas:"copy ring" "steps ring";column-gap:56px;row-gap:34px;align-items:end}
+.tvt-steps{align-self:start}.tvt-ring{align-self:center}
+.tvt-doc{padding:110px 40px 100px}
+.tvt-doc-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:end}
+.tvt-doc .tvt-lead{margin:0}
+.tvt-docs{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;margin-top:52px;align-items:start}
+.tvt-md{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end}
+.tvt-md figure{aspect-ratio:4/5}
+.tvt-net{padding-top:6px}
+}
+@media (min-width:1200px){.tvt-c3{display:block;right:6%;top:70%}}
+@media (min-width:1400px){.tvt-stage{width:calc(100% + 40px);max-width:700px;margin-right:-40px}}
+@media (min-width:900px) and (max-width:1199px){.tvt-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tvt h1{font-size:50px}.tvt-c2{right:-2%}.tvt-c1{left:0}.tvt-md{grid-template-columns:1fr}.tvt-md figure{aspect-ratio:5/4}}
+@media (min-width:600px) and (max-width:899px){.tvt-stage{width:440px;margin:-30px auto -36px}.tvt-act,.tvt-proof{max-width:560px;width:100%;margin-left:auto;margin-right:auto}}
+@media (max-width:370px){.tvt h1{font-size:33px}.tvt-stage{width:300px}}
+@media (prefers-reduced-motion:reduce){.tvt-ui,.tvt-card,.tvt-dot,.tvt-fig .organ,.tvt-mk,.tvt-cap,.tvt-ring-l path,.tvt-ann circle{transition:none!important;animation:none!important}}
+</style>
+<div class="tvt">
+<section class="tvt-hero" aria-labelledby="tvtH">
+  <div class="tvt-glow"></div>
+  <div class="tvt-in">
+    <div class="tvt-copy">
+      <h1 id="tvtH">The UK&rsquo;s most comprehensive blood test.</h1>
+      <p class="tvt-sub">Every result read together with how you live, in one clear report approved by a clinician.</p>
+    </div>
+    <div class="tvt-stage" id="tvtStage" role="img" aria-label="Illustrative example: a blood sample beside a phone showing a TrueVitals report, with the body map of where results land, a biological age estimate and an ApoB result in its optimal range">
+      <img class="tvt-plate" src="https://results.truevitals.co.uk/assets/preview/top/plate-1400.webp" srcset="https://results.truevitals.co.uk/assets/preview/top/plate-900.webp 900w, https://results.truevitals.co.uk/assets/preview/top/plate-1400.webp 1400w" sizes="(min-width:900px) 680px, 330px" alt="" fetchpriority="high">
+      <div class="tvt-scr">
+        <div class="tvt-ui">
+          <div class="tvt-sb"><span>9:41</span><svg viewBox="0 0 34 11" aria-hidden="true"><g fill="#fff"><rect x="0" y="6" width="3" height="5" rx="1"/><rect x="4.5" y="4" width="3" height="7" rx="1"/><rect x="9" y="2" width="3" height="9" rx="1"/><rect x="21" y="1" width="11" height="9" rx="2.4" fill="none" stroke="#fff" stroke-width="1.2"/><rect x="22.6" y="2.6" width="7.8" height="5.8" rx="1.3"/><rect x="32.6" y="4" width="1.4" height="3" rx=".7"/></g></svg></div>
+          <i class="tvt-isl"></i>
+          <p class="tvt-ui-k">Your report</p>
+          <p class="tvt-ui-t">Where your results land</p>
+          <svg class="tvt-fig pre" viewBox="64 6 232 456" style="aspect-ratio:232/456" aria-hidden="true"><g id="tvtFig"></g></svg>
+        </div>
+        <i class="tvt-glare"></i>
+      </div>
+      <img class="tvt-tube" src="https://results.truevitals.co.uk/assets/preview/top/tube-cut.webp" alt="">
+      <svg class="tvt-ann" id="tvtAnn" aria-hidden="true"></svg>
+      <div class="tvt-card tvt-c1" data-sys="brain" data-side="r" data-y=".74"><p class="tvt-ck">Biological age</p><p class="tvt-cv"><b>34.2</b>years</p><p class="tvt-cs">4.1 years below your actual age</p></div>
+      <div class="tvt-card tvt-c2" data-sys="heart" data-side="l" data-y=".3"><p class="tvt-ck">ApoB<span class="tvt-pill">Optimal</span></p><p class="tvt-cv"><b>0.78</b>g/L</p><div class="tvt-bar"><i class="tvt-dot"></i></div><p class="tvt-bl"><span>Low</span><span>High</span></p></div>
+      <div class="tvt-card tvt-c3" data-sys="kidneys" data-side="l" data-y=".3"><p class="tvt-ck">Your summary</p><p class="tvt-row"><i style="--c:var(--amber)"></i>3 findings to act on</p><p class="tvt-row"><i style="--c:var(--teal)"></i>2 to discuss with your GP</p></div>
+      <p class="tvt-ex">Illustrative example</p>
+    </div>
+    <div class="tvt-act">
+      <a class="tvt-buy" href="/ultimate-panel">See Ultimate <span>£399</span></a>
+      <p class="tvt-facts">140 biomarkers, draw included, report in 4 working days.</p>
+      <p class="tvt-links"><a href="/panels">Compare all panels</a><a href="/quiz">Take the free 3-minute quiz</a></p>
+    </div>
+    <div class="tvt-proof"><p class="tvt-guar"><b>No findings, no fee.</b> Full refund on Ultimate if every marker is in its optimal range.</p><span><img src="https://cdn.trustpilot.net/brand-assets/4.3.0/logo-white.svg" alt="Trustpilot" width="62" height="15">Rated Excellent</span><span>103 partner clinics</span></div>
+  </div>
+</section>
+
+<section class="tvt-eng" aria-labelledby="tvtE">
+  <div class="tvt-eng-in">
+    <div class="tvt-eng-copy">
+      <h2 id="tvtE">Every marker, cross&#8209;analysed.</h2>
+      <p class="tvt-lead">Advanced data analytics and large language models read every result together, alongside how you live.</p>
+    </div>
+    <div class="tvt-ring" id="tvtRing">
+      <div class="tvt-ring-box">
+        <img class="tvt-ring-p" src="https://results.truevitals.co.uk/assets/preview/top/ring-sq-poster.webp" alt="" loading="lazy">
+        <video class="tvt-ring-v" muted playsinline loop preload="none" aria-hidden="true"></video>
+        <svg class="tvt-ring-l" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        <button type="button" class="tvt-mk">ApoB</button><button type="button" class="tvt-mk">Fasting insulin</button><button type="button" class="tvt-mk">Free T3</button><button type="button" class="tvt-mk">Lp(a)</button><button type="button" class="tvt-mk">HOMA-IR</button><button type="button" class="tvt-mk">SHBG</button><button type="button" class="tvt-mk">hs-CRP</button><button type="button" class="tvt-mk">C-peptide</button><button type="button" class="tvt-mk">Oestradiol</button>
+      </div>
+      <div class="tvt-cap" id="tvtCap"><b>Heart and vessels</b><span>ApoB counts the particles that carry cholesterol, Lp(a) is a risk largely set by your genes, and hs-CRP measures inflammation. Read together, they give one picture.</span></div>
+      <a class="tvt-ring-note" href="/ultimate-panel">See all 140 biomarkers in Ultimate</a>
+    </div>
+    <ol class="tvt-steps">
+      <li><b>Read together</b><span>The models look for patterns that cross body systems, not one marker at a time. Your name, date of birth and contact details never go to them.</span></li>
+      <li><b>Checked by code</b><span>Every value, unit and lab range in your report is checked against the lab's own result.</span></li>
+      <li><b>Approved by a clinician</b><span>A member of our clinical team reviews every report before it reaches you.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="tvt-doc" aria-labelledby="tvtD">
+  <div class="tvt-doc-in">
+    <div class="tvt-doc-head">
+    <h2 id="tvtD">Clinically led by a consultant in metabolic medicine.</h2>
+    <p class="tvt-lead">Our Medical Director sets the clinical standards every report is written and checked against, and supervises the clinical team who review it.</p>
+    </div>
+    <div class="tvt-docs">
+      <a class="tvt-md" href="/medical-director">
+        <figure><img src="https://cdn.prod.website-files.com/6825a8869d9afdbdbc4d8881/6b0d6e9adefbd4a4bf6491bc_dr-wycliffe-mbagaya-square.jpg" alt="Dr Wycliffe Mbagaya" loading="lazy" style="object-position:50% 30%"></figure>
+        <div>
+          <p class="tvt-tag">Our Medical Director</p>
+          <h3>Dr Wycliffe Mbagaya</h3>
+          <p class="tvt-dr-f">Consultant in Metabolic Medicine</p>
+          <p class="tvt-dr-p">MB ChB FRCP Edin FRCPath EuSpLM. GMC 6084896.</p>
+          <p class="tvt-dr-x">A consultant at Bristol NHS Foundation Trust since 2014, with over 20 years of clinical experience.</p>
+          <span class="tvt-more">Meet our Medical Director</span>
+        </div>
+      </a>
+      <div class="tvt-net">
+        <h3 class="tvt-net-h">Specialists in our network</h3>
+        <p class="tvt-net-p">Want a specialist&rsquo;s view? Take your report to named doctors in our network, booked directly with them.</p>
+        <div class="tvt-net-row">
+          <a class="tvt-dr" href="/dr-christopher-parry"><figure><img src="https://cdn.prod.website-files.com/6825a8869d9afdbdbc4d8881/6b0f3b19bd031b78e47f0b6a_dr-christopher-parry-photo.jpg" alt="Dr Christopher Parry" loading="lazy" style="object-position:50% 12%"></figure><h3>Dr Christopher Parry</h3><p class="tvt-dr-f">Men&rsquo;s health and TRT</p><p class="tvt-dr-p">The WellMan Clinic, London</p></a>
+          <a class="tvt-dr" href="/online-menopause-centre"><figure><img src="https://results.truevitals.co.uk/assets/specialists/dr-laila-kaikavoosi.jpg" alt="Dr Laila Kaikavoosi" loading="lazy" style="object-position:48% 20%"></figure><h3>Dr Laila Kaikavoosi</h3><p class="tvt-dr-f">Menopause and HRT</p><p class="tvt-dr-p">Online Menopause Centre</p></a>
+        </div>
+        <a class="tvt-more" href="/our-specialists">Meet all our doctors</a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+<script src="https://results.truevitals.co.uk/assets/tv-bodyfig-1.0.js"></script>
+<script>
+(function(){
+  var A='https://results.truevitals.co.uk/assets/preview/top',RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,NS='http://www.w3.org/2000/svg';
+  function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+  /* ---- hero: real body figure, screen wakes, organs light head to toe, cards land, hairlines point at the body ---- */
+  var st=document.getElementById('tvtStage'),g=document.getElementById('tvtFig'),ann=document.getElementById('tvtAnn');
+  try{if(window.TVBodyFig)TVBodyFig.fill(g,{extras:false})}catch(e){}
+  var fig=g&&g.parentNode,cards=st?[].slice.call(st.querySelectorAll('.tvt-card')):[],lines=[],drawn=false;
+  function vis(el){return el.offsetParent!==null&&getComputedStyle(el).display!=='none'}
+  function draw(animate){
+    if(!st||!ann)return;var W=st.offsetWidth,H=st.offsetHeight,sr=st.getBoundingClientRect();if(!W)return;
+    ann.setAttribute('viewBox','0 0 '+W+' '+H);while(ann.firstChild)ann.removeChild(ann.firstChild);lines=[];
+    cards.forEach(function(c,i){
+      if(!vis(c))return;var o=g.querySelector('.organ[data-sys='+c.getAttribute('data-sys')+']');if(!o)return;
+      var r=o.getBoundingClientRect(),ox=r.left+r.width/2-sr.left,oy=r.top+r.height/2-sr.top;
+      var cx=c.getAttribute('data-side')==='r'?c.offsetLeft+c.offsetWidth:c.offsetLeft,cy=c.offsetTop+c.offsetHeight*(+c.getAttribute('data-y')||.4);
+      var mx=cx+(ox-cx)*.45;
+      var p=mk('path',{d:'M'+cx.toFixed(1)+' '+cy.toFixed(1)+'C'+mx.toFixed(1)+' '+cy.toFixed(1)+' '+mx.toFixed(1)+' '+oy.toFixed(1)+' '+ox.toFixed(1)+' '+oy.toFixed(1)});
+      var d1=mk('circle',{cx:cx,cy:cy,r:2}),d2=mk('circle',{cx:ox,cy:oy,r:2.6}),d3=mk('circle',{cx:ox,cy:oy,r:6,'class':'k'});
+      ann.appendChild(p);ann.appendChild(d1);ann.appendChild(d2);ann.appendChild(d3);
+      var L=p.getTotalLength();p.style.strokeDasharray=L;
+      if(animate&&!RM){p.style.strokeDashoffset=L;lines.push({p:p,d:[d1,d2,d3],o:o,i:i})}else{p.style.strokeDashoffset=0;[d1,d2,d3].forEach(function(d){d.classList.add('on')})}
+    });
+    if(animate&&!RM)lines.forEach(function(l){var t=2050+l.i*220;
+      setTimeout(function(){l.d[0].classList.add('on');l.p.style.transition='stroke-dashoffset .6s cubic-bezier(.4,0,.2,1)';l.p.getBoundingClientRect();l.p.style.strokeDashoffset=0},t);
+      setTimeout(function(){l.d[1].classList.add('on');l.d[2].classList.add('on');l.o.classList.remove('ping');void l.o.getBoundingClientRect();l.o.classList.add('ping')},t+600)});
+  }
+  function go(){
+    if(!st||st.classList.contains('go'))return;
+    st.classList.add('go');
+    var os=[].slice.call(g.querySelectorAll('.organ'));
+    os.sort(function(a,b){try{return a.getBBox().y-b.getBBox().y}catch(e){return 0}});
+    if(RM){fig.classList.remove('pre');draw(false);drawn=true;return}
+    os.forEach(function(o,i){o.style.transitionDelay=(0.45+i*0.06)+'s'});
+    requestAnimationFrame(function(){requestAnimationFrame(function(){fig.classList.remove('pre')})});
+    draw(true);drawn=true;
+  }
+  if(document.readyState==='complete')setTimeout(go,150);else window.addEventListener('load',function(){setTimeout(go,150)});
+  setTimeout(go,2500);
+  if(window.ResizeObserver&&st){var lw=0;new ResizeObserver(function(){if(drawn&&st.offsetWidth!==lw){lw=st.offsetWidth;draw(false)}}).observe(st)}
+  /* ---- engine: nine Ultimate markers round the ring; a group of three lights up and connects ---- */
+  var ring=document.getElementById('tvtRing');
+  if(ring){
+    var mks=[].slice.call(ring.querySelectorAll('.tvt-mk')),svg=ring.querySelector('.tvt-ring-l'),cap=document.getElementById('tvtCap'),v=ring.querySelector('.tvt-ring-v');
+    var R=27.6,RL=41,pts=[],spurs=[];
+    mks.forEach(function(m,i){var a=(-90+i*40)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);m.style.setProperty('--x',(c*RL).toFixed(2)+'%');m.style.setProperty('--y',(s*RL).toFixed(2)+'%');pts.push([50+c*R,50+s*R]);
+      var sp=mk('path',{d:'M'+(50+c*(R+1.2)).toFixed(2)+' '+(50+s*(R+1.2)).toFixed(2)+'L'+(50+c*(RL-6.5)).toFixed(2)+' '+(50+s*(RL-6.5)).toFixed(2),'class':'sp'});svg.appendChild(sp);spurs.push(sp)});
+    var G=[[0,3,6],[1,4,7],[2,5,8]],T=[['Heart and vessels','ApoB counts the particles that carry cholesterol, Lp(a) is a risk largely set by your genes, and hs-CRP measures inflammation. Read together, they give one picture.'],['Blood sugar','Fasting insulin, HOMA-IR and C-peptide show how hard your body is working to keep blood sugar steady, which HbA1c alone cannot show.'],['Thyroid and sex hormones','Free T3, SHBG and oestradiol read side by side, because thyroid activity and sex hormones shape each other.']];
+    var sets=[];
+    G.forEach(function(gr){var set=[];for(var j=0;j<3;j++){var p=pts[gr[j]],q=pts[gr[(j+1)%3]],cx=(p[0]+q[0])/2*.55+50*.45,cy=(p[1]+q[1])/2*.55+50*.45;var el=mk('path',{d:'M'+p[0].toFixed(2)+' '+p[1].toFixed(2)+'Q'+cx.toFixed(2)+' '+cy.toFixed(2)+' '+q[0].toFixed(2)+' '+q[1].toFixed(2)});svg.appendChild(el);set.push(el)}gr.forEach(function(i){var c=mk('circle',{cx:pts[i][0].toFixed(2),cy:pts[i][1].toFixed(2),r:'.75'});svg.appendChild(c);set.push(c)});sets.push(set)});
+    sets.forEach(function(set){set.forEach(function(el){if(el.tagName==='path'){var L=el.getTotalLength?el.getTotalLength():60;el.style.strokeDasharray=L;el.style.strokeDashoffset=L;el.style.transition='stroke-dashoffset 1s cubic-bezier(.3,.6,.2,1),opacity .5s'}})});
+    var cur=-1,timer=0,inview=false,hold=false,DT=6000;
+    function show(k){
+      if(k===cur)return;var prev=cur;cur=k;
+      if(prev>=0){sets[prev].forEach(function(el){el.classList.remove('on');if(el.tagName==='path')el.style.strokeDashoffset=el.style.strokeDasharray});G[prev].forEach(function(i){mks[i].classList.remove('on');spurs[i].classList.remove('on');mks[i].setAttribute('aria-pressed','false')})}
+      G[k].forEach(function(i){mks[i].classList.add('on');spurs[i].classList.add('on');mks[i].setAttribute('aria-pressed','true')});
+      sets[k].forEach(function(el){el.classList.add('on');if(el.tagName==='path'){el.getBoundingClientRect();el.style.strokeDashoffset=0}});
+      if(prev>=0&&cap){cap.classList.add('fade');setTimeout(function(){cap.querySelector('b').textContent=T[k][0];cap.querySelector('span').textContent=T[k][1];cap.classList.remove('fade')},320)}
+    }
+    function tickOn(){clearInterval(timer);if(!RM&&inview&&!hold)timer=setInterval(function(){show((cur+1)%3)},DT)}
+    function start(){if(inview)return;inview=true;if(cur<0)show(0);tickOn();
+      if(v&&!RM&&!(navigator.connection&&navigator.connection.saveData)){if(!v.src){v.src=A+'/'+(ring.offsetWidth>420?'ring-sq-960.mp4':'ring-sq-640.mp4');v.addEventListener('playing',function(){v.classList.add('on')})}var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}}
+    function stop(){inview=false;clearInterval(timer);if(v&&v.src)v.pause()}
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?start():stop()})},{threshold:.25}).observe(ring);else start();
+    function pick(i){cap.setAttribute('aria-live','polite');for(var k=0;k<3;k++)if(G[k].indexOf(i)>=0)show(k);tickOn()}
+    mks.forEach(function(m,i){m.setAttribute('aria-pressed','false');m.addEventListener('click',function(){pick(i)});m.addEventListener('mouseenter',function(){pick(i)})});
+    ring.addEventListener('mouseenter',function(){hold=true;clearInterval(timer)});ring.addEventListener('mouseleave',function(){hold=false;tickOn()});
+    ring.addEventListener('focusin',function(){hold=true;clearInterval(timer)});ring.addEventListener('focusout',function(){hold=false;tickOn()});
+  }
+  /* ---- the scroll story's "Scroll to see how it works" cue: never over this first screen ---- */
+  var host=null,tk=false,sty=null;
+  function find(){if(host)return host;var a=document.querySelectorAll('div,section');for(var i=0;i<a.length;i++){var s=a[i].shadowRoot;if(s&&s.getElementById&&s.getElementById('scue')){host=a[i];break}}return host}
+  function upd(){tk=false;var h=find();if(!h)return;if(!sty){sty=document.createElement('style');sty.textContent='.scue{visibility:hidden!important}'}var far=h.getBoundingClientRect().top>window.innerHeight;if(far&&!sty.isConnected)h.shadowRoot.appendChild(sty);else if(!far&&sty.isConnected)sty.remove()}
+  window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
+  var n=0,iv=setInterval(function(){upd();if(find()||++n>40)clearInterval(iv)},250);
+})();
+</script>
+
+<p class="pv-note">Preview only. The rest of the home page continues below this as it is today. Not linked from the site.</p>
+</body></html>
