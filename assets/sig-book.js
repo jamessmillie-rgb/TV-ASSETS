@@ -103,7 +103,13 @@
 
     var prefer = browse ? null : (fromRef(opts.ref) || saved());
     var S = { venues: [], venue: null, slots: [], from: null, day: null, slot: null, origin: null, showAll: false };
-    var head = browse
+    var loc = browse && !!opts.locationOnly; // 5 Dec 2026 (James: "remove friction. get them to pay"): clinic + miles only before Pay, no dates or times
+    var head = loc
+      ? '<span class="tvsb-label">Optional</span><h3>Your nearest Randox Health clinic</h3>' +
+        '<p class="tvsb-sub">62 Randox Health clinics across the UK. You pick your clinic, date and time straight after paying.</p>' +
+        '<button class="tvsb-btn tvsb-open" id="tvsbOpen">Check my nearest clinic</button>' +
+        '<div id="tvsbBody" class="tvsb-hide">'
+      : browse
       // 12 Nov 2026: collapsed by default. With the picker open first, visitors searched clinics and left without paying
       // (Pay clicks fell from 27% of visits to 6%). Paying first is the main route again; the picker is one tap away.
       ? '<span class="tvsb-label">Optional</span><h3>Want to see clinics and times first?</h3>' +
@@ -127,7 +133,7 @@
     if (browse) {
       var openBody = function () { $('tvsbBody').classList.remove('tvsb-hide'); $('tvsbOpen').classList.add('tvsb-hide'); };
       $('tvsbOpen').addEventListener('click', function () { openBody(); try { $('tvsbPc').focus(); } catch (e) {} });
-      try { if (opts.postcode || saved()) openBody(); } catch (e) {}
+      try { if (opts.postcode || (!loc && saved())) openBody(); } catch (e) {}
     }
     function msg(text, kind) { var m = $('tvsbMsg'); m.textContent = text; m.className = 'tvsb-msg' + (kind ? ' ' + kind : ''); }
     function clearMsg() { $('tvsbMsg').className = 'tvsb-msg tvsb-hide'; }
@@ -148,7 +154,10 @@
       }).join('');
       $('tvsbAll').classList.toggle('tvsb-hide', S.showAll || list.length <= shown.length);
       Array.prototype.forEach.call($('tvsbVenues').querySelectorAll('.tvsb-venue'), function (b) {
-        b.addEventListener('click', function () { var v = venueById(b.getAttribute('data-id')); if (v) pickVenue(v, null); });
+        b.addEventListener('click', function () { var v = venueById(b.getAttribute('data-id')); if (!v) return;
+          if (loc) { Array.prototype.forEach.call($('tvsbVenues').querySelectorAll('.tvsb-venue'), function (x) { x.classList.toggle('on', x === b); });
+            msg('You choose your date and time at ' + rx(v.name) + ' straight after paying.', 'ok'); try { if (opts.onLocate) opts.onLocate(v); } catch (e) {} return; }
+          pickVenue(v, null); });
       });
     }
     function venueById(id) { return S.venues.filter(function (x) { return String(x.id) === String(id); })[0]; }
@@ -295,7 +304,7 @@
         var pv = prefer && venueById(prefer.venue);
         if (postcode) { $('tvsbPc').value = postcode; find(); } else renderVenues();
         if (pv) pickVenue(pv, prefer);
-        else if (browse) { var c = saved(); if (c && venueById(c.venue)) { showChosen(c); if (opts.onPick) opts.onPick(c); } }
+        else if (browse && !loc) { var c = saved(); if (c && venueById(c.venue)) { showChosen(c); if (opts.onPick) opts.onPick(c); } }
       });
     }
 
