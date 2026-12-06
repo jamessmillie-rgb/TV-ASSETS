@@ -36,7 +36,7 @@ var CSS=
 "#tvgn button.gn-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.06);color:#a3abb6;font-size:16px;line-height:30px;cursor:pointer;padding:0}"+
 "#tvgn button.gn-x:hover{background:rgba(255,255,255,.12);color:#fff}"+
 "@keyframes gnSweep{0%{left:-60%}100%{left:130%}}"+
-"@media(max-width:767px){#tvgn{grid-template-columns:62px minmax(0,1fr);gap:0 12px;padding:12px 14px 12px 12px;border-radius:18px}#tvgn .gn-card{width:62px;border-radius:7px}#tvgn .gn-card img{left:6px;top:6px;width:38px}#tvgn .gn-card b{left:6px;bottom:5px;font-size:6.5px}#tvgn h4{font-size:14.5px;padding-right:26px}#tvgn p{margin:3px 0 8px;font-size:12.5px;line-height:1.35}#tvgn a.gn-go{height:34px;padding:0 15px;font-size:13px}}"+
+"@media(max-width:767px){#tvgn{grid-template-columns:56px minmax(0,1fr);gap:0 12px;padding:10px 12px 10px 12px;border-radius:16px}#tvgn .gn-card{width:56px;border-radius:6px}#tvgn .gn-card img{left:5px;top:5px;width:34px}#tvgn .gn-card b{left:5px;bottom:4px;font-size:6px}#tvgn h4{font-size:14px;line-height:1.2;padding-right:28px}#tvgn p{display:none}#tvgn a.gn-go{height:auto;padding:0;margin-top:4px;background:none;color:#ffcf6e!important;font-size:13px;font-weight:800}#tvgn a.gn-go:after{content:'';position:absolute;inset:0;border-radius:16px}#tvgn button.gn-x{z-index:2;top:6px;right:6px}}"+
 "@media(min-width:768px){#tvgn{left:24px;right:auto;bottom:24px;width:400px}}"+
 "@media(prefers-reduced-motion:reduce){#tvgn{transition:opacity .2s ease}#tvgn .gn-card:after{animation:none;display:none}}";
 var box=null,shown=false,timer=null;
