@@ -168,10 +168,11 @@
   var timer = setTimeout(function () { fallback('timeout'); }, 12000);
   function loadStripe(cb) {
     if (window.Stripe) return cb(null);
-    var s = document.createElement('script'); s.src = 'https://js.stripe.com/v3/'; s.async = true;
-    s.onload = function () { cb(window.Stripe ? null : 'no_stripe'); };
-    s.onerror = function () { cb('stripe_js'); };
-    document.head.appendChild(s);
+    // The page head may already be loading Stripe.js (it starts earlier there); wait for that tag rather than adding a second.
+    var s = document.querySelector('script[src^="https://js.stripe.com/v3"]');
+    if (!s) { s = document.createElement('script'); s.src = 'https://js.stripe.com/v3/'; s.async = true; document.head.appendChild(s); }
+    s.addEventListener('load', function () { cb(window.Stripe ? null : 'no_stripe'); });
+    s.addEventListener('error', function () { cb('stripe_js'); });
   }
   loadStripe(function (err) {
     if (err) { clearTimeout(timer); return fallback(err); }
