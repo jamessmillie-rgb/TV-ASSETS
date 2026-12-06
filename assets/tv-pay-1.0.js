@@ -1,4 +1,4 @@
-/* TrueVitals embedded checkout 1.4 (1.4, 5 Dec 2026: Apex on /apex-longevity, loaded by the Apex page itself; Apex never stores or clears the come-back state) (1.3, 4 Dec 2026: Signature on /signature-phlebotomy behind SIG_ON, loaded there by sig-book.js) (1 Dec 2026, #119; James: "super premium super high trust. mention stripe"; 1.1 white sheet; 1.2 3 Dec: reopens an unpaid form when the visitor comes back within 24 h).
+/* TrueVitals embedded checkout 1.5 (1.5, 6 Dec 2026: Apex Book presses taken on window capture so the footer's Stripe-link code no longer sends cookie-accepting visitors to the payment link) (1.4, 5 Dec 2026: Apex on /apex-longevity, loaded by the Apex page itself; Apex never stores or clears the come-back state) (1.3, 4 Dec 2026: Signature on /signature-phlebotomy behind SIG_ON, loaded there by sig-book.js) (1 Dec 2026, #119; James: "super premium super high trust. mention stripe"; 1.1 white sheet; 1.2 3 Dec: reopens an unpaid form when the visitor comes back within 24 h).
    Shows Stripe Checkout inside the booking page instead of sending people to checkout.stripe.com.
    Loaded on /phlebotomy by clinic-map.js. The booking page's pay() calls TVPAY.go(order, fallback) and stops if it returns true.
    Switch: off for everyone unless ON below is true. One browser: ?tvpay=1 turns it on, ?tvpay=0 turns it off.
@@ -216,7 +216,28 @@
     return true;
   }
 
-  window.TVPAY = { on: enabled, sig: SIG_ON || MINE, go: go, close: function () { close('close'); }, version: '1.4' };
+  window.TVPAY = { on: enabled, sig: SIG_ON || MINE, go: go, close: function () { close('close'); }, version: '1.5' };
+
+  // Apex Book buttons (1.5, 6 Dec 2026, James 20:03: "apex longevity when pressing book takes me to a fucking stupid stripe link").
+  // The Apex page's own hook listens on document in the bubble phase, but the site footer's Stripe attribution code listens on
+  // document in the CAPTURE phase and, for anyone who accepted cookies (they have a session id), sends the press straight to the
+  // payment link (which converts the price to the visitor's currency). This listener is on window in the capture phase, so it runs
+  // before both, like the Signature hand-over in sig-book.js. If the form cannot open, the press carries on to the payment link
+  // with our reference added, exactly as before.
+  if (/^\/apex-longevity\/?$/.test(location.pathname)) {
+    var apexPass = false;
+    window.addEventListener('click', function (e) {
+      if (apexPass || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest && e.target.closest('a.apx-book[href*="buy.stripe.com"]');
+      if (!a || !enabled) return;
+      var sid = window.TV_SESSION; try { sid = sid || localStorage.getItem('tv_sid'); } catch (x) {}
+      var ok = go({ panel: 'apex', method: 'clinic', ref: 'p-apex' + (sid ? '_s-' + sid : '') }, function () { apexPass = true; try { a.click(); } finally { apexPass = false; } });
+      if (ok) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'tv_apex_book_click' }); } catch (x) {}
+      }
+    }, true);
+  }
 
   function resume() {
     var r = rGet();
