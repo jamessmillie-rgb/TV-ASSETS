@@ -296,7 +296,7 @@
       o.ref = [base, s ? 's-' + s : ''].filter(Boolean).join('_').substring(0, 190) || undefined;
       r.n = (r.n || 0) + 1; rSet(r);
       track({ step: 'resume', panel: o.panel, method: o.method, mins: Math.round((Date.now() - r.t) / 6e4), n: r.n, page: r.page ? 1 : 0 });
-      if (r.page) { location.replace(pageUrl(o, true)); return; }
+      if (r.page) { location.assign(pageUrl(o, true)); return; } // assign, not replace: Back from the checkout page must land on the booking page, which clears the record (6 Dec panel)
       go(o, function () {}, true);
     }).catch(function () {});
   }
