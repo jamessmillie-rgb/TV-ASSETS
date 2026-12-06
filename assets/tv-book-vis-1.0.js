@@ -44,9 +44,33 @@ function addons(){
 /* Clinic hours (James, 6 Dec 2026 23:32: "Clinic availability 7 days a week from 8am - book a slot after payment"): the header line
    "Clinics are open seven days a week." becomes "Clinic slots 7 days a week, from 8am." (the network's hours, not every clinic's). */
 function hours(){try{
+  var t=Date.now(),pause=t>=Date.UTC(2026,11,21)&&t<Date.UTC(2027,0,4);
   var ps=document.querySelectorAll('p');
   for(var i=0;i<ps.length;i++){var e=ps[i];if(e.children.length||e.textContent.indexOf('Clinics are open seven days a week.')<0)continue;
-    e.textContent=e.textContent.replace('Clinics are open seven days a week.','Clinic slots 7 days a week, from 8am.');}
+    if(!pause)e.textContent=e.textContent.replace('Clinics are open seven days a week.','Clinic slots 7 days a week, from 8am.');}
+  /* 6 Dec 23:4x (James: "Is the line also on the phlebotomy pages too? It's all about suring people up"): the same line under the
+     Pay button and in the desktop order card, for clinic orders only; left out during the Christmas pause (the page's own
+     Christmas line covers it). */
+  var cl=document.getElementById('bkClinic');if(!cl||pause)return;
+  var H='Clinic slots 7 days a week, from 8am.';
+  var nd=document.querySelector('.bk-nodate'),sp=null,li=null;
+  if(nd&&!nd.querySelector('.tvbv-hrs')){var tx=nd.firstChild;
+    if(tx&&tx.nodeType===3&&tx.textContent.indexOf('as soon as you have paid.')>=0){
+      var k=tx.textContent.indexOf('as soon as you have paid.')+'as soon as you have paid.'.length;
+      var rest=document.createTextNode(tx.textContent.slice(k));tx.textContent=tx.textContent.slice(0,k);
+      sp=document.createElement('span');sp.className='tvbv-hrs';sp.textContent=' '+H;
+      nd.insertBefore(rest,tx.nextSibling);nd.insertBefore(sp,rest);}}
+  var lis=document.querySelectorAll('li');
+  for(var j=0;j<lis.length;j++){if(lis[j].textContent.trim()==='Booking details by email straight after paying'){
+    li=lis[j].cloneNode(true);var w=document.createTreeWalker(li,4),n,last=null;while((n=w.nextNode()))last=n;
+    if(last){last.textContent=H.replace(/\.$/,'');li.className=(li.className?li.className+' ':'')+'tvbv-hrs-li';lis[j].parentNode.insertBefore(li,lis[j].nextSibling);}else li=null;
+    break;}}
+  function sync(){var home=document.getElementById('bkHome')||document.querySelector('.bk-opt[data-method="home"]');
+    var h=home&&home.classList.contains('on')&&!cl.classList.contains('on');
+    if(sp)sp.style.display=h?'none':'';if(li)li.style.display=h?'none':'';}
+  sync();
+  if(window.MutationObserver){var mo=new MutationObserver(sync);mo.observe(cl,{attributes:true,attributeFilter:['class']});
+    var hm=document.querySelector('.bk-opt[data-method="home"]');if(hm)mo.observe(hm,{attributes:true,attributeFilter:['class']});}
 }catch(e){}}
 function go(){
   placePc();setTimeout(placePc,800);hours();
