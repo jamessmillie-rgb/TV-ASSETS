@@ -1,3 +1,5 @@
+/* 6 Dec 2026: re-saving the quiz must not wipe the member's other fields. Memberstack treated a quiz-only update as 'marketing-opt-in' false (sign-ups opted in: 63-67% without the re-save, 28% on 13-21 Nov and 0% since 5 Dec with it), so every quiz re-save sends the member's current fields back with it. */
+window.tvSaveQuiz=window.tvSaveQuiz||function(qd){var M=window.$memberstackDom;if(!M||!M.updateMember)return Promise.reject(new Error('no memberstack'));return Promise.resolve(M.getCurrentMember?M.getCurrentMember():null).catch(function(){return null}).then(function(r){var cf=(r&&r.data&&r.data.customFields)||{},o={};for(var k in cf){if(Object.prototype.hasOwnProperty.call(cf,k)&&k!=='quiz-data'&&cf[k]!==null&&cf[k]!==undefined)o[k]=cf[k]}o['quiz-data']=qd;return M.updateMember({customFields:o})})};
 /* TrueVitals quiz results and dashboard map, next version (12 Nov 2026). Built from quiz-results.js; scoring is unchanged.
    Changes: the panel recommendation, price and Book button sit directly under the headline; Book buttons go to the
    booking page; summary() is exported for the quiz's sign-up screen. */
@@ -249,7 +251,7 @@ async function init(){
   await wait();
   let {q,m}=await loadQuiz();
   // answers completed while logged out live in localStorage; once the person logs in, save them to their account
-  if(m&&m.id&&!(m.customFields&&m.customFields['quiz-data'])){try{const l=localStorage.getItem('truevitalsQuiz');if(l){await window.$memberstackDom.updateMember({customFields:{'quiz-data':l}});q=JSON.parse(l)}}catch(e){}}
+  if(m&&m.id&&!(m.customFields&&m.customFields['quiz-data'])){try{const l=localStorage.getItem('truevitalsQuiz');if(l){await window.tvSaveQuiz(l);q=JSON.parse(l)}}catch(e){}}
   const first=m&&m.customFields&&m.customFields['first-name'];
   if(!q){root.querySelector('.rhead h1').textContent='Complete your assessment to build your map.';root.querySelector('.rhead p').innerHTML='About three minutes. <a href="/quiz" style="color:#2ce4ad;font-weight:600">Start the assessment</a>.';document.querySelectorAll('.results .sec,.results .close,.rbar').forEach(e=>e.style.display='none');return}
   renderResults(q);

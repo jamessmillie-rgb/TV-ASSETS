@@ -1,3 +1,5 @@
+/* 6 Dec 2026: re-saving the quiz must not wipe the member's other fields. Memberstack treated a quiz-only update as 'marketing-opt-in' false (sign-ups opted in: 63-67% without the re-save, 28% on 13-21 Nov and 0% since 5 Dec with it), so every quiz re-save sends the member's current fields back with it. */
+window.tvSaveQuiz=window.tvSaveQuiz||function(qd){var M=window.$memberstackDom;if(!M||!M.updateMember)return Promise.reject(new Error('no memberstack'));return Promise.resolve(M.getCurrentMember?M.getCurrentMember():null).catch(function(){return null}).then(function(r){var cf=(r&&r.data&&r.data.customFields)||{},o={};for(var k in cf){if(Object.prototype.hasOwnProperty.call(cf,k)&&k!=='quiz-data'&&cf[k]!==null&&cf[k]!==undefined)o[k]=cf[k]}o['quiz-data']=qd;return M.updateMember({customFields:o})})};
 /* ROLLED BACK 21 Nov 2026 (James: "get things back to where they were"; prospects who finished the new quiz bought within a day 2 of 31 times vs 19 of 78 before 12 Nov): everyone gets the pre-12 Nov quiz in THIS file again (sign-up via /join, results on /quiz-results). ?tvnext=5 (or 4) puts one browser on quiz-5.js (quiz-4.js) for testing; ?tvnext=1 or ?tvnext=0 puts it back on this file. Evidence: truevitals.crm docs/knowledge/checkout-drop-2026-11-21.md */
 /* LIVE 13 Nov 2026 (James: "if ur happy with quiz push it"): quiz-5.js is the default for everyone. ?tvnext=4 puts one browser back on quiz-4.js,
    ?tvnext=1 clears that. To roll EVERYONE back to quiz-4.js, revert this commit (or set window.TV_QUIZ_DEFAULT=4 before this file).
@@ -180,7 +182,7 @@ function finish(){
         if(!window.$memberstackDom)return; clearInterval(t);
         window.$memberstackDom.getCurrentMember().then(r=>{
           const m=r&&r.data;
-          if(m&&m.id){ window.$memberstackDom.updateMember({customFields:{"quiz-data":quizJSON}}).then(()=>go('/dashboard')).catch(()=>go('/dashboard')) }
+          if(m&&m.id){ window.tvSaveQuiz(quizJSON).then(()=>go('/dashboard')).catch(()=>go('/dashboard')) }
           else go(guestTo());
         }).catch(()=>go(guestTo()));
       },100);

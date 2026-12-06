@@ -1,3 +1,5 @@
+/* 6 Dec 2026: re-saving the quiz must not wipe the member's other fields. Memberstack treated a quiz-only update as 'marketing-opt-in' false (sign-ups opted in: 63-67% without the re-save, 28% on 13-21 Nov and 0% since 5 Dec with it), so every quiz re-save sends the member's current fields back with it. */
+window.tvSaveQuiz=window.tvSaveQuiz||function(qd){var M=window.$memberstackDom;if(!M||!M.updateMember)return Promise.reject(new Error('no memberstack'));return Promise.resolve(M.getCurrentMember?M.getCurrentMember():null).catch(function(){return null}).then(function(r){var cf=(r&&r.data&&r.data.customFields)||{},o={};for(var k in cf){if(Object.prototype.hasOwnProperty.call(cf,k)&&k!=='quiz-data'&&cf[k]!==null&&cf[k]!==undefined)o[k]=cf[k]}o['quiz-data']=qd;return M.updateMember({customFields:o})})};
 /* quiz-results-7.js: RESULTS V8 (2 Dec 2026), the approved g-final design ("round 3 is insanely good. I want it live") driven by each member's own answers. Loaded by quiz-results.js only in a browser that opened a results or dashboard page with ?tvres=7 (?tvres=0 switches it off) until it is made the default. Built by truevitals.crm scripts/quiz-results-v8-2026-12-02/build.py from quiz-results.js + logic.js + figure.js + page.js + page.css; do not edit by hand. Any error falls back to the existing results page. */
 (function(){
 const SYS={
@@ -1202,7 +1204,7 @@ function saveCard(){const box=document.getElementById('xsave');if(!box||opt.memb
     try{await ms.signupMemberEmailPassword({email:em,password:pw,customFields:{'first-name':fn,'surname':sn,'dob':q.dob||'','gender':q.gender||'','marketing-opt-in':!!f.mk.checked,'quiz-data':qd}});
       try{localStorage.setItem('tv_signup_at',String(Date.now()))}catch(e){}
       /* the CRM quiz record is written on Memberstack's member.updated: save the answers once more after 6 s (as quiz-results.js does after /join) */
-      setTimeout(()=>{try{Promise.resolve(ms.updateMember({customFields:{'quiz-data':qd}})).then(()=>{try{localStorage.setItem('tv_qd_resaved','1')}catch(e){}}).catch(()=>{})}catch(e){}},6000);
+      setTimeout(()=>{try{Promise.resolve(window.tvSaveQuiz(qd)).then(()=>{try{localStorage.setItem('tv_qd_resaved','1')}catch(e){}}).catch(()=>{})}catch(e){}},6000);
       try{if(window.fbq&&!localStorage.getItem('tv_cr_sent')){fbq('track','CompleteRegistration');localStorage.setItem('tv_cr_sent','1')}}catch(e){}
       document.getElementById('xsavec').innerHTML='<div class="x-save-h"><b>Saved</b><span>Your results are on your account. We have sent a link to '+esc(em)+' to confirm it.</span></div>';
       track('save_ok')}
@@ -1283,11 +1285,11 @@ async function init(){
   await wait();
   let {q,m}=await loadQuiz();
   // answers completed while logged out live in localStorage; once the person logs in, save them to their account
-  if(m&&m.id&&!(m.customFields&&m.customFields['quiz-data'])){try{const l=localStorage.getItem('truevitalsQuiz');if(l){await window.$memberstackDom.updateMember({customFields:{'quiz-data':l}});q=JSON.parse(l)}}catch(e){}}
+  if(m&&m.id&&!(m.customFields&&m.customFields['quiz-data'])){try{const l=localStorage.getItem('truevitalsQuiz');if(l){await window.tvSaveQuiz(l);q=JSON.parse(l)}}catch(e){}}
   // 2 Dec 2026: people now see their results straight after creating an account, before confirming their email. The CRM quiz
   // record is written on Memberstack's member.updated, which until now came from the confirmation; re-save the answers once so it
   // still arrives (the report pipeline needs the tested person's own quiz).
-  try{const t=+localStorage.getItem('tv_signup_at')||0;if(m&&m.id&&!m.verified&&t&&Date.now()-t<30*60e3&&!localStorage.getItem('tv_qd_resaved')){setTimeout(()=>{try{const qd=(m.customFields&&m.customFields['quiz-data'])||localStorage.getItem('truevitalsQuiz');if(qd)Promise.resolve(window.$memberstackDom.updateMember({customFields:{'quiz-data':typeof qd==='string'?qd:JSON.stringify(qd)}})).then(()=>{try{localStorage.setItem('tv_qd_resaved','1')}catch(e){}}).catch(()=>{})}catch(e){}},6000)}}catch(e){}
+  try{const t=+localStorage.getItem('tv_signup_at')||0;if(m&&m.id&&!m.verified&&t&&Date.now()-t<30*60e3&&!localStorage.getItem('tv_qd_resaved')){setTimeout(()=>{try{const qd=(m.customFields&&m.customFields['quiz-data'])||localStorage.getItem('truevitalsQuiz');if(qd)Promise.resolve(window.tvSaveQuiz(typeof qd==='string'?qd:JSON.stringify(qd))).then(()=>{try{localStorage.setItem('tv_qd_resaved','1')}catch(e){}}).catch(()=>{})}catch(e){}},6000)}}catch(e){}
   const first=m&&m.customFields&&m.customFields['first-name'];
   if(!q&&!m){root.querySelector('.rhead h1').textContent='Log in to see your results.';root.querySelector('.rhead p').innerHTML='Your answers are saved to your account, so they are there on any device. <a href="/login?next=/quiz-results" style="color:#2ce4ad;font-weight:600">Log in</a>. New here? <a href="/quiz" style="color:#2ce4ad;font-weight:600">Take the free 3-minute quiz</a>.';document.querySelectorAll('.results .sec,.results .close,.rbar').forEach(e=>e.style.display='none');try{v8track('signed_out_login_prompt',{})}catch(e){}return}
   if(!q){root.querySelector('.rhead h1').textContent='Complete your assessment to build your map.';root.querySelector('.rhead p').innerHTML='About three minutes. <a href="/quiz" style="color:#2ce4ad;font-weight:600">Start the assessment</a>.';document.querySelectorAll('.results .sec,.results .close,.rbar').forEach(e=>e.style.display='none');return}

@@ -1,3 +1,5 @@
+/* 6 Dec 2026: re-saving the quiz must not wipe the member's other fields. Memberstack treated a quiz-only update as 'marketing-opt-in' false (sign-ups opted in: 63-67% without the re-save, 28% on 13-21 Nov and 0% since 5 Dec with it), so every quiz re-save sends the member's current fields back with it. */
+window.tvSaveQuiz=window.tvSaveQuiz||function(qd){var M=window.$memberstackDom;if(!M||!M.updateMember)return Promise.reject(new Error('no memberstack'));return Promise.resolve(M.getCurrentMember?M.getCurrentMember():null).catch(function(){return null}).then(function(r){var cf=(r&&r.data&&r.data.customFields)||{},o={};for(var k in cf){if(Object.prototype.hasOwnProperty.call(cf,k)&&k!=='quiz-data'&&cf[k]!==null&&cf[k]!==undefined)o[k]=cf[k]}o['quiz-data']=qd;return M.updateMember({customFields:o})})};
 /* TrueVitals quiz v5 PREVIEW (13 Nov 2026). Loaded only in a browser that opened /quiz?tvnext=5 (quiz.js switch); ?tvnext=1 goes back.
    What is new: the first question is the landing screen; a live body map lights up and explains itself as people answer; progress
    is shown as body systems read; the sign-up shows the person's own findings first; after sign-up (or for a logged-in member who has
@@ -264,9 +266,9 @@ function finish(){
   getMember().then(async m=>{
     // the scorer file failed to load: fall back to the previous flow (results page for members, full sign-up form otherwise)
     if(!TVR)await loadResults();
-    if(!TVR){if(m&&m.id){try{await window.$memberstackDom.updateMember({customFields:{'quiz-data':json}})}catch(e){}nav(purchased?'/dashboard':'/quiz-results')}else nav('/join?redirect=/dashboard');return}
+    if(!TVR){if(m&&m.id){try{await window.tvSaveQuiz(json)}catch(e){}nav(purchased?'/dashboard':'/quiz-results')}else nav('/join?redirect=/dashboard');return}
     if(m&&m.id){
-      try{await window.$memberstackDom.updateMember({customFields:{'quiz-data':json}})}catch(e){}
+      try{await window.tvSaveQuiz(json)}catch(e){}
       await wait(1500);
       if(purchased){nav('/dashboard');return}
       showResults(out,false);
@@ -326,7 +328,7 @@ function gate(out,json){
       Promise.resolve().then(()=>window.$memberstackDom.signupMemberEmailPassword(data)).then(()=>{fresh=true;out['first-name']=name;showResults(out,true);
         // safety net: save the answers once more a few seconds later so Memberstack sends member.updated and the CRM records the quiz
         // even if this visitor never loads another page (the old flow always went on to /verification)
-        setTimeout(()=>{try{Promise.resolve(window.$memberstackDom.updateMember({customFields:{'quiz-data':json}})).catch(()=>{})}catch(e){}},6000)}).catch(e=>{const m=((e&&e.message)||'').toLowerCase();
+        setTimeout(()=>{try{Promise.resolve(window.tvSaveQuiz(json)).catch(()=>{})}catch(e){}},6000)}).catch(e=>{const m=((e&&e.message)||'').toLowerCase();
         if(m.includes('already exists')||m.includes('email is taken')||m.includes('duplicate')||m.includes('already taken'))fail('An account with this email already exists. <a href="/login?email='+encodeURIComponent(email)+'">Log in instead</a> and your map will be saved to it.');
         else if(m.includes('invalid email'))fail('Please enter a valid email address.');else if(m.includes('password'))fail('Please choose a longer password, at least 8 characters.');
         else if(m.includes('network')||m.includes('timeout')||m.includes('fetch'))fail('Connection problem. Please check your internet and try again.');

@@ -1,3 +1,5 @@
+/* 6 Dec 2026: re-saving the quiz must not wipe the member's other fields. Memberstack treated a quiz-only update as 'marketing-opt-in' false (sign-ups opted in: 63-67% without the re-save, 28% on 13-21 Nov and 0% since 5 Dec with it), so every quiz re-save sends the member's current fields back with it. */
+window.tvSaveQuiz=window.tvSaveQuiz||function(qd){var M=window.$memberstackDom;if(!M||!M.updateMember)return Promise.reject(new Error('no memberstack'));return Promise.resolve(M.getCurrentMember?M.getCurrentMember():null).catch(function(){return null}).then(function(r){var cf=(r&&r.data&&r.data.customFields)||{},o={};for(var k in cf){if(Object.prototype.hasOwnProperty.call(cf,k)&&k!=='quiz-data'&&cf[k]!==null&&cf[k]!==undefined)o[k]=cf[k]}o['quiz-data']=qd;return M.updateMember({customFields:o})})};
 /* ROLLED BACK 21 Nov 2026 with quiz.js: /quiz-results and /dashboard use the pre-12 Nov results in THIS file again (it also corrects the old embed facts at render). ?tvnext=5 (or 4) loads quiz-results-5.js for one browser; ?tvnext=1 or 0 puts it back. */
 /* 13 Nov 2026: /quiz-results and /dashboard now load quiz-results-5.js (= quiz-results-4.js with the scorer fixed for options that contain
    ", ", so the map matches the one the new quiz shows). Falls back to quiz-results-4.js if -5 fails to load. */
@@ -222,11 +224,11 @@ async function init(){
   await wait();
   let {q,m}=await loadQuiz();
   // answers completed while logged out live in localStorage; once the person logs in, save them to their account
-  if(m&&m.id&&!(m.customFields&&m.customFields['quiz-data'])){try{const l=localStorage.getItem('truevitalsQuiz');if(l){await window.$memberstackDom.updateMember({customFields:{'quiz-data':l}});q=JSON.parse(l)}}catch(e){}}
+  if(m&&m.id&&!(m.customFields&&m.customFields['quiz-data'])){try{const l=localStorage.getItem('truevitalsQuiz');if(l){await window.tvSaveQuiz(l);q=JSON.parse(l)}}catch(e){}}
   // 2 Dec 2026: people now see their results straight after creating an account, before confirming their email. The CRM quiz
   // record is written on Memberstack's member.updated, which until now came from the confirmation; re-save the answers once so it
   // still arrives (the report pipeline needs the tested person's own quiz).
-  try{const t=+localStorage.getItem('tv_signup_at')||0;if(m&&m.id&&!m.verified&&t&&Date.now()-t<30*60e3&&!localStorage.getItem('tv_qd_resaved')){setTimeout(()=>{try{const qd=(m.customFields&&m.customFields['quiz-data'])||localStorage.getItem('truevitalsQuiz');if(qd)Promise.resolve(window.$memberstackDom.updateMember({customFields:{'quiz-data':typeof qd==='string'?qd:JSON.stringify(qd)}})).then(()=>{try{localStorage.setItem('tv_qd_resaved','1')}catch(e){}}).catch(()=>{})}catch(e){}},6000)}}catch(e){}
+  try{const t=+localStorage.getItem('tv_signup_at')||0;if(m&&m.id&&!m.verified&&t&&Date.now()-t<30*60e3&&!localStorage.getItem('tv_qd_resaved')){setTimeout(()=>{try{const qd=(m.customFields&&m.customFields['quiz-data'])||localStorage.getItem('truevitalsQuiz');if(qd)Promise.resolve(window.tvSaveQuiz(typeof qd==='string'?qd:JSON.stringify(qd))).then(()=>{try{localStorage.setItem('tv_qd_resaved','1')}catch(e){}}).catch(()=>{})}catch(e){}},6000)}}catch(e){}
   const first=m&&m.customFields&&m.customFields['first-name'];
   if(!q){root.querySelector('.rhead h1').textContent='Complete your assessment to build your map.';root.querySelector('.rhead p').innerHTML='About three minutes. <a href="/quiz" style="color:#2ce4ad;font-weight:600">Start the assessment</a>.';document.querySelectorAll('.results .sec,.results .close,.rbar').forEach(e=>e.style.display='none');return}
   renderResults(q);

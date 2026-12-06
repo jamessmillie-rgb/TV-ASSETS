@@ -1,3 +1,5 @@
+/* 6 Dec 2026: re-saving the quiz must not wipe the member's other fields. Memberstack treated a quiz-only update as 'marketing-opt-in' false (sign-ups opted in: 63-67% without the re-save, 28% on 13-21 Nov and 0% since 5 Dec with it), so every quiz re-save sends the member's current fields back with it. */
+window.tvSaveQuiz=window.tvSaveQuiz||function(qd){var M=window.$memberstackDom;if(!M||!M.updateMember)return Promise.reject(new Error('no memberstack'));return Promise.resolve(M.getCurrentMember?M.getCurrentMember():null).catch(function(){return null}).then(function(r){var cf=(r&&r.data&&r.data.customFields)||{},o={};for(var k in cf){if(Object.prototype.hasOwnProperty.call(cf,k)&&k!=='quiz-data'&&cf[k]!==null&&cf[k]!==undefined)o[k]=cf[k]}o['quiz-data']=qd;return M.updateMember({customFields:o})})};
 /* TrueVitals quiz, next version (12 Nov 2026). Built from quiz.js; answer keys and formats are unchanged.
    Changes: goals asked first, women-only options hidden from men, shorter end screen, and a shorter sign-up shown
    inside the quiz for people without an account (falls back to /join on any problem). */
@@ -158,7 +160,7 @@ function finish(){
         if(!window.$memberstackDom)return; clearInterval(t);
         window.$memberstackDom.getCurrentMember().then(r=>{
           const m=r&&r.data;
-          if(m&&m.id){ window.$memberstackDom.updateMember({customFields:{"quiz-data":quizJSON}}).then(()=>go('/dashboard')).catch(()=>go('/dashboard')) }
+          if(m&&m.id){ window.tvSaveQuiz(quizJSON).then(()=>go('/dashboard')).catch(()=>go('/dashboard')) }
           else setTimeout(()=>{try{gate(quizJSON)}catch(e){go('/join?redirect=/dashboard')}},Math.max(0,900-(Date.now()-started)));
         }).catch(()=>go('/join?redirect=/dashboard'));
       },100);
