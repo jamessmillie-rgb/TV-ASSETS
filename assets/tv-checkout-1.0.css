@@ -1,0 +1,73 @@
+/* TrueVitals checkout page 1.0 (6 Dec 2026). Styles for www.truevitals.co.uk/checkout (tv-checkout-1.0.js).
+   Same colours and fonts as the booking page: white, ink #111, mist #F5F8F8, mint #2ce4ad. */
+@font-face{font-family:'TV Inter Tight';src:url(https://results.truevitals.co.uk/assets/fonts/inter-tight-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+.section-navbar,.section-footer,#tvub,#tvrs,#tvfr,.tvpc,[data-tvpc]{display:none!important}
+html,body{background:#fff}
+#tvco{--ink:#111;--mut:#5f6670;--mist:#F5F8F8;--mint:#2ce4ad;--deep:#1fb599;--line:rgba(17,17,17,.09);font-family:Montserrat,system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;min-height:100vh;-webkit-font-smoothing:antialiased;text-align:left}
+#tvco *{box-sizing:border-box}
+#tvco a{color:inherit}
+#tvco button{font:inherit}
+#tvco .co-top{border-bottom:1px solid var(--line);background:#fff}
+#tvco .co-top-in{max-width:1080px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+#tvco .co-logo{display:block;line-height:0}
+#tvco .co-logo img{height:30px;width:auto;display:block}
+#tvco .co-secure{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+#tvco .co-wrap{max-width:1080px;margin:0 auto;padding:14px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "card" "pay" "incl" "trust" "steps";gap:16px}
+#tvco .co-head{grid-area:head}
+#tvco .co-card{grid-area:card}
+#tvco .co-pay{grid-area:pay;min-width:0}
+#tvco .co-trust{grid-area:trust}
+#tvco .co-incl{grid-area:incl;background:var(--mist);border-radius:18px;padding:16px 16px 18px}
+#tvco .co-incl h2{font-size:15px;margin:0 0 12px}
+#tvco .co-steps{grid-area:steps}
+#tvco .co-back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 0;margin:0 0 4px;color:var(--mut);font-size:13px;font-weight:600;cursor:pointer}
+#tvco .co-back:hover{color:var(--ink)}
+#tvco h1{font-family:'TV Inter Tight','Inter Tight',Montserrat,sans-serif;font-weight:800;font-size:27px;line-height:1.1;letter-spacing:-.025em;margin:0 0 6px;color:var(--ink)}
+#tvco .co-sub{margin:0;font-size:14px;line-height:1.5;color:var(--mut);font-weight:500;max-width:46ch}
+#tvco .co-card{background:var(--mist);border-radius:18px;padding:12px 12px 12px 12px}
+#tvco .co-item{display:flex;align-items:center;gap:14px}
+#tvco .co-item img{width:64px;height:48px;border-radius:10px;object-fit:cover;background:#e9eeee;flex-shrink:0}
+#tvco .co-item-t{flex:1;min-width:0}
+#tvco .co-item-t b{display:block;font-family:'TV Inter Tight','Inter Tight',Montserrat,sans-serif;font-size:18px;font-weight:800;letter-spacing:-.015em;line-height:1.2}
+#tvco .co-item-t span{display:block;font-size:12.5px;color:var(--mut);font-weight:600;margin-top:2px}
+#tvco .co-chg{border:0;background:#fff;border-radius:100px;padding:8px 14px;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer;flex-shrink:0}
+#tvco .co-chg:hover{background:#e9eeee}
+#tvco .co-inc{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+#tvco .co-inc li{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.45;font-weight:600;color:#2b3036}
+#tvco .co-inc li svg{flex-shrink:0;margin-top:2px}
+#tvco .co-add{margin:10px 0 0;padding:10px 12px;background:#fff;border-radius:12px;font-size:12.5px;line-height:1.45;font-weight:600;color:#2b3036}
+#tvco .co-add b{font-weight:800;color:var(--ink)}
+#tvco .co-pay{background:#fff;min-height:420px;position:relative}
+#tvco .co-mount{min-height:0}
+#tvco .co-wait{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:140px 20px;color:var(--mut);font-size:13px;font-weight:600}
+#tvco .co-spin{width:28px;height:28px;border-radius:50%;border:3px solid #e6eaea;border-top-color:var(--mint);animation:cospin .8s linear infinite}
+@keyframes cospin{to{transform:rotate(360deg)}}
+#tvco .co-err{padding:48px 22px;text-align:center;font-size:14px;line-height:1.55;color:#2b3036;font-weight:600}
+#tvco .co-err b{display:block;font-family:'TV Inter Tight','Inter Tight',Montserrat,sans-serif;font-size:19px;font-weight:800;margin-bottom:6px;color:var(--ink)}
+#tvco .co-err button{margin-top:16px;border:0;border-radius:100px;background:var(--mint);color:#04211a;padding:13px 22px;font-size:13px;font-weight:800;cursor:pointer}
+#tvco .co-trust{list-style:none;margin:0;padding:4px 16px;background:var(--mist);border-radius:18px}
+#tvco .co-trust li{display:flex;gap:12px;align-items:center;padding:12px 0;font-size:12.5px;line-height:1.5;font-weight:600;color:#2b3036}
+#tvco .co-trust li+li{border-top:1px solid rgba(17,17,17,.07)}
+#tvco .co-trust b{color:var(--ink);font-weight:800}
+#tvco .co-trust img.co-md{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 20%;flex-shrink:0;border:1.5px solid var(--mint)}
+#tvco .co-ic{width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#tvco .co-tp{height:15px;width:auto;vertical-align:-2px;margin-left:2px}
+#tvco .co-steps{padding:4px 2px 0}
+#tvco h2{font-family:'TV Inter Tight','Inter Tight',Montserrat,sans-serif;font-size:17px;font-weight:800;letter-spacing:-.015em;margin:0 0 12px;color:var(--ink)}
+#tvco .co-steps ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:cos}
+#tvco .co-steps li{counter-increment:cos;display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.5;color:#2b3036;font-weight:500}
+#tvco .co-steps li::before{content:counter(cos);width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:-1px}
+#tvco .co-steps li b{color:var(--ink);font-weight:700}
+#tvco .co-help{margin:16px 0 0;font-size:12.5px;line-height:1.5;color:var(--mut);font-weight:500}
+#tvco .co-help a{color:var(--ink);font-weight:700}
+#tvco .co-foot{border-top:1px solid var(--line);max-width:1080px;margin:0 auto;padding:18px 20px 28px;font-size:12px;color:var(--mut);font-weight:500}
+#tvco button:focus-visible,#tvco a:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+@media (min-width:900px){
+  #tvco .co-top-in{padding:0 32px;max-width:1000px}
+  #tvco .co-wrap{padding:32px 32px 56px;max-width:1000px;grid-template-columns:minmax(0,460px) minmax(0,400px);justify-content:space-between;grid-template-areas:"head card" "pay incl" "pay trust" "pay steps" "pay .";grid-template-rows:auto auto auto auto 1fr;column-gap:48px;row-gap:20px}
+  #tvco h1{font-size:36px}
+  #tvco .co-card{align-self:end;padding:14px}
+  #tvco .co-foot{padding:18px 32px 32px;max-width:1000px}
+}
+@media (max-width:380px){#tvco .co-secure span{display:none}}
+@media (prefers-reduced-motion:reduce){#tvco .co-spin{animation-duration:2s}}

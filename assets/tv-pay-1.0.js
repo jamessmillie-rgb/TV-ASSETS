@@ -1,4 +1,4 @@
-/* TrueVitals embedded checkout 1.6 (1.6, 6 Dec 2026: Pay on /apex-phlebotomy too) (1.5, 6 Dec 2026: Apex Book presses taken on window capture so the footer's Stripe-link code no longer sends cookie-accepting visitors to the payment link) (1.4, 5 Dec 2026: Apex on /apex-longevity, loaded by the Apex page itself; Apex never stores or clears the come-back state) (1.3, 4 Dec 2026: Signature on /signature-phlebotomy behind SIG_ON, loaded there by sig-book.js) (1 Dec 2026, #119; James: "super premium super high trust. mention stripe"; 1.1 white sheet; 1.2 3 Dec: reopens an unpaid form when the visitor comes back within 24 h).
+/* TrueVitals embedded checkout 1.7 (1.7, 6 Dec 2026: phones can be sent to the full checkout page www.truevitals.co.uk/checkout instead of the sheet; switch PAGE, off until that page is published) (1.6, 6 Dec 2026: Pay on /apex-phlebotomy too) (1.5, 6 Dec 2026: Apex Book presses taken on window capture so the footer's Stripe-link code no longer sends cookie-accepting visitors to the payment link) (1.4, 5 Dec 2026: Apex on /apex-longevity, loaded by the Apex page itself; Apex never stores or clears the come-back state) (1.3, 4 Dec 2026: Signature on /signature-phlebotomy behind SIG_ON, loaded there by sig-book.js) (1 Dec 2026, #119; James: "super premium super high trust. mention stripe"; 1.1 white sheet; 1.2 3 Dec: reopens an unpaid form when the visitor comes back within 24 h).
    Shows Stripe Checkout inside the booking page instead of sending people to checkout.stripe.com.
    Loaded on /phlebotomy by clinic-map.js. The booking page's pay() calls TVPAY.go(order, fallback) and stops if it returns true.
    Switch: off for everyone unless ON below is true. One browser: ?tvpay=1 turns it on, ?tvpay=0 turns it off.
@@ -24,6 +24,27 @@
   var SIG_ON = true; // on for everyone 4 Dec 2026 ~22:00 (James: "Just do it. I trust u have done it right I cba testing"); set false to send Signature back to the payment link
   var MINE = mine();
   var enabled = ON || MINE;
+  // Full checkout page for phones (1.7, 6 Dec 2026, James 21:42: "build it now ... maximum trust please. look at what others do").
+  // Every competitor takes payment on a page of its own site (Forth: Stripe built into its own checkout page). With PAGE on, a
+  // phone Pay press for one person on Ultimate or Advanced goes to /checkout (tv-checkout-1.0.js) instead of opening the sheet:
+  // a real page, so Back, reloads and the phone closing the tab behave like any other page. Desktop, groups, Signature and Apex
+  // keep the sheet. One browser: ?tvco=1 turns it on, ?tvco=0 back off.
+  var PAGE = false; // set true only after /checkout is published and checked live as a visitor
+  var PAGE_MINE = (function () {
+    try {
+      var q = new URLSearchParams(location.search).get('tvco');
+      if (q === '1') localStorage.setItem('tvco', '1');
+      if (q === '0') localStorage.removeItem('tvco');
+      return localStorage.getItem('tvco') === '1';
+    } catch (e) { return false; }
+  })();
+  function pageUrl(o, resumed) {
+    var u = '/checkout?panel=' + o.panel + '&method=' + (o.method === 'home' ? 'home' : 'clinic');
+    if (o.addons && o.addons.length) u += '&addons=' + o.addons.join(',');
+    if (o.ref) u += '&ref=' + encodeURIComponent(o.ref);
+    return u + (resumed ? '&resume=1' : '');
+  }
+  function navType() { try { var n = performance.getEntriesByType('navigation')[0]; return n ? n.type : ''; } catch (e) { return ''; } }
   // One-off test (1 Dec 2026, James's £0 run): ?tvpaycs=<client secret of a session made by hand> opens that session in the
   // sheet on page load, skipping the Worker. A client secret only lets someone pay that one session. Removed from the address
   // bar straight away. Nothing is tracked for it.
@@ -142,6 +163,12 @@
     if (!enabled || state || skipOnce) return false;
     order = order || {};
     if (order.panel === 'signature' && !(SIG_ON || MINE || TEST)) return false;
+    if ((PAGE || PAGE_MINE) && !TEST && (window.innerWidth || 1e4) < 640 && !(order.people && order.people.length > 1) && (order.panel === 'ultimate' || order.panel === 'advanced')) {
+      if (!resumed) rSet({ o: { panel: order.panel, method: order.method, addons: order.addons || [], ref: order.ref }, t: Date.now(), n: 0, page: 1 });
+      track({ step: 'to_page', panel: order.panel, method: order.method, addons: (order.addons || []).length });
+      location.assign(pageUrl(order, resumed));
+      return true;
+    }
     // Apex (5 Dec 2026): paid from its own page, which has no come-back flow, so it neither saves nor clears the state that
     // reopens an unpaid Ultimate/Advanced/Signature form on the booking pages.
     var noR = order.panel === 'apex';
@@ -222,7 +249,7 @@
     return true;
   }
 
-  window.TVPAY = { on: enabled, sig: SIG_ON || MINE, go: go, close: function () { close('close'); }, version: '1.6' };
+  window.TVPAY = { on: enabled, sig: SIG_ON || MINE, page: PAGE || PAGE_MINE, go: go, close: function () { close('close'); }, version: '1.7' };
 
   // Apex Book buttons (1.5, 6 Dec 2026, James 20:03: "apex longevity when pressing book takes me to a fucking stupid stripe link").
   // The Apex page's own hook listens on document in the bubble phase, but the site footer's Stripe attribution code listens on
@@ -252,6 +279,8 @@
   function resume() {
     var r = rGet();
     if (!r) { rDrop(); return; }
+    // An order from the checkout page (1.7): Back from /checkout to here is a deliberate leave, like closing the sheet.
+    if (r.page && navType() === 'back_forward') { rDrop(); return; }
     // Ultimate/Advanced reopen on /phlebotomy, Signature on /signature-phlebotomy, never the other way round.
     var onSig = /^\/signature-phlebotomy\/?$/.test(location.pathname), onBk = /^\/phlebotomy\/?$/.test(location.pathname);
     if (!r.sid || (r.n || 0) >= RMAX || !(onSig ? r.o.panel === 'signature' : onBk && r.o.panel !== 'signature')) return;
@@ -266,10 +295,13 @@
       var base = String(o.ref || '').replace(/(^|_)s-[^_]*$/, '');
       o.ref = [base, s ? 's-' + s : ''].filter(Boolean).join('_').substring(0, 190) || undefined;
       r.n = (r.n || 0) + 1; rSet(r);
-      track({ step: 'resume', panel: o.panel, method: o.method, mins: Math.round((Date.now() - r.t) / 6e4), n: r.n });
+      track({ step: 'resume', panel: o.panel, method: o.method, mins: Math.round((Date.now() - r.t) / 6e4), n: r.n, page: r.page ? 1 : 0 });
+      if (r.page) { location.replace(pageUrl(o, true)); return; }
       go(o, function () {}, true);
     }).catch(function () {});
   }
+  // Back from /checkout restored from the browser's page cache runs no scripts: drop the checkout page's record here too.
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { var r = rGet(); if (r && r.page) rDrop(); } });
   if (enabled && !TEST) {
     var startResume = function () { setTimeout(resume, 700); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startResume); else startResume();
