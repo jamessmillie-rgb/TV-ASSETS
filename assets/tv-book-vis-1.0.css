@@ -26,3 +26,11 @@
 @keyframes bkvLit{0%{box-shadow:0 0 0 0 rgba(44,228,173,.55)}100%{box-shadow:0 0 0 10px rgba(44,228,173,0)}}
 @media (min-width:900px){.bkv-kit{margin:22px 0 26px}.bkv-th{width:64px;height:48px}}
 @media (prefers-reduced-motion:reduce){.bk-how-g.bkv-steps .bk-hs,.bk-how-g.bkv-steps .bk-hs i{transition:none;animation:none!important;opacity:1!important;transform:none!important}}
+
+/* 6 Dec 2026: the booking-page map (#bkMap, clinic-map.js?v=1 in a narrow column) had its legend and its +/−/London/Reset buttons
+   on top of each other, covering the bottom third of the map (London and the South East). A desktop visitor rage-clicked it at 13:38.
+   Legend below the map, buttons top right (same as clinic-map-1.1 on phones). Randox dots hidden: Signature/Apex clinics cannot be
+   used for Ultimate or Advanced, and clicking one showed "Randox Canary Wharf" on the Ultimate booking page. */
+#bkMap .fc-legend{position:relative;left:auto;bottom:auto;margin:12px 4px 2px}
+#bkMap .fc-zoom{bottom:auto;top:70px}
+#bkMap .dot.r,#bkMap .fc-legend span:nth-child(3){display:none}
