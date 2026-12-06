@@ -2,6 +2,9 @@
    1. Panel pill: a small photo of the chosen panel's kit before the name; follows the pill when the panel changes.
    2. "After you pay": the panel's box shot with the live example report scrolling on its phone (tv-boxshot-1.1 + tv-phone-report-1.1,
       loaded only when the section comes near the screen), and the three steps drawn in order once.
+   3. Add-ons (6 Dec 2026 22:4x): a live visitor opened three add-on guides (urine ACR, DHT, measured free testosterone) and then the FAQ
+      "Can I add specialist tests later?". The answer (yes, until the blood is drawn) now sits at the top of the add-on list, and on
+      Ultimate the measured free testosterone row says Ultimate already calculates free testosterone (Ultimate page wording).
    Never touches the pay flow; any failure leaves the page as it was. Plain tag, no SRI. */
 (function(){
 if(window.__tvbv)return;window.__tvbv=1;
@@ -24,6 +27,20 @@ function placePc(){try{
       y=Math.max(0,Math.round(box.getBoundingClientRect().top+window.scrollY-nb-12));
   if(Math.abs(window.scrollY-y)>4)window.scrollTo(0,y);
 }catch(e){}}
+function addons(){
+  var box=document.getElementById('bkAoB'),list=document.getElementById('bkAoL');if(!box||!list)return;
+  if(!box.querySelector('.bkv-later')){var p=document.createElement('p');p.className='bkv-later';
+    p.innerHTML='<b>Not sure yet?</b> You can add tests later. Mention it when you call to book, any time before your blood is drawn.';
+    box.insertBefore(p,list);}
+  var mark=function(){try{
+    var row=list.querySelector('.bk-a[data-c="FTES"] small'),has=row&&row.querySelector('.bkv-inc');
+    if(key()==='ultimate'){if(row&&!has){var sp=document.createElement('span');sp.className='bkv-inc';sp.textContent='Ultimate already includes calculated free testosterone. Add this only to have it measured directly.';row.appendChild(sp);}}
+    else if(has)has.parentNode.removeChild(has);
+  }catch(e){}};
+  mark();
+  if(window.MutationObserver){new MutationObserver(function(){mark();}).observe(list,{childList:true});
+    var nm=document.getElementById('bkPanelName');if(nm)new MutationObserver(mark).observe(nm,{childList:true,characterData:true,subtree:true});}
+}
 function go(){
   placePc();setTimeout(placePc,800);
   try{
@@ -36,6 +53,8 @@ function go(){
     pill.insertBefore(th,pill.firstChild);pill.classList.add('bkv-on');
     if(window.MutationObserver)new MutationObserver(set).observe(nm,{childList:true,characterData:true,subtree:true});
   }
+  /* 3. add-ons */
+  try{addons();}catch(e){}
   /* 2. after you pay */
   var how=document.querySelector('.bk-how'),grid=how&&how.querySelector('.bk-how-g');
   if(!how||!grid||how.querySelector('.bkv-kit'))return;
