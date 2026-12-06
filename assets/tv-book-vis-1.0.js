@@ -15,7 +15,9 @@ function load(src){return new Promise(function(res){var s=document.createElement
       box into view just below the menu, unless the visitor has already started scrolling or typing. */
 var PCH=location.hash==='#bkPc',pcMoved=false;
 try{var nt=(performance.getEntriesByType('navigation')[0]||{}).type;if(nt==='reload'||nt==='back_forward')PCH=false;}catch(e){}
-if(PCH){try{['touchstart','wheel','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){pcMoved=true;},{passive:true,once:true});});}catch(e){}}
+if(PCH){try{['touchstart','wheel','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){pcMoved=true;},{passive:true,once:true});});
+  /* the browser re-applies the #bkPc jump at load, and the page footer's own 5 Dec #bkPc scroll was being overridden by it: place again after load */
+  if(document.readyState!=='complete')addEventListener('load',function(){setTimeout(placePc,150);setTimeout(placePc,900);},{once:true});}catch(e){}}
 function placePc(){try{
   if(!PCH||pcMoved)return;var pc=document.getElementById('bkPc'),box=pc&&(pc.closest?pc.closest('.bk-near'):null)||(pc&&pc.parentNode);if(!box)return;
   var nav=document.querySelector('.tv-nav-wrap'),nb=nav?Math.max(0,nav.getBoundingClientRect().bottom):0,
