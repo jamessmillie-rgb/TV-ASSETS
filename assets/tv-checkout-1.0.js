@@ -5,7 +5,11 @@
    Same Worker, same Stripe session settings and the same reference as the on-page form, so orders, attribution and the
    thank-you page are unchanged. Card details go to Stripe inside Stripe's own frame; this file never sees them.
    If the form cannot open (Worker, Stripe.js, 12 s timeout), the visitor goes on to the normal payment link (no add-ons) or a
-   hosted Stripe session (add-ons), so a visitor can always pay. Events: site_events 'checkout_embed' with path /checkout. */
+   hosted Stripe session (add-ons), so a visitor can always pay. Events: site_events 'checkout_embed' with path /checkout.
+   1.1 (6 Dec 2026 22:3x, James: "whatever u think will make people start fucking actually paying"): "Who's this test for?" name box
+   in the order card. Not part of Stripe's form on purpose: Stripe drops the Apple Pay / Link buttons from the top of its form when
+   it asks for a name. Kept in localStorage tv_co_name {n, t, sid} and put on the thank-you form for that payment (sid must match),
+   so the buyer is not asked twice. Optional: the thank-you form still asks if it is empty. Never sent anywhere from this page. */
 (function () {
   if (window.TVCO) return;
   var root = document.getElementById('tvco');
@@ -113,6 +117,7 @@
     + '<p class="co-sub">Pay securely below. We email your ' + (method === 'home' ? 'referral' : 'clinic referral') + ' straight away.</p></div>'
     + '<section class="co-card" aria-label="Your order"><div class="co-item"><img src="' + A + 'vis/boxes/' + panel + '-thumb-320.webp" alt="" width="64" height="48">'
     + '<div class="co-item-t"><b>' + P.name + '</b><span>' + P.markers + '</span></div><button class="co-chg" type="button" data-co-back>Change</button></div>'
+    + '<div class="co-who"><label for="tvco-name">Who&rsquo;s this test for?</label><input id="tvco-name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="80" placeholder="Full name, as on their ID"><small>This name goes on the lab referral.</small></div>'
     + addLine + '</section>'
     + '<section class="co-pay" aria-label="Payment"><div class="co-wait" id="tvco-wait"><div class="co-spin"></div>Opening secure payment&hellip;</div><div class="co-mount" id="tvco-mount"></div></section>'
     + '<section class="co-incl"><h2>Included with ' + P.name + '</h2><ul class="co-inc">' + inc.map(function (t) { return '<li>' + TICK + '<span>' + t + '</span></li>'; }).join('') + '</ul></section>'
@@ -138,6 +143,16 @@
     location.href = bookingUrl();
   }
   Array.prototype.forEach.call(root.querySelectorAll('[data-co-back]'), function (b) { b.addEventListener('click', leaveToBooking); });
+  // "Who's this test for?" (1.1): kept for the thank-you form of this payment only.
+  var NKEY = 'tv_co_name', nameIn = document.getElementById('tvco-name'), named = false, curSid = null;
+  function nGet() { try { var x = JSON.parse(localStorage.getItem(NKEY) || 'null'); return x && x.n && Date.now() - x.t < 864e5 ? x : null; } catch (e) { return null; } }
+  function nSave() {
+    var v = (nameIn.value || '').replace(/\s+/g, ' ').trim();
+    try { if (v) localStorage.setItem(NKEY, JSON.stringify({ n: v, t: Date.now(), sid: curSid })); else localStorage.removeItem(NKEY); } catch (e) {}
+    if (!named && v.indexOf(' ') > 0 && v.length >= 5) { named = true; track({ step: 'name' }); } // never the name itself
+  }
+  var prevName = nGet(); if (prevName && (resumed || !prevName.sid)) nameIn.value = prevName.n;
+  nameIn.addEventListener('input', nSave); nameIn.addEventListener('change', nSave);
   window.addEventListener('pagehide', function () {
     if (left || done || !shown) return;
     track({ step: 'leave', secs: Math.round((Date.now() - t0) / 1000) });
@@ -191,6 +206,7 @@
           if (!j || !j.client_secret) throw new Error((j && j.error) || 'worker');
           try { sessionStorage.setItem('tv_pay_sid', j.id); localStorage.setItem('tv_pay_sid', j.id); } catch (e) {}
           var rr = rGet(); if (rr) { rr.sid = j.id; rSet(rr); }
+          curSid = j.id; if ((nameIn.value || '').trim()) nSave();
           return j.client_secret;
         })
         .catch(function (e) { clearTimeout(timer); shown = false; fallback('worker:' + String(e && e.message || e).slice(0, 40)); return new Promise(function () {}); });
@@ -209,5 +225,5 @@
       .catch(function (e) { clearTimeout(timer); fallback('init:' + String(e && e.message || e).slice(0, 40)); });
   });
 
-  window.TVCO = { version: '1.0', panel: panel, method: method, addons: addons };
+  window.TVCO = { version: '1.1', panel: panel, method: method, addons: addons };
 })();
