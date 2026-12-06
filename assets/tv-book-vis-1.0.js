@@ -10,7 +10,20 @@ function key(){var n=document.getElementById('bkPanelName'),t=(n&&n.textContent|
   if(t.indexOf('advanced')>-1)return 'advanced';if(t.indexOf('signature')>-1)return 'signature';if(t.indexOf('apex')>-1)return 'apex';return 'ultimate';}
 function name(k){return k.charAt(0).toUpperCase()+k.slice(1);}
 function load(src){return new Promise(function(res){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=res;document.head.appendChild(s);});}
+/* 0. Links to #bkPc (the /ultimate-panel "Check your postcode" answer) jumped the postcode box under the fixed menu, so a visitor
+      landed on add-ons and Pay with no box in sight (found on a real phone visit, 6 Dec 13:27). Bring the whole "Your nearest clinic"
+      box into view just below the menu, unless the visitor has already started scrolling or typing. */
+var PCH=location.hash==='#bkPc',pcMoved=false;
+try{var nt=(performance.getEntriesByType('navigation')[0]||{}).type;if(nt==='reload'||nt==='back_forward')PCH=false;}catch(e){}
+if(PCH){try{['touchstart','wheel','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){pcMoved=true;},{passive:true,once:true});});}catch(e){}}
+function placePc(){try{
+  if(!PCH||pcMoved)return;var pc=document.getElementById('bkPc'),box=pc&&(pc.closest?pc.closest('.bk-near'):null)||(pc&&pc.parentNode);if(!box)return;
+  var nav=document.querySelector('.tv-nav-wrap'),nb=nav?Math.max(0,nav.getBoundingClientRect().bottom):0,
+      y=Math.max(0,Math.round(box.getBoundingClientRect().top+window.scrollY-nb-12));
+  if(Math.abs(window.scrollY-y)>4)window.scrollTo(0,y);
+}catch(e){}}
 function go(){
+  placePc();setTimeout(placePc,800);
   try{
   if(!document.querySelector('link[href*="tv-book-vis-1.0.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href=A+'tv-book-vis-1.0.css?v=1';document.head.appendChild(l);}
   /* 1. pill thumbnail */
