@@ -117,7 +117,7 @@
     + '<p class="co-sub">Pay securely below. We email your ' + (method === 'home' ? 'referral' : 'clinic referral') + ' straight away.</p></div>'
     + '<section class="co-card" aria-label="Your order"><div class="co-item"><img src="' + A + 'vis/boxes/' + panel + '-thumb-320.webp" alt="" width="64" height="48">'
     + '<div class="co-item-t"><b>' + P.name + '</b><span>' + P.markers + '</span></div><button class="co-chg" type="button" data-co-back>Change</button></div>'
-    + '<div class="co-who"><label for="tvco-name">Who&rsquo;s this test for?</label><input id="tvco-name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="80" placeholder="Full name, as on their ID"><small>This name goes on the lab referral.</small></div>'
+    + '<div class="co-who"><div class="co-who-h"><label for="tvco-name">Who&rsquo;s this test for?</label><small>For the lab referral</small></div><input id="tvco-name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="80" placeholder="Full name, as on their ID"></div>'
     + addLine + '</section>'
     + '<section class="co-pay" aria-label="Payment"><div class="co-wait" id="tvco-wait"><div class="co-spin"></div>Opening secure payment&hellip;</div><div class="co-mount" id="tvco-mount"></div></section>'
     + '<section class="co-incl"><h2>Included with ' + P.name + '</h2><ul class="co-inc">' + inc.map(function (t) { return '<li>' + TICK + '<span>' + t + '</span></li>'; }).join('') + '</ul></section>'
