@@ -26,7 +26,7 @@ function go(){
   if(!how||!grid||how.querySelector('.bkv-kit'))return;
   var k=key(),fig=document.createElement('figure');fig.className='bkv-kit';
   fig.innerHTML='<div class="bkv-slide"><img src="'+A+'vis/boxes/'+k+'-base-1200.webp" alt="The TrueVitals '+name(k)+' kit and a phone showing an example report" width="1200" height="896" loading="lazy" decoding="async" data-tvbx-img="'+k+'"></div>'+
-    '<div class="bkv-cap"><b>Your '+name(k)+' report, clinician-reviewed, within 4 working days of your draw</b></div>';
+    '<div class="bkv-cap"><b>Your '+name(k)+' report, clinician-reviewed, in 4 working days</b></div>';
   grid.parentNode.insertBefore(fig,grid);
   if(!RM&&'IntersectionObserver' in window){
     grid.classList.add('bkv-steps','bkv-pre');
