@@ -1,8 +1,8 @@
 (function(){
 var HOST=document.getElementById('tvhs-host');if(!HOST||!HOST.attachShadow||!window.fetch)return;
 var SRC=(document.currentScript&&document.currentScript.src)||'';var BASE=SRC.slice(0,SRC.lastIndexOf('/')+1);
-/* preview of 1.2, the new body figure (2 Dec 2026): ?tvstory=2 on any page address puts this browser on tv-home-story-1.2.*; ?tvstory=1 puts it back */
-var PV=false;try{var pm=/[?&]tvstory=(\d)/.exec(location.search);if(pm){if(pm[1]==='2')localStorage.setItem('tvstory','2');else localStorage.removeItem('tvstory');}PV=localStorage.getItem('tvstory')==='2';}catch(e){}
+/* 1.2 (the new body figure) is the default for everyone since 6 Dec 2026 (James: every page with the body map gets the new one); ?tvstory=1 puts one browser back on 1.1, ?tvstory=2 clears that */
+var PV=true;try{var pm=/[?&]tvstory=(\d)/.exec(location.search);if(pm){if(pm[1]==='1')localStorage.setItem('tvstory','1');else localStorage.removeItem('tvstory');}PV=localStorage.getItem('tvstory')!=='1';}catch(e){}
 if(PV&&!window.__tvhs12){window.__tvhs12=1;var s2=document.createElement('script');s2.src=BASE+'tv-home-story-1.2.js?v=1';document.head.appendChild(s2);return;}
 fetch(BASE+'tv-home-story-1.1.html').then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(H){
 var ROOT=HOST.attachShadow({mode:'open'});ROOT.innerHTML=H;
