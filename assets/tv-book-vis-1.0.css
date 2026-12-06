@@ -1,0 +1,28 @@
+/* tv-book-vis-1.0.css (6 Dec 2026): /phlebotomy visuals. A kit thumbnail in the panel pill, and in "After you pay" the panel's
+   box shot with the live example report on its phone, plus the three steps drawn in order. Nothing above Pay grows more than the
+   pill's own height. Loaded by the /phlebotomy page footer with tv-book-vis-1.0.js. Plain tag, no SRI. */
+.bk-pill.bkv-on{display:flex;align-items:center;gap:10px;padding-left:6px}
+.bkv-th{flex:none;width:58px;height:44px;border-radius:10px;object-fit:cover;object-position:62% 50%;background:#0b0f10;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 18px -10px rgba(0,0,0,.7)}
+.bkv-kit{position:relative;margin:18px 0 22px;border-radius:22px;overflow:hidden;background:#0b0f10;box-shadow:0 30px 70px -36px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.06)}
+.bkv-slide{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden}
+.bkv-slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bkv-kit .tvbx-ex{position:absolute;right:12px;bottom:10px;font-size:11px;color:rgba(255,255,255,.62);z-index:3}
+.bkv-cap{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;pointer-events:none}
+.bkv-cap b{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(10,14,15,.72);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:12.5px;font-weight:600;line-height:1.25;max-width:70%}
+.bkv-cap b:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#2ce4ad;box-shadow:0 0 0 4px rgba(44,228,173,.18)}
+.bkv-kit:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(5,8,9,.55));z-index:1}
+/* the three steps: a line fills down the numbers, each number lights in turn */
+.bk-how-g.bkv-steps{position:relative}
+.bk-how-g.bkv-steps .bk-hs i{transition:background .5s ease,color .5s ease,box-shadow .5s ease}
+.bk-how-g.bkv-steps.bkv-in .bk-hs i{animation:bkvLit .6s ease both}
+.bk-how-g.bkv-steps.bkv-in .bk-hs:nth-child(1) i{animation-delay:.15s}
+.bk-how-g.bkv-steps.bkv-in .bk-hs:nth-child(2) i{animation-delay:.75s}
+.bk-how-g.bkv-steps.bkv-in .bk-hs:nth-child(3) i{animation-delay:1.35s}
+.bk-how-g.bkv-steps .bk-hs{transition:opacity .5s ease,transform .5s ease}
+.bk-how-g.bkv-steps.bkv-pre .bk-hs{opacity:0;transform:translateY(10px)}
+.bk-how-g.bkv-steps.bkv-in .bk-hs{opacity:1;transform:none}
+.bk-how-g.bkv-steps.bkv-in .bk-hs:nth-child(2){transition-delay:.6s}
+.bk-how-g.bkv-steps.bkv-in .bk-hs:nth-child(3){transition-delay:1.2s}
+@keyframes bkvLit{0%{box-shadow:0 0 0 0 rgba(44,228,173,.55)}100%{box-shadow:0 0 0 10px rgba(44,228,173,0)}}
+@media (min-width:900px){.bkv-kit{margin:22px 0 26px}.bkv-th{width:64px;height:48px}}
+@media (prefers-reduced-motion:reduce){.bk-how-g.bkv-steps .bk-hs,.bk-how-g.bkv-steps .bk-hs i{transition:none;animation:none!important;opacity:1!important;transform:none!important}}
