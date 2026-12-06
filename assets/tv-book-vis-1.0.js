@@ -41,8 +41,15 @@ function addons(){
   if(window.MutationObserver){new MutationObserver(function(){mark();}).observe(list,{childList:true});
     var nm=document.getElementById('bkPanelName');if(nm)new MutationObserver(mark).observe(nm,{childList:true,characterData:true,subtree:true});}
 }
+/* Clinic hours (James, 6 Dec 2026 23:32: "Clinic availability 7 days a week from 8am - book a slot after payment"): the header line
+   "Clinics are open seven days a week." becomes "Clinic slots 7 days a week, from 8am." (the network's hours, not every clinic's). */
+function hours(){try{
+  var ps=document.querySelectorAll('p');
+  for(var i=0;i<ps.length;i++){var e=ps[i];if(e.children.length||e.textContent.indexOf('Clinics are open seven days a week.')<0)continue;
+    e.textContent=e.textContent.replace('Clinics are open seven days a week.','Clinic slots 7 days a week, from 8am.');}
+}catch(e){}}
 function go(){
-  placePc();setTimeout(placePc,800);
+  placePc();setTimeout(placePc,800);hours();
   try{
   if(!document.querySelector('link[href*="tv-book-vis-1.0.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href=A+'tv-book-vis-1.0.css?v=1';document.head.appendChild(l);}
   /* 1. pill thumbnail */

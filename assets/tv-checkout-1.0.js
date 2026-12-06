@@ -106,10 +106,17 @@
   var xmas = '';
   (function () { var t = Date.now(); if (t >= Date.UTC(2026, 11, 15, 0) && t < Date.UTC(2027, 0, 4, 0)) xmas = t < Date.UTC(2026, 11, 21, 0) ? '<b>Christmas:</b> last blood draws Sun 20 Dec, then from Mon 4 Jan. Buy now and book whichever suits you.' : '<b>Christmas:</b> blood draws restart Mon 4 Jan. Buy now and book your January appointment.'; })();
 
-  var ticks = [
-    'Pay today and we email you everything you need to book.',
-    (addons.length ? 'You can add more tests later' : 'You can add extra tests later') + ', any time before your blood is drawn.'
-  ];
+  // Availability (James, 6 Dec 2026 23:32: "Clinic availability 7 days a week from 8am - book a slot after payment"). "Clinic
+  // slots", not "clinics open": it is the network's hours, not every clinic's. Over Christmas the draw pause replaces it. Ticks 14px (fits 360 wide).
+  var avail = (function () {
+    var t = Date.now();
+    if (t >= Date.UTC(2026, 11, 21, 0) && t < Date.UTC(2027, 0, 4, 0)) return 'Blood draws restart Mon 4 Jan.';
+    if (t >= Date.UTC(2026, 11, 15, 0) && t < Date.UTC(2026, 11, 21, 0)) return 'Last blood draws before Christmas: Sun 20 Dec.';
+    return home ? '' : 'Clinic slots 7 days a week, from 8am.';
+  })();
+  var ticks = ['Pay today and we email you everything you need to book.'];
+  if (avail) ticks.push(avail);
+  ticks.push(addons.length ? 'You can add more tests later.' : 'You can add extra tests later.'); // short since 6 Dec 23:4x (room for the availability line); detail in Quick answers and step 2
   var inc = [
     home ? 'Home blood draw by a CQC-registered phlebotomist' : 'Blood draw by a CQC-registered phlebotomist at one of 103 partner clinics, included',
     'Clinician-reviewed report within 4 working days of your draw',
@@ -143,7 +150,7 @@
     + '<section class="co-pay" aria-label="Payment"><div class="co-wait" id="tvco-wait" role="status"><div class="co-spin"></div><span>Opening secure payment&hellip;</span></div><div class="co-mount" id="tvco-mount"></div><div class="co-seen" id="tvco-seen" aria-hidden="true"></div></section>'
     + '<section class="co-steps" aria-labelledby="tvco-steps-h"><h2 id="tvco-steps-h">After you pay</h2><ol>'
     + '<li><span><b>Add their details:</b> a one-minute form straight after paying, for the lab referral, then a short health quiz so the report is written around them.</span></li>'
-    + '<li><span><b>' + (home ? 'Book your home visit with a quick call' : 'Book with a quick call') + '</b> to the booking team at Nationwide Pathology, our laboratory, at a time that suits you.' + (home ? '' : ' Your referral never expires.') + ' Want extra tests? Mention them on that call.'
+    + '<li><span><b>' + (home ? 'Book your home visit with a quick call' : 'Book with a quick call') + '</b> to the booking team at Nationwide Pathology, our laboratory, at a time that suits you' + (home ? '.' : ', 7 days a week from 8am. Your referral never expires.') + ' Want extra tests? Mention them on that call.'
     + (xmas ? '<span class="co-xmas">' + xmas + '</span>' : '') + '</span></li>'
     + '<li><span><b>Your report arrives</b> within 4 working days of your draw.</span></li>'
     + '</ol>'
@@ -156,7 +163,7 @@
     + '<li class="co-tp-row"><span class="co-ic">' + QUOTE + '</span><span>Rated <b>Excellent</b> on <img class="co-tp" src="' + TP + '" alt="Trustpilot" width="66" height="16">'
     + '<blockquote class="co-quote">&ldquo;Very efficient and much more detailed reporting than any previous blood test service I have tried. Would strongly recommend.&rdquo;'
     + '<cite><a href="' + TP_URL + '" target="_blank" rel="noopener">Richard Thomas, Trustpilot review, 2 Nov 2026</a></cite></blockquote></span></li>'
-    + '<li><span class="co-ic">' + UNDO + '</span><span>Cancel any time before your appointment for a <b>full refund</b>.</span></li>'
+    + '<li><span class="co-ic">' + UNDO + '</span><span>No time that suits you? Cancel any time before your appointment for a <b>full refund</b>.</span></li>'
     + '<li><span class="co-ic">' + SHIELD + '</span><span>Your report opens only with the date of birth of the person tested. Card details go straight to <b>Stripe</b>. Klarna and Clearpay available.</span></li>'
     + '</ul>'
     + '</main>'
