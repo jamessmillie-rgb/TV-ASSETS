@@ -8,8 +8,10 @@
 (function(){
 if(window.__tvcx)return;window.__tvcx=1;
 var SKIP=/^\/(|panels|ultimate-panel|advanced-panel|signature-panel|apex-longevity|compare-panels|how-it-works|our-report|about|phlebotomy|signature-phlebotomy|quiz|quiz-results|dashboard|gifts|thank-you|join|login|verification|account-settings|medical-director|our-specialists|find-a-clinic|client-offer|report|dr-[a-z-]+)\/?$/;
+var G="@font-face{font-family:'TV Inter Tight';src:url('https://results.truevitals.co.uk/assets/fonts/inter-tight-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}#tvub,#tvub *{font-family:'TV Inter Tight','Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif!important}#tvub .tvub-cmp,#tvub .tvub-go{text-transform:none!important;letter-spacing:-.005em!important;font-weight:700!important;font-size:15px!important}#tvub .tvub-t b{letter-spacing:-.01em}";
 function run(){
   try{
+    if(!document.getElementById('tvcx-g')){var g=document.createElement('style');g.id='tvcx-g';g.textContent=G;document.head.appendChild(g);}
     if(SKIP.test(location.pathname)||document.querySelector('[data-tvcx-off]'))return;
     var hero=null,secs=document.querySelectorAll('.w-embed section.s-black');
     for(var i=0;i<secs.length;i++){var s=secs[i];if(s.querySelector('h1')){hero=s;break;}}
@@ -45,9 +47,9 @@ R+" .faq-a{font-size:15.5px;line-height:1.64}"+
 R+" .tbl{font-size:14px}"+R+" .cmp-row{font-size:14px}"+R+" .cmp-head{text-transform:none;letter-spacing:-.005em;font-size:14px}"+
 R+" .src{font-size:12.5px}"+
 /* label: the uppercase tracked pill becomes a quiet kicker */
-R+" .label"+X+"{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:700}"+
+R+" .label"+X+"{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:700}"+R+" :is(.s-light,.s-teal) .label"+X+"{color:#0f8f6c}"+
 /* buttons: sentence case, the premium height and weight */
-R+" .btn"+X+"{text-transform:none;letter-spacing:-.005em;font-size:16px;font-weight:700;min-height:54px;padding:0 28px;justify-content:center}"+
+R+" .btn"+X+"{text-transform:none;letter-spacing:-.005em;font-size:16px;font-weight:700;min-height:54px;padding:14px 26px;line-height:1.25;justify-content:center;text-align:center}"+
 /* sections: the ink / white rhythm of the rebuilt pages */
 R+" .s-black{background:#040506}"+R+" .s-dark{background:#0b1011}"+
 R+" .s-dark,"+R+" .s-light,"+R+" .s-teal,"+R+" .s-black:not(.tvcx-hero){padding-top:68px;padding-bottom:68px}"+
