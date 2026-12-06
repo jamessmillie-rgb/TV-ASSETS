@@ -1,6 +1,6 @@
 /* tv-gift-nudge-1.0.js (6 Dec 2026, James: "the home page needs some kind of pop up to mention about buying a panel as a gift for someone").
    Home page only (loaded by the home page footer code). A small gift-card prompt, not a blocking pop-up: it slides in once the visitor
-   reaches the panel line-up (or after 25 seconds), never while the cookie box is open, never over the Book bar, never for buyers, a
+   has scrolled through the panel line-up (or after 30 seconds), never while the cookie box is open, never over the Book bar, never for buyers, a
    visitor with a booking waiting or a friend-link note on screen. Closed = hidden for 7 days; pressed = not shown again.
    Shown until 24 Dec 23:59 UK; from 22 Dec the line says it arrives by email so it is never late. Calls it a gift card, never a voucher.
    Plain tag, no SRI. Any error leaves the page as it was. */
@@ -36,6 +36,7 @@ var CSS=
 "#tvgn button.gn-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.06);color:#a3abb6;font-size:16px;line-height:30px;cursor:pointer;padding:0}"+
 "#tvgn button.gn-x:hover{background:rgba(255,255,255,.12);color:#fff}"+
 "@keyframes gnSweep{0%{left:-60%}100%{left:130%}}"+
+"@media(max-width:767px){#tvgn{grid-template-columns:62px minmax(0,1fr);gap:0 12px;padding:12px 14px 12px 12px;border-radius:18px}#tvgn .gn-card{width:62px;border-radius:7px}#tvgn .gn-card img{left:6px;top:6px;width:38px}#tvgn .gn-card b{left:6px;bottom:5px;font-size:6.5px}#tvgn h4{font-size:14.5px;padding-right:26px}#tvgn p{margin:3px 0 8px;font-size:12.5px;line-height:1.35}#tvgn a.gn-go{height:34px;padding:0 15px;font-size:13px}}"+
 "@media(min-width:768px){#tvgn{left:24px;right:auto;bottom:24px;width:400px}}"+
 "@media(prefers-reduced-motion:reduce){#tvgn{transition:opacity .2s ease}#tvgn .gn-card:after{animation:none;display:none}}";
 var box=null,shown=false,timer=null;
@@ -49,20 +50,22 @@ function show(){
   box=document.createElement('aside');box.id='tvgn';box.setAttribute('aria-label','TrueVitals gift cards');
   box.innerHTML='<div class="gn-card" aria-hidden="true"><img src="'+A+'/press/truevitals-logo-white.png" alt=""><b>Gift card</b></div>'+
     '<div><h4>This Christmas, give them more Christmases.</h4>'+
-    '<p>'+(late?'Send any panel as a gift card. It arrives by email, so it is never late.':'Send any panel as a gift card with your message. We email it to them on Christmas morning.')+'</p>'+
+    '<p>'+(late?'Send any panel as a gift card. It arrives by email, so it is never late.':'Send any panel as a gift card. We email it to them on Christmas morning.')+'</p>'+
     '<a class="gn-go" href="/gifts" data-tv="gift-nudge">Send a gift card</a></div>'+
     '<button type="button" class="gn-x" aria-label="Close">×</button>';
   document.body.appendChild(box);lift();
   box.querySelector('.gn-x').addEventListener('click',function(){ls(K,'x:'+Date.now());box.classList.remove('in');setTimeout(function(){box&&box.remove();},500);});
   box.querySelector('.gn-go').addEventListener('click',function(){ls(K,'go:'+Date.now());});
-  requestAnimationFrame(function(){requestAnimationFrame(function(){box.classList.add('in');});});
+  setTimeout(function(){box&&box.classList.add('in');},60);
   window.addEventListener('scroll',lift,{passive:true});window.addEventListener('resize',lift);
   var b=document.getElementById('tvub');if(b&&window.MutationObserver)new MutationObserver(lift).observe(b,{attributes:true,attributeFilter:['class']});
 }
 function start(){
+  /* after the visitor has scrolled through the panel line-up (so it never sits on top of the panel cards), or after 30 seconds */
   var h=[].filter.call(document.querySelectorAll('h2'),function(x){return /Four panels/i.test(x.textContent);})[0];
-  if(h&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();show();}});},{threshold:.4});io.observe(h);}
-  timer=setTimeout(show,25000);
+  var sec=h&&(h.closest('section')||h.parentElement);
+  if(sec){var onS=function(){if(shown){window.removeEventListener('scroll',onS);return;}if(sec.getBoundingClientRect().bottom<window.innerHeight*0.5){window.removeEventListener('scroll',onS);show();}};window.addEventListener('scroll',onS,{passive:true});}
+  timer=setTimeout(show,30000);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
