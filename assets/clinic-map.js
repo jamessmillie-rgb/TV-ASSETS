@@ -71,7 +71,7 @@ function mount(ROOT, LOCDATA, LAND){
     svg.querySelectorAll('.dot').forEach(function(d){d.classList.toggle('on',+d.dataset.i===i)});
     list.querySelectorAll('.fc-r').forEach(function(b){b.classList.toggle('on',+b.dataset.i===i)});
     $('hud').textContent=label(c);
-    var PRICES={advanced:319,ultimate:399}, mode=ROOT.dataset.panel||'', bk=$('book'), bkp=ROOT.querySelector('.fc-book'), cmp=ROOT.querySelector('.fc-cmp');
+    var PRICES={advanced:269,ultimate:399}, mode=ROOT.dataset.panel||'', bk=$('book'), bkp=ROOT.querySelector('.fc-book'), cmp=ROOT.querySelector('.fc-cmp');
     if(c.t==='r'){ bk.href='/signature-phlebotomy'; bk.firstChild.textContent='Book Signature, £799 '; if(cmp) cmp.style.display='none'; }
     else {
       var pn=(mode==='advanced'||mode==='ultimate')?mode:'ultimate', fee=c.t==='c'?0:29, tot=PRICES[pn]+fee;
