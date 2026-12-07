@@ -240,3 +240,12 @@ function go(){try{
 if(!/^\/phlebotomy\/?$/.test(location.pathname))return;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,300);});else setTimeout(go,300);
 })();
+/* Part 7 (7 Dec 2026, James 21:03 "go ahead with 3"): the FAQ answer "Can I switch between clinic and home?" said only
+   "The difference is settled either way." Say plainly what happens to the £29 (same words as /checkout). The raw embed still
+   carries the old line until it is next rewritten. */
+(function(){
+if(!/^\/phlebotomy\/?$/.test(location.pathname))return;
+var NEW='Yes, up until your draw. Email support@truevitals.co.uk: switch from home to a clinic and we refund the £29; switch from a clinic to home and you pay the £29 home visit fee.';
+function fix(){try{var ps=document.querySelectorAll('.bk-fa p');for(var i=0;i<ps.length;i++){if(/settled either way/.test(ps[i].textContent))ps[i].textContent=NEW;}}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+})();
