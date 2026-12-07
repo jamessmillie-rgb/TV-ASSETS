@@ -406,3 +406,51 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 200); }); else setTimeout(go, 200);
 })();
+
+/* 7 Dec 2026: price shown = price charged with a friend or reward link on the Signature booking page. The on-page Pay goes
+   through the checkout Worker, which takes £100 (friend) or £50 (reward) off one Signature, but this page showed £799 and
+   "Pay £799" while the friend note said "Signature £699". Same rules as the Worker: one person only, never with a firm
+   link (the page already shows the firm 10% itself), nothing on Apex. */
+(function () {
+  if (!/^\/signature-phlebotomy\/?$/.test(location.pathname)) return;
+  var BASE = 799, last = null;
+  function fr() { try { var g = JSON.parse(localStorage.getItem('tv_friend') || 'null'); return g && g.code && g.ts && Date.now() - g.ts < 30 * 864e5 ? g : null; } catch (e) { return null; } }
+  function firm() { try { return !!localStorage.getItem('tv_firm'); } catch (e) { return false; } }
+  function esc(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function gbp(n) { return '£' + n.toLocaleString('en-GB'); }
+  function fix() {
+    try {
+      var f = fr(), each = document.getElementById('sdEach'), gr = document.getElementById('sdGrpRow'), row = document.getElementById('sdFirmRow'),
+        lbl = document.getElementById('sdFirmLbl'), val = document.getElementById('sdFirm');
+      if (!f || firm() || !each || !row || !lbl || !val) return;
+      var group = gr && getComputedStyle(gr).display !== 'none', one = !group && /^£799$/.test(each.textContent.trim());
+      var off = f.kind === 'reward' ? 50 : 100, who = f.kind === 'reward' ? 'Your referral thank-you' : (f.name ? esc(f.name) + '&rsquo;s friend link' : 'Friend link');
+      var dl = document.getElementById('sgDeal'), pill = document.querySelector('.tv-bk .bk-pill') || document.querySelector('.bk-pill');
+      if (!one) {
+        if (row.getAttribute('data-sg') === '1') { row.style.display = 'none'; row.removeAttribute('data-sg'); }
+        if (dl) { dl.innerHTML = 'The ' + gbp(off) + ' off from ' + (f.kind === 'reward' ? 'your referral thank-you' : (f.name ? esc(f.name) + '&rsquo;s' : 'your friend&rsquo;s') + ' link') + ' is for one person. Booking together already lowers the price for everyone.'; }
+        return;
+      }
+      var T = gbp(BASE - off);
+      row.setAttribute('data-sg', '1'); row.style.display = '';
+      if (lbl.innerHTML !== who) lbl.innerHTML = who;
+      if (val.textContent !== '−' + gbp(off)) val.textContent = '−' + gbp(off);
+      document.querySelectorAll('.sgp').forEach(function (e) { if (e.textContent !== T) e.textContent = T; });
+      var inl = document.getElementById('bkPayInline');
+      if (inl && inl.firstChild && inl.firstChild.nodeType === 3 && inl.firstChild.nodeValue.indexOf('£799') > -1) inl.firstChild.nodeValue = inl.firstChild.nodeValue.replace('£799', T);
+      var line = gbp(off) + ' off from ' + (f.kind === 'reward' ? 'your referral thank-you' : (f.name ? esc(f.name) + '&rsquo;s link' : 'your friend&rsquo;s link')) + ', applied at checkout.';
+      if (pill) {
+        if (!dl) { dl = document.createElement('p'); dl.id = 'sgDeal'; dl.style.cssText = 'margin:10px 0 0;font-size:.82rem;font-weight:700;color:#0f766e;line-height:1.45'; pill.insertAdjacentElement('afterend', dl); }
+        if (dl.innerHTML !== line) dl.innerHTML = line;
+      }
+      last = T;
+    } catch (x) {}
+  }
+  function go() {
+    fix();
+    if (!window.MutationObserver) return;
+    var els = [document.getElementById('sdEach'), document.getElementById('sdGrpRow'), document.getElementById('bkPayInline')].concat([].slice.call(document.querySelectorAll('.sgp')));
+    els.forEach(function (el) { if (el) new MutationObserver(function () { setTimeout(fix, 0); }).observe(el, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['style'] }); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 400); }); else setTimeout(go, 400);
+})();
