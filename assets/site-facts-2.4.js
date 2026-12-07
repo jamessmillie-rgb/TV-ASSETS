@@ -107,7 +107,7 @@
     [/The TrueVitals Signature panel at 230 biomarkers, processed by Randox Health/g,'TrueVitals Apex Longevity (270 health markers, £1,499), built on the TrueVitals Signature panel at 230 biomarkers, processed by Randox Health'],
     [/If you want the deepest possible health assessment, the Signature is the upgrade\./g,'If you want more depth, the Signature is the upgrade, and Apex Longevity goes further still.']
   ];
-  var HITRE=/Payl8r|200|210|★|AI Powered|AI report|114|lmost all of Ultimate|is all of Ultimate|specialist|Signature only|[Nn]ine in ten|Leeds|Russell Group|biochemists|103\+|45 markers|omprehensive|widest|deepest|extensive|230-marker Signature/;
+  var HITRE=/Payl8r|200|210|★|AI Powered|AI report|114|lmost all of Ultimate|is all of Ultimate|specialist|Signature only|[Nn]ine in ten|Leeds|Russell Group|biochemists|103\+|45 markers|omprehensive|widest|deepest|DEEPEST|extensive|230-marker Signature|Signature panel at 230/;
   /* JSON-LD: the same rules inside structured data text (FAQ answers, page descriptions). */
   function ld(){try{document.querySelectorAll('script[type="application/ld+json"]').forEach(function(sc){var v=sc.textContent;if(!HITRE.test(v))return;var o=v;for(var i=0;i<RULES.length;i++){if(RULES[i][0].source.charAt(0)==='^')continue;o=o.replace(RULES[i][0],RULES[i][1])}if(o!==v)sc.textContent=o})}catch(e){}}
   /* Dead links found 7 Dec 2026 (404): point them at the live page, or unwrap links to withdrawn products. */
@@ -118,9 +118,11 @@
   /* /full-body-blood-test-uk: the retired Nadia story (no such report page exists) and its 'See a Real Report' button. */
   function nadia(){try{var ps=document.querySelectorAll('p');for(var i=0;i<ps.length;i++){if(/One of our customers, Nadia,/.test(ps[i].textContent))ps[i].parentNode.removeChild(ps[i])}
     var as=document.querySelectorAll('a');for(var j=0;j<as.length;j++){if(as[j].textContent.trim()==='See a Real Report')as[j].textContent='See an example report'}}catch(e){}}
+  /* v2.4: /most-comprehensive-blood-test-uk H1 called the 230-biomarker Signature the deepest test in the UK; Apex Longevity (270 health markers) is our most comprehensive. */
+  function mcH1(){try{if(!/^\/most-comprehensive-blood-test-uk\/?$/.test(location.pathname))return;var h=document.querySelector('h1');if(h&&/The Deepest Blood Test/.test(h.textContent))h.innerHTML='Up to 270 Health Markers.<br>The Most Comprehensive Test<br><span class="text-gold">in the UK.</span>'}catch(e){}}
   var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,NOSCRIPT:1,CODE:1,PRE:1};
   function fixText(node){var t=node.nodeValue,o=t;for(var i=0;i<RULES.length;i++)t=t.replace(RULES[i][0],RULES[i][1]);if(t!==o)node.nodeValue=t}
   function walk(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;return p&&!SKIP[p.nodeName]&&HITRE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});var n;while((n=w.nextNode()))fixText(n)}
-  function run(){try{nadia();links(document);ld();walk(document.body);if(window.MutationObserver){var t;new MutationObserver(function(m){clearTimeout(t);t=setTimeout(function(){for(var i=0;i<m.length;i++){m[i].addedNodes.forEach(function(a){if(a.nodeType===1){walk(a);links(a)}else if(a.nodeType===3&&a.parentNode&&!SKIP[a.parentNode.nodeName])fixText(a)})}},50)}).observe(document.body,{childList:true,subtree:true})}}catch(e){}}
+  function run(){try{nadia();mcH1();links(document);ld();walk(document.body);if(window.MutationObserver){var t;new MutationObserver(function(m){clearTimeout(t);t=setTimeout(function(){for(var i=0;i<m.length;i++){m[i].addedNodes.forEach(function(a){if(a.nodeType===1){walk(a);links(a)}else if(a.nodeType===3&&a.parentNode&&!SKIP[a.parentNode.nodeName])fixText(a)})}},50)}).observe(document.body,{childList:true,subtree:true})}}catch(e){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
