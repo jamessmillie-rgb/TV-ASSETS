@@ -114,6 +114,7 @@ function $(i){return document.getElementById(i);}
 function sync(){try{
   var res=$('bkRes'),h=$('bkHome');if(!res||!h)return;
   var home=h.classList.contains('on');
+  deal(home);
   var card=res.querySelector('.bk-r.home');
   if(card){
   if(home&&!card.classList.contains('on')){res.querySelectorAll('.bk-r.on').forEach(function(x){x.classList.remove('on');});card.classList.add('on');}
@@ -137,6 +138,44 @@ function sync(){try{
     if(!home&&isH)n.style.display='none';}
   save(home);
 }catch(e){}}
+/* 5. Price shown = price charged (7 Dec 2026). An eba (firm) link takes 10% off Ultimate and a friend or reward link takes £50
+   off Ultimate (one person) in Stripe, but this page kept showing £399 and "Pay £399" (design C dropped the firm line the
+   14 Nov page had), so a client told "10% off, applied automatically" saw full price right up to Stripe. Same rules as the
+   checkout Worker: firm 10% on Ultimate (replaces the together price), friend/reward £50 on one Ultimate, nothing on
+   Advanced. Totals are rebuilt from the page's own parts and only written when they match the page's own total first. */
+var lastTot=null;
+function money(t){var m=/£\s*([\d,]+(?:\.\d+)?)/.exec(t||'');return m?parseFloat(m[1].replace(/,/g,'')):null;}
+function gbp(n){n=Math.round(n*100)/100;return '£'+n.toLocaleString('en-GB',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});}
+function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function setT(id,t){var e=$(id);if(e&&e.textContent!==t)e.textContent=t;}
+function deal(home){try{
+  var firm=null,fr=null;
+  try{var f=JSON.parse(localStorage.getItem('tv_firm')||'null');if(f&&f.code&&f.name&&f.pct>0&&f.ts&&Date.now()-f.ts<7776e6)firm=f;}catch(x){}
+  try{var g=JSON.parse(localStorage.getItem('tv_friend')||'null');if(g&&g.code&&g.ts&&Date.now()-g.ts<30*864e5)fr=g;}catch(x){}
+  var tot=$('bkTotal');if(!tot)return;
+  var panel=curPanel(),P=money(($('bkPanelPrice')||{}).textContent),sub=($('bkTotalSub')||{}).textContent||'',pm=/^(\d) people/.exec(sub),n=pm?+pm[1]:1;
+  var fee=home?29:0,ao=0;[].forEach.call(document.querySelectorAll('#bkAoL .bk-a.on .pr'),function(x){ao+=money(x.textContent)||0;});
+  var each=n>1?money(($('sdPanel')||{}).textContent.split('×')[1]||''):P;if(P==null||each==null)return;
+  var shown=tot.textContent,own=Math.round((each+fee+ao)*n*100)/100;
+  if(shown!==lastTot){var v=money(shown);if(v==null||Math.abs(v-own)>0.01)return;} /* the page's own total: only carry on if our sum matches it */
+  var full=Math.round((P+fee+ao)*n*100)/100,pay=own,row=null,line='';
+  if(firm&&panel==='ultimate'){pay=Math.round(full*(100-firm.pct))/100;row=[esc(firm.name)+', '+firm.pct+'% off',full-pay];
+    line=firm.pct+'% off through '+esc(firm.name)+', applied at checkout.';}
+  else if(fr&&!firm&&panel==='ultimate'&&n===1){pay=own-50;row=[fr.kind==='reward'?'Your referral thank-you':(fr.name?esc(fr.name)+'&rsquo;s friend link':'Friend link'),50];
+    line=(fr.kind==='reward'?'Your £50 referral thank-you':'£50 off'+(fr.name?' from '+esc(fr.name)+'&rsquo;s link':' from your friend&rsquo;s link'))+', applied at checkout.';}
+  else if(fr&&!firm&&panel==='ultimate'&&n>1)line='The £50 off from '+(fr.name?esc(fr.name)+'&rsquo;s':'your friend&rsquo;s')+' link is for one person. Booking together already lowers the price for everyone.';
+  else if(firm&&panel==='advanced')line='Your '+esc(firm.name)+' '+firm.pct+'% is for Ultimate and Signature. Advanced is at its standard price.';
+  else if(fr&&!firm&&panel==='advanced')line='The £50 off from '+(fr.name?esc(fr.name)+'&rsquo;s':'your friend&rsquo;s')+' link is for Ultimate or Signature, not Advanced.';
+  var T=gbp(pay);lastTot=T;setT('bkTotal',T);setT('bkPayAmt',T);setT('bkPayInlineAmt',T);if($('sdTotal')&&home!=null&&$('bkHome'))setT('sdTotal',T);
+  var sp=$('sdPay');if(sp&&sp.firstChild&&sp.firstChild.nodeType===3&&/^Pay /.test(sp.firstChild.nodeValue)){var pv='Pay '+T+' ';if(sp.firstChild.nodeValue!==pv)sp.firstChild.nodeValue=pv;}
+  if(firm&&panel==='ultimate'&&n>1)setT('sdPanel',n+' × '+gbp(P)); /* a firm link replaces the together price (Worker) */
+  var dr=$('bkvDealRow'),tr=document.querySelector('#tvbk aside .row.tot');
+  if(row&&tr){if(!dr){dr=document.createElement('div');dr.className='row';dr.id='bkvDealRow';tr.parentNode.insertBefore(dr,tr);}var hv='<span>'+row[0]+'</span><b>−'+gbp(row[1])+'</b>';if(dr.innerHTML!==hv)dr.innerHTML=hv;dr.style.display='';}
+  else if(dr)dr.style.display='none';
+  var dl=$('bkvDeal'),pill=document.querySelector('.tv-bk .bk-pill');
+  if(line&&pill){if(!dl){dl=document.createElement('p');dl.id='bkvDeal';var after=document.querySelector('.tv-bk .bk-chips')||pill;after.insertAdjacentElement('afterend',dl);}if(dl.innerHTML!==line)dl.innerHTML=line;dl.style.display='';}
+  else if(dl)dl.style.display='none';
+}catch(x){}}
 /* The visitor's choices on this page, kept for this browser tab only (sessionStorage, never sent anywhere), so coming back
    from /checkout (Change or the Back button), a panel page or the FAQ brings the page back as they left it: the page itself
    reloads from scratch (7 Dec: Change on /checkout came back to a blank search box result and "in clinic"). */
