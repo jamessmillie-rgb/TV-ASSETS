@@ -149,6 +149,11 @@ function go(){try{
     if(/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(pz))pc=pz.slice(0,-3); /* never a full postcode in an address */
     if(pc)u+='&pc='+encodeURIComponent(pc);
     a.setAttribute('href',u);}catch(x){}},true);
+  /* A ?pc= area (first half of a postcode or a town) is looked up by the page before the place search loads, so it says
+     "could not find": ask again once the page is ready. */
+  try{if(new URLSearchParams(location.search).get('pc')){var k=0,iv=setInterval(function(){k++;var r=$('bkRes');
+    if(r&&/could not find/i.test(r.textContent||'')){clearInterval(iv);var g=$('bkGo');if(g)g.click();}
+    else if((r&&r.querySelector('.bk-r'))||k>30)clearInterval(iv);},200);}}catch(x){}
   sync();
 }catch(e){}}
 if(!/^\/phlebotomy\/?$/.test(location.pathname))return;
