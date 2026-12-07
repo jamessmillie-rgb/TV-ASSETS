@@ -179,7 +179,11 @@
     fetch(A + 'locations.json?v=2').then(function (r) { return r.json(); }).then(function (L) {
       var c = (L || []).filter(function (x) { return x.t === 'c' && String(x.p || '').replace(/\s/g, '').toUpperCase() === m[1].toUpperCase(); })[0];
       var d = root.querySelector('.co-draw');
-      if (c && c.a && d && d.textContent === 'Clinic blood draw included') d.textContent = 'Clinic draw at ' + c.a + ' Partner Clinic, included';
+      if (!c || !c.a || !d || d.textContent !== 'Clinic blood draw included') return;
+      // one line only: a second line would push Stripe's form down (agreed limit: form top ~397px on a 375px phone)
+      var h0 = d.getBoundingClientRect().height, opts = ['Clinic draw at ' + c.a + ' Partner Clinic, included', 'Draw at ' + c.a + ' Partner Clinic, included', 'Draw at ' + c.a + ', included', c.a + ', draw included'];
+      for (var i = 0; i < opts.length; i++) { d.textContent = opts[i]; if (d.getBoundingClientRect().height <= h0 + 1) return; }
+      d.textContent = 'Clinic blood draw included';
     }).catch(function () {});
   })();
 
