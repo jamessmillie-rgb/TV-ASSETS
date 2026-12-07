@@ -135,9 +135,30 @@ function sync(){try{
   var n=$('bkPref');if(card&&n&&n.style.display!=='none'){var isH=/Home visit/.test(n.textContent);
     if(home&&!isH)n.innerHTML='<b>Home visit</b>. Ask for one when you book.';
     if(!home&&isH)n.style.display='none';}
+  save(home);
 }catch(e){}}
+/* The visitor's choices on this page, kept for this browser tab only (sessionStorage, never sent anywhere), so coming back
+   from /checkout (Change or the Back button), a panel page or the FAQ brings the page back as they left it: the page itself
+   reloads from scratch (7 Dec: Change on /checkout came back to a blank search box result and "in clinic"). */
+var SK='tvbk_state_v1',ready=false;
+function curPanel(){var q=new URLSearchParams(location.search).get('panel');return q==='advanced'?'advanced':'ultimate';}
+function save(home){if(!ready)return;try{var on=document.querySelector('#bkRes .bk-r.on:not(.home)');
+  sessionStorage.setItem(SK,JSON.stringify({panel:curPanel(),method:home?'home':'clinic',
+    addons:[].map.call(document.querySelectorAll('#bkAoL .bk-a.on'),function(l){return l.getAttribute('data-c');}),
+    pc:($('bkPc')&&$('bkPc').value||'').trim(),pick:on?on.getAttribute('data-p'):'',t:Date.now()}));}catch(x){}}
+function restore(){try{
+  var st=JSON.parse(sessionStorage.getItem(SK)||'null'),q=new URLSearchParams(location.search);
+  if(!st||st.panel!==curPanel()||Date.now()-st.t>6*3600e3)return;
+  if(!q.get('method')&&st.method==='home'&&$('bkHome')&&!$('bkHome').classList.contains('on'))$('bkHome').click();
+  if(!q.get('addons')&&st.addons&&st.addons.length&&!document.querySelector('#bkAoL .bk-a.on'))st.addons.forEach(function(c){var l=document.querySelector('#bkAoL .bk-a[data-c="'+c+'"]');if(l&&!l.classList.contains('off'))l.click();});
+  var r=$('bkRes');
+  if(!q.get('pc')&&st.pc&&$('bkPc')&&$('bkGo')&&r&&!(r.textContent||'').trim()){$('bkPc').value=st.pc;$('bkGo').click();
+    if(st.pick&&st.method==='clinic'){var k=0,iv=setInterval(function(){k++;var c=null;r.querySelectorAll('.bk-r:not(.home)').forEach(function(x){if(x.getAttribute('data-p')===st.pick)c=x;});
+      if(c){clearInterval(iv);if(!c.classList.contains('on'))c.click();}else if(k>40)clearInterval(iv);},200);}}
+}catch(x){}}
 function go(){try{
   if(!window.MutationObserver)return;
+  restore();ready=true;
   var res=$('bkRes');if(res)new MutationObserver(function(){setTimeout(sync,0);}).observe(res,{childList:true});
   ['bkHome','bkClinic'].forEach(function(id){var b=$(id);if(b)new MutationObserver(function(){setTimeout(sync,0);}).observe(b,{attributes:true,attributeFilter:['class']});});
   var tot=$('bkTotal');if(tot)new MutationObserver(function(){setTimeout(sync,0);}).observe(tot,{childList:true,characterData:true,subtree:true});

@@ -171,6 +171,18 @@
     + '<p>Registered office: Ground Floor Rear Barn, The Brookdale Centre, Knutsford, Cheshire WA16 0SR</p>'
     + '<p><a href="mailto:support@truevitals.co.uk">support@truevitals.co.uk</a></p></footer>';
 
+  // 7 Dec 2026: a buyer who picked a clinic on the booking page ("Your clinic: North Swindon Partner Clinic") saw only
+  // "Clinic blood draw included" here. Name the clinic in the same line (same place, no new element).
+  (function () {
+    var m = !home && /^c-([A-Z0-9]+)$/i.exec(pref || '');
+    if (!m || !window.fetch) return;
+    fetch(A + 'locations.json?v=2').then(function (r) { return r.json(); }).then(function (L) {
+      var c = (L || []).filter(function (x) { return x.t === 'c' && String(x.p || '').replace(/\s/g, '').toUpperCase() === m[1].toUpperCase(); })[0];
+      var d = root.querySelector('.co-draw');
+      if (c && c.a && d && d.textContent === 'Clinic blood draw included') d.textContent = 'Clinic draw at ' + c.a + ' Partner Clinic, included';
+    }).catch(function () {});
+  })();
+
   var t0 = Date.now(), shown = false, done = false, left = false, secretOk = false, mounted = false;
 
   // ---- Change: back to the booking page with the order as it was ----
