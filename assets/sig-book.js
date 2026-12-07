@@ -376,3 +376,33 @@
   function fix() { try { var as = document.querySelectorAll('a[href="/apex-longevity"]'); for (var i = 0; i < as.length; i++) if (as[i].textContent.trim() === 'Change') as[i].setAttribute('href', '/panels'); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
 })();
+
+/* 7 Dec 2026: "Your order" on the Signature and Apex booking pages showed "2 × £749" AND "Testing together −£100" above a £1,498
+   total, so the rows did not add up (they read as £100 off twice). The panel row now shows the full price per person, so
+   panel − testing together = total (2 × £799 − £100 = £1,498; 3 × £799 − £198 = £2,199; 4 × £799 − £300 = £2,896). */
+(function () {
+  if (!/^\/(signature|apex)-phlebotomy\/?$/.test(location.pathname)) return;
+  function money(t) { var m = /£([\d,]+(?:\.\d+)?)/.exec(t || ''); return m ? parseFloat(m[1].replace(/,/g, '')) : null; }
+  function fix() {
+    try {
+      var e = document.getElementById('sdEach'), g = document.getElementById('sdGrp'), gr = document.getElementById('sdGrpRow');
+      if (!e || !g || !gr) return;
+      var m = /^(\d) × £([\d,]+(?:\.\d+)?)$/.exec(e.textContent.trim());
+      if (!m || gr.style.display === 'none' || getComputedStyle(gr).display === 'none') return;
+      var n = +m[1], each = parseFloat(m[2].replace(/,/g, '')), off = money(g.textContent);
+      if (!off || n < 2) return;
+      var full = Math.round((each + off / n) * 100) / 100;
+      var tot = null; document.querySelectorAll('.row').forEach(function (r) { if (/Total/.test(r.textContent)) tot = money(r.textContent); });
+      full = Math.round(full); /* list price per person */
+      if (tot != null && Math.abs(n * full - off - tot) > 0.01) return; /* only when the rows then add up exactly */
+      var txt = n + ' × £' + full.toLocaleString('en-GB');
+      if (e.textContent !== txt) e.textContent = txt;
+    } catch (x) {}
+  }
+  function go() {
+    fix();
+    if (!window.MutationObserver) return;
+    ['sdEach', 'sdGrp', 'sdGrpRow'].forEach(function (id) { var el = document.getElementById(id); if (el) new MutationObserver(function () { setTimeout(fix, 0); }).observe(el, { childList: true, characterData: true, subtree: true, attributes: true }); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 200); }); else setTimeout(go, 200);
+})();
