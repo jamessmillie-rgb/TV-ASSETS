@@ -122,6 +122,9 @@ function sync(){try{
     if(!c){c=document.createElement('span');c.className='bkv-chosen';var sm=card.querySelector('small');if(sm&&sm.parentNode)sm.parentNode.insertBefore(c,sm.nextSibling);else card.appendChild(c);}
     var txt='✓ Home visit chosen'+(t?'. Your total is now '+t+'.':'.');if(c.textContent!==txt)c.textContent=txt;}
   else if(c&&c.parentNode)c.parentNode.removeChild(c);
+  var n=$('bkPref');if(n&&n.style.display!=='none'){var isH=/Home visit/.test(n.textContent);
+    if(home&&!isH)n.innerHTML='<b>Home visit</b>. Ask for one when you book.';
+    if(!home&&isH)n.style.display='none';}
 }catch(e){}}
 function go(){try{
   if(!window.MutationObserver)return;
