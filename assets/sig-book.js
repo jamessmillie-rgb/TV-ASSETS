@@ -352,3 +352,27 @@
     if (ok) { e.preventDefault(); e.stopImmediatePropagation(); }
   }, true);
 })();
+
+/* 7 Dec 2026 (pre-publish review): no instalment amount beside the Pay buttons on the Signature booking page (the booking-page rule
+   James set on 13 Nov); the Klarna logo stays, followed by "Klarna available", as on the Apex booking page. */
+(function () {
+  if (!/^\/signature-phlebotomy\/?$/.test(location.pathname)) return;
+  function fix() {
+    try {
+      var ks = document.querySelectorAll('.sgk');
+      for (var i = 0; i < ks.length; i++) {
+        var k = ks[i], p = k.parentNode, prev = k.previousSibling; if (!p) continue;
+        if (prev && prev.nodeType === 3 && /3\s*×\s*$/.test(prev.nodeValue)) prev.nodeValue = prev.nodeValue.replace(/3\s*×\s*$/, 'Klarna available');
+        p.removeChild(k);
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
+})();
+
+/* 7 Dec 2026 (pre-publish review): the panel line's "Change" on the Apex booking page opens the panel line-up, as on Signature's. */
+(function () {
+  if (!/^\/apex-phlebotomy\/?$/.test(location.pathname)) return;
+  function fix() { try { var as = document.querySelectorAll('a[href="/apex-longevity"]'); for (var i = 0; i < as.length; i++) if (as[i].textContent.trim() === 'Change') as[i].setAttribute('href', '/panels'); } catch (e) {} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
+})();
