@@ -127,7 +127,7 @@
   var QA = [
     ['date', 'Do I need to pick a date now?', 'No. As soon as you have paid we email you everything you need to book, and you choose a day and time that suits you, at your clinic or at home. Cancel free any time before your appointment.'],
     ['addons', 'Can I add specialist tests later?', 'Yes, up until your blood is drawn. Mention it when you book and we will send a payment link for the extra tests so they go on the same draw.'],
-    ['switch', 'Can I switch between clinic and home?', 'Yes, when you book. The difference is settled either way.'],
+    ['switch', 'Can I switch between clinic and home?', 'Yes, up until your draw. Email support@truevitals.co.uk: switch from home to a clinic and we refund the £29; switch from a clinic to home and you pay the £29 home visit fee.'],
     ['fast', 'Do I need to fast?', 'Yes, from 10pm the night before. Water is fine. We remind you when we confirm your appointment. If you forget, the report notes which markers it affects rather than throwing the test away.']
   ];
   var mailto = 'mailto:support@truevitals.co.uk?subject=' + encodeURIComponent('Question before I pay (' + P.short + ')');
