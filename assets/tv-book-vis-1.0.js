@@ -168,7 +168,8 @@ function deal(home){try{
   else if(fr&&!firm&&panel==='advanced')line='The £50 off from '+(fr.name?esc(fr.name)+'&rsquo;s':'your friend&rsquo;s')+' link is for Ultimate or Signature, not Advanced.';
   var T=gbp(pay);lastTot=T;setT('bkTotal',T);setT('bkPayAmt',T);setT('bkPayInlineAmt',T);if($('sdTotal')&&home!=null&&$('bkHome'))setT('sdTotal',T);
   var sp=$('sdPay');if(sp&&sp.firstChild&&sp.firstChild.nodeType===3&&/^Pay /.test(sp.firstChild.nodeValue)){var pv='Pay '+T+' ';if(sp.firstChild.nodeValue!==pv)sp.firstChild.nodeValue=pv;}
-  if(firm&&panel==='ultimate'&&n>1)setT('sdPanel',n+' × '+gbp(P)); /* a firm link replaces the together price (Worker) */
+  if(firm&&panel==='ultimate'&&n>1){setT('sdPanel',n+' × '+gbp(P)); /* a firm link replaces the together price (Worker) */
+    var ts=$('bkTgS'),tt='<b>'+firm.pct+'% off through '+esc(firm.name)+' for everyone</b> in this payment, instead of the together price. One payment, and everyone gets their own referral and report.';if(ts&&ts.innerHTML!==tt)ts.innerHTML=tt;}
   var dr=$('bkvDealRow'),tr=document.querySelector('#tvbk aside .row.tot');
   if(row&&tr){if(!dr){dr=document.createElement('div');dr.className='row';dr.id='bkvDealRow';tr.parentNode.insertBefore(dr,tr);}var hv='<span>'+row[0]+'</span><b>−'+gbp(row[1])+'</b>';if(dr.innerHTML!==hv)dr.innerHTML=hv;dr.style.display='';}
   else if(dr)dr.style.display='none';
