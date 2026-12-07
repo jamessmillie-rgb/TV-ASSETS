@@ -454,3 +454,16 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 400); }); else setTimeout(go, 400);
 })();
+
+/* 7 Dec 2026: the Signature booking page said "62 Randox Health clinics" in one place and "60+" in two others. Say 62 everywhere. */
+(function () {
+  if (!/^\/signature-phlebotomy\/?$/.test(location.pathname)) return;
+  function fix() {
+    try {
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, hit = [];
+      while ((n = w.nextNode())) { if (/(^|\s)60\+(\s|$)/.test(n.nodeValue) && !(n.parentNode && /SCRIPT|STYLE/.test(n.parentNode.nodeName))) hit.push(n); }
+      hit.forEach(function (t) { t.nodeValue = t.nodeValue.replace(/(^|\s)60\+(?=\s|$)/g, '$162'); });
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
+})();
