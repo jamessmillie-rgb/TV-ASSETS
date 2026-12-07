@@ -41,3 +41,4 @@
 .bkv-inc{display:block;margin-top:4px;color:#0f766e;font-weight:600;font-size:.94em;line-height:1.4}
 /* 7 Dec 2026: once the home-visit card is chosen, its 'Switch to home visit' button stayed on screen, so the tap looked like it did nothing (a GL7 visitor tapped it twice). Hide it once chosen; the 'Your choice' badge and the Pay bar total show the change. */
 #bkRes .bk-r.on .bk-sw{display:none!important}
+#bkRes .bk-r.home .bkv-chosen{display:block;margin-top:8px;font-size:.8rem;font-weight:700;color:#0f766e;line-height:1.4}

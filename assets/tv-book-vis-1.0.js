@@ -104,3 +104,32 @@ function go(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,300);});else setTimeout(go,300);
 })();
+/* 4. Home-visit card (7 Dec 2026 17:3x). Live visitors (GL7 17:10, and one 15 miles from a clinic) tapped the "Home visit" card 2-3 times:
+   the card never showed it was chosen when "At home" was picked above it (the page starts on "In clinic" and re-draws the cards on each search),
+   and its "Switch to home visit" button stayed after a tap. Keep the card in step with the choice and say plainly what changed.
+   Reads the page's own state (#bkHome.on, #bkTotal); never calls the pay flow. */
+(function(){
+if(window.__tvbvHome)return;window.__tvbvHome=1;
+function $(i){return document.getElementById(i);}
+function sync(){try{
+  var res=$('bkRes'),h=$('bkHome');if(!res||!h)return;
+  var card=res.querySelector('.bk-r.home');if(!card)return;
+  var home=h.classList.contains('on');
+  if(home&&!card.classList.contains('on')){res.querySelectorAll('.bk-r.on').forEach(function(x){x.classList.remove('on');});card.classList.add('on');}
+  if(!home&&card.classList.contains('on'))card.classList.remove('on');
+  var c=card.querySelector('.bkv-chosen');
+  if(home){var t=($('bkTotal')&&$('bkTotal').textContent||'').trim();
+    if(!c){c=document.createElement('span');c.className='bkv-chosen';var sm=card.querySelector('small');if(sm&&sm.parentNode)sm.parentNode.insertBefore(c,sm.nextSibling);else card.appendChild(c);}
+    var txt='✓ Home visit chosen'+(t?'. Your total is now '+t+'.':'.');if(c.textContent!==txt)c.textContent=txt;}
+  else if(c&&c.parentNode)c.parentNode.removeChild(c);
+}catch(e){}}
+function go(){try{
+  if(!window.MutationObserver)return;
+  var res=$('bkRes');if(res)new MutationObserver(function(){setTimeout(sync,0);}).observe(res,{childList:true});
+  ['bkHome','bkClinic'].forEach(function(id){var b=$(id);if(b)new MutationObserver(function(){setTimeout(sync,0);}).observe(b,{attributes:true,attributeFilter:['class']});});
+  var tot=$('bkTotal');if(tot)new MutationObserver(function(){setTimeout(sync,0);}).observe(tot,{childList:true,characterData:true,subtree:true});
+  sync();
+}catch(e){}}
+if(!/^\/phlebotomy\/?$/.test(location.pathname))return;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,300);});else setTimeout(go,300);
+})();
