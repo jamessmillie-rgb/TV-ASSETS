@@ -29,7 +29,7 @@
   // phone Pay press for one person on Ultimate or Advanced goes to /checkout (tv-checkout-1.0.js) instead of opening the sheet:
   // a real page, so Back, reloads and the phone closing the tab behave like any other page. Desktop, groups, Signature and Apex
   // keep the sheet. One browser: ?tvco=1 turns it on, ?tvco=0 back off.
-  var PAGE = false; // set true only after /checkout is published and checked live as a visitor
+  var PAGE = true; // on since 7 Dec 2026 ~01:00, after /checkout was published and checked live as a visitor (phone, cookies accepted and refused)
   var PAGE_MINE = (function () {
     try {
       var q = new URLSearchParams(location.search).get('tvco');
