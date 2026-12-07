@@ -127,6 +127,11 @@ function sync(){try{
   var CL='Clinic blood draw included',HM='Home blood draw by a CQC-registered phlebotomist';
   document.querySelectorAll('#tvbk li').forEach(function(li){var tn=li.lastChild;if(!tn||tn.nodeType!==3)return;var v=tn.nodeValue.trim();
     if(home&&v===CL)tn.nodeValue=HM;if(!home&&v===HM)tn.nodeValue=CL;});
+  var CH='Clinic draw included',CHH='Home visit +£29';
+  document.querySelectorAll('.bk-chips span').forEach(function(sp){var v=sp.textContent.trim();if(home&&v===CH)sp.textContent=CHH;if(!home&&v===CHH)sp.textContent=CH;});
+  var sub=($('bkTotalSub')&&$('bkTotalSub').textContent)||'',pm=/^(\d) people/.exec(sub),ppl=pm?+pm[1]:1;
+  var sm=$('sdMethod');if(sm&&home&&ppl>1&&sm.textContent==='At home, £29')sm.textContent='At home, '+ppl+' × £29';
+  var sa=$('sdAo'),sr=$('sdAoRow');if(sa&&sr&&sr.style.display!=='none'&&ppl>1&&sa.textContent.indexOf('×')<0)sa.textContent=ppl+' × '+sa.textContent;
   var n=$('bkPref');if(card&&n&&n.style.display!=='none'){var isH=/Home visit/.test(n.textContent);
     if(home&&!isH)n.innerHTML='<b>Home visit</b>. Ask for one when you book.';
     if(!home&&isH)n.style.display='none';}
@@ -136,6 +141,14 @@ function go(){try{
   var res=$('bkRes');if(res)new MutationObserver(function(){setTimeout(sync,0);}).observe(res,{childList:true});
   ['bkHome','bkClinic'].forEach(function(id){var b=$(id);if(b)new MutationObserver(function(){setTimeout(sync,0);}).observe(b,{attributes:true,attributeFilter:['class']});});
   var tot=$('bkTotal');if(tot)new MutationObserver(function(){setTimeout(sync,0);}).observe(tot,{childList:true,characterData:true,subtree:true});
+  /* Changing panel from the pill reloads the page: keep the visitor's clinic/home choice, add-ons and postcode. */
+  document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('.bk-chg a[href^="/phlebotomy?panel="]');if(!a)return;
+    var u=a.getAttribute('href').split('&')[0];if($('bkHome')&&$('bkHome').classList.contains('on'))u+='&method=home';
+    var ao=[].map.call(document.querySelectorAll('#bkAoL .bk-a.on'),function(l){return l.getAttribute('data-c');}).filter(Boolean);if(ao.length)u+='&addons='+ao.join(',');
+    var pc=($('bkPc')&&$('bkPc').value||'').trim(),pz=pc.replace(/\s+/g,'').toUpperCase();
+    if(/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(pz))pc=pz.slice(0,-3); /* never a full postcode in an address */
+    if(pc)u+='&pc='+encodeURIComponent(pc);
+    a.setAttribute('href',u);}catch(x){}},true);
   sync();
 }catch(e){}}
 if(!/^\/phlebotomy\/?$/.test(location.pathname))return;
