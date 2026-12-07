@@ -102,7 +102,10 @@
     [/, making it the most comprehensive private blood test in the UK\. The Signature panel extends/g,', our most chosen panel. The Signature panel extends'],
     [/for the most comprehensive private blood test (?:available )?under £1,000/g,'for our most chosen panel'],
     [/The most comprehensive annual health check available under £1,000\./g,'Our most chosen annual health check.'],
-    [/Signature suits anyone who wants the widest picture\./g,'Signature suits anyone who wants 230 biomarkers in one draw.']
+    [/Signature suits anyone who wants the widest picture\./g,'Signature suits anyone who wants 230 biomarkers in one draw.'],
+    [/\s*·\s*deepest in the UK/gi,''],
+    [/The TrueVitals Signature panel at 230 biomarkers, processed by Randox Health/g,'TrueVitals Apex Longevity (270 health markers, £1,499), built on the TrueVitals Signature panel at 230 biomarkers, processed by Randox Health'],
+    [/If you want the deepest possible health assessment, the Signature is the upgrade\./g,'If you want more depth, the Signature is the upgrade, and Apex Longevity goes further still.']
   ];
   var HITRE=/Payl8r|200|210|★|AI Powered|AI report|114|lmost all of Ultimate|is all of Ultimate|specialist|Signature only|[Nn]ine in ten|Leeds|Russell Group|biochemists|103\+|45 markers|omprehensive|widest|deepest|extensive|230-marker Signature/;
   /* JSON-LD: the same rules inside structured data text (FAQ answers, page descriptions). */
