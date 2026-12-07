@@ -113,8 +113,9 @@ if(window.__tvbvHome)return;window.__tvbvHome=1;
 function $(i){return document.getElementById(i);}
 function sync(){try{
   var res=$('bkRes'),h=$('bkHome');if(!res||!h)return;
-  var card=res.querySelector('.bk-r.home');if(!card)return;
   var home=h.classList.contains('on');
+  var card=res.querySelector('.bk-r.home');
+  if(card){
   if(home&&!card.classList.contains('on')){res.querySelectorAll('.bk-r.on').forEach(function(x){x.classList.remove('on');});card.classList.add('on');}
   if(!home&&card.classList.contains('on'))card.classList.remove('on');
   var c=card.querySelector('.bkv-chosen');
@@ -122,7 +123,11 @@ function sync(){try{
     if(!c){c=document.createElement('span');c.className='bkv-chosen';var sm=card.querySelector('small');if(sm&&sm.parentNode)sm.parentNode.insertBefore(c,sm.nextSibling);else card.appendChild(c);}
     var txt='✓ Home visit chosen'+(t?'. Your total is now '+t+'.':'.');if(c.textContent!==txt)c.textContent=txt;}
   else if(c&&c.parentNode)c.parentNode.removeChild(c);
-  var n=$('bkPref');if(n&&n.style.display!=='none'){var isH=/Home visit/.test(n.textContent);
+  }
+  var CL='Clinic blood draw included',HM='Home blood draw by a CQC-registered phlebotomist';
+  document.querySelectorAll('#tvbk li').forEach(function(li){var tn=li.lastChild;if(!tn||tn.nodeType!==3)return;var v=tn.nodeValue.trim();
+    if(home&&v===CL)tn.nodeValue=HM;if(!home&&v===HM)tn.nodeValue=CL;});
+  var n=$('bkPref');if(card&&n&&n.style.display!=='none'){var isH=/Home visit/.test(n.textContent);
     if(home&&!isH)n.innerHTML='<b>Home visit</b>. Ask for one when you book.';
     if(!home&&isH)n.style.display='none';}
 }catch(e){}}
