@@ -1,5 +1,6 @@
 /* 6 Dec 2026: re-saving the quiz must not wipe the member's other fields. Memberstack treated a quiz-only update as 'marketing-opt-in' false (sign-ups opted in: 63-67% without the re-save, 28% on 13-21 Nov and 0% since 5 Dec with it), so every quiz re-save sends the member's current fields back with it. */
 window.tvSaveQuiz=window.tvSaveQuiz||function(qd){var M=window.$memberstackDom;if(!M||!M.updateMember)return Promise.reject(new Error('no memberstack'));return Promise.resolve(M.getCurrentMember?M.getCurrentMember():null).catch(function(){return null}).then(function(r){var cf=(r&&r.data&&r.data.customFields)||{},o={};for(var k in cf){if(Object.prototype.hasOwnProperty.call(cf,k)&&k!=='quiz-data'&&cf[k]!==null&&cf[k]!==undefined)o[k]=cf[k]}o['quiz-data']=qd;return M.updateMember({customFields:o})})};
+window.tvRecordConsent=window.tvRecordConsent||function(email,optOut){try{var vid='';try{vid=localStorage.getItem('tv_vid')||''}catch(e){}var req=fetch('https://vhhwyzcnytenejtgrgzb.supabase.co/rest/v1/rpc/record_signup_consent',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_OV2u3jH90Ncpsg3rwT18Ww_nyEOGlRi'},body:JSON.stringify({p_email:email,p_opt_out:!!optOut,p_page:location.pathname,p_vid:vid,p_wording:"I don't want to receive health tips, offers and news from TrueVitals by email."})}).catch(function(){});return Promise.race([req,new Promise(function(r){setTimeout(r,2500)})])}catch(e){return Promise.resolve()}};var tvRecordConsent=window.tvRecordConsent;
 /* quiz-results-7.js: RESULTS V8 (2 Dec 2026), the approved g-final design ("round 3 is insanely good. I want it live") driven by each member's own answers. Loaded by quiz-results.js only in a browser that opened a results or dashboard page with ?tvres=7 (?tvres=0 switches it off) until it is made the default. Built by truevitals.crm scripts/quiz-results-v8-2026-12-02/build.py from quiz-results.js + logic.js + figure.js + page.js + page.css; do not edit by hand. Any error falls back to the existing results page. */
 (function(){
 const SYS={
@@ -1178,7 +1179,7 @@ function saveCard(){const box=document.getElementById('xsave');if(!box||opt.memb
     '<label>Email<input name="em" type="email" autocomplete="email" inputmode="email" required></label>'+
     '<label>Password<input name="pw" type="password" autocomplete="new-password" minlength="8" required><small>At least 8 characters</small></label>'+
     '<label class="x-save-c"><input name="ok" type="checkbox" required><span>I agree to the <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms-of-use" target="_blank" rel="noopener">Terms</a></span></label>'+
-    '<label class="x-save-c"><input name="mk" type="checkbox" checked><span>Send me health insights, offers and new panel launches. Unsubscribe any time.</span></label>'+
+    '<label class="x-save-c"><input name="mo" type="checkbox"><span>I don\'t want to receive health tips, offers and news from TrueVitals by email.</span></label>'+
     '<p class="x-save-e" id="xsavee" role="alert"></p>'+
     '<button type="submit" class="x-btn x-save-go" id="xsavego">Save my results</button>'+
     '<p class="x-fine">Already have an account? <a href="/login?next=/quiz-results">Log in</a></p>'+
@@ -1201,7 +1202,11 @@ function saveCard(){const box=document.getElementById('xsave');if(!box||opt.memb
     const ms=window.$memberstackDom;if(!ms||!ms.signupMemberEmailPassword){say('Saving is not available for a moment. Please try again shortly.');track('save_fail',{why:'no_ms'});return}
     go.disabled=true;go.textContent='Saving...';track('save_submit');
     const qd=localStorage.getItem('truevitalsQuiz')||'';
-    try{await ms.signupMemberEmailPassword({email:em,password:pw,customFields:{'first-name':fn,'surname':sn,'dob':q.dob||'','gender':q.gender||'','marketing-opt-in':!!f.mk.checked,'quiz-data':qd}});
+    /* 7 Dec 2026 (same as /join): unticked opt-out box; TrueVitals records the choice itself (signup_consents) before the Memberstack
+       sign-up, so follow-up emails never depend on Memberstack's opt-in field. Never blocks: gives up after 2.5 s, ignores errors. */
+    const optOut=!!f.mo.checked;
+    await tvRecordConsent(em,optOut);
+    try{await ms.signupMemberEmailPassword({email:em,password:pw,customFields:{'first-name':fn,'surname':sn,'dob':q.dob||'','gender':q.gender||'','marketing-opt-in':!optOut,'quiz-data':qd}});
       try{localStorage.setItem('tv_signup_at',String(Date.now()))}catch(e){}
       /* the CRM quiz record is written on Memberstack's member.updated: save the answers once more after 6 s (as quiz-results.js does after /join) */
       setTimeout(()=>{try{Promise.resolve(window.tvSaveQuiz(qd)).then(()=>{try{localStorage.setItem('tv_qd_resaved','1')}catch(e){}}).catch(()=>{})}catch(e){}},6000);
