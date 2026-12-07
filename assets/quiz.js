@@ -193,20 +193,49 @@ function finish(){
 }
 
 const U={h:'cm',w:'kg'};
+/* 7 Dec 2026: on computers the browser's own date box made a third of the people who reached it click it again and again
+   (10 of 33 desktop visitors since 23 Nov sent rage clicks on it; 2 of those 10 left, none of the other 23). Phones keep their own
+   date wheel (0 of 50). On a mouse/trackpad: three plain boxes, Day / Month / Year, moving on by themselves; the answer is still
+   stored as YYYY-MM-DD in f_dob. Changing height/weight units no longer wipes what was typed (TVQuiz.keep). */
+function fineP(){try{return matchMedia('(pointer:fine)').matches&&!matchMedia('(pointer:coarse)').matches}catch(e){return false}}
+function dobHTML(){
+  const v=A.dob||'';
+  if(!fineP())return '<div><label>Date of birth</label><input type="date" id="f_dob" value="'+v+'"></div>';
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v)||[];
+  const box=(id,ph,ml,val,ac,lab,w)=>'<input type="text" id="'+id+'" inputmode="numeric" pattern="[0-9]*" maxlength="'+ml+'" placeholder="'+ph+'" autocomplete="'+ac+'" aria-label="'+lab+'" value="'+(val||'')+'" oninput="TVQuiz.dob(this)" onkeydown="TVQuiz.dobKey(event,this)" style="text-align:center;padding-left:8px;padding-right:8px">';
+  return '<div><label>Date of birth</label><div style="display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px">'+
+    box('f_dd','DD',2,m[3],'bday-day','Day')+box('f_mm','MM',2,m[2],'bday-month','Month')+box('f_yy','YYYY',4,m[1],'bday-year','Year')+
+    '</div><input type="hidden" id="f_dob" value="'+v+'"></div>';
+}
+function dobCompose(){const g=id=>document.getElementById(id);if(!g('f_dd'))return;
+  const d=parseInt(g('f_dd').value,10),mo=parseInt(g('f_mm').value,10),y=parseInt(g('f_yy').value,10),now=new Date().getFullYear();
+  let out='';if(y>=1900&&y<=now&&mo>=1&&mo<=12&&d>=1&&d<=new Date(y,mo,0).getDate())out=y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  g('f_dob').value=out;if(out)g('ferr').classList.remove('on')}
+function dobIn(el){const v=el.value.replace(/\D/g,'').slice(0,+el.maxLength||4);if(v!==el.value)el.value=v;
+  const next={f_dd:'f_mm',f_mm:'f_yy'}[el.id];
+  if(next&&(v.length>=2||(el.id==='f_dd'&&+v>3)||(el.id==='f_mm'&&+v>1))){if(v.length===1)el.value='0'+v;const n=document.getElementById(next);if(n){n.focus();n.select&&n.select()}}
+  dobCompose()}
+function dobKey(e,el){if(e.key==='Backspace'&&!el.value){const prev={f_mm:'f_dd',f_yy:'f_mm'}[el.id];const p=prev&&document.getElementById(prev);if(p){e.preventDefault();p.focus()}}
+  else if((e.key==='/'||e.key==='-'||e.key==='.'||e.key===' ')&&el.id!=='f_yy'){e.preventDefault();if(el.value.length===1)el.value='0'+el.value;const n=document.getElementById({f_dd:'f_mm',f_mm:'f_yy'}[el.id]);if(n)n.focus();dobCompose()}}
+function keepFields(){try{const g=id=>document.getElementById(id);if(!g('f_sex'))return;
+  const d=g('f_dob')&&g('f_dob').value;if(d)A.dob=d;const sx=g('f_sex').value;if(sx)A.gender=sx;
+  if(U.h==='cm'){if(g('f_h')&&g('f_h').value)A.height=g('f_h').value}else{const f=parseFloat((g('f_ft')||{}).value)||0,i=parseFloat((g('f_in')||{}).value)||0;if(f||i)A.height=String(Math.round(f*30.48+i*2.54))}
+  if(U.w==='kg'){if(g('f_w')&&g('f_w').value)A.weight=g('f_w').value}else if(U.w==='lb'){const l=parseFloat((g('f_lb')||{}).value);if(l)A.weight=String(Math.round(l/2.2046*10)/10)}else{const st=parseFloat((g('f_st')||{}).value)||0,l=parseFloat((g('f_stlb')||{}).value)||0;if(st||l)A.weight=String(Math.round((st*6.35029+l/2.2046)*10)/10)}
+}catch(e){}}
 function fieldsHTML(){
   const hCm=A.height||'';const wKg=A.weight||'';
   const ft=hCm?Math.floor(hCm/30.48):'',inch=hCm?Math.round(hCm/2.54-ft*12):'';
   const lb=wKg?Math.round(wKg*2.2046):'',st=wKg?Math.floor(wKg/6.35029):'',stlb=wKg?Math.round((wKg/6.35029-st)*14):'';
   return '<div class="field">'+
-   '<div><label>Date of birth</label><input type="date" id="f_dob" value="'+(A.dob||'')+'"></div>'+
+   dobHTML()+
    '<div><label>Sex at birth</label><select id="f_sex"><option value="">Choose</option><option value="Male"'+(A.gender==='Male'?' selected':'')+'>Male</option><option value="Female"'+(A.gender==='Female'?' selected':'')+'>Female</option><option value="Prefer not to say"'+(A.gender==='Prefer not to say'?' selected':'')+'>Prefer not to say</option></select></div>'+
-   '<div><label>Height <span class="units"><button type="button" class="'+(U.h==='cm'?'on':'')+'" onclick="TVQuiz.U.h=\'cm\';TVQuiz.render()">cm</button><button type="button" class="'+(U.h==='ft'?'on':'')+'" onclick="TVQuiz.U.h=\'ft\';TVQuiz.render()">ft in</button></span></label>'+(U.h==='cm'?'<input type="number" id="f_h" placeholder="175" value="'+hCm+'">':'<div class="dual"><input type="number" id="f_ft" placeholder="5 ft" value="'+ft+'"><input type="number" id="f_in" placeholder="9 in" value="'+inch+'"></div>')+'</div>'+
-   '<div><label>Weight <span class="units"><button type="button" class="'+(U.w==='kg'?'on':'')+'" onclick="TVQuiz.U.w=\'kg\';TVQuiz.render()">kg</button><button type="button" class="'+(U.w==='lb'?'on':'')+'" onclick="TVQuiz.U.w=\'lb\';TVQuiz.render()">lb</button><button type="button" class="'+(U.w==='st'?'on':'')+'" onclick="TVQuiz.U.w=\'st\';TVQuiz.render()">st lb</button></span></label>'+(U.w==='kg'?'<input type="number" id="f_w" placeholder="75" value="'+wKg+'">':U.w==='lb'?'<input type="number" id="f_lb" placeholder="165" value="'+lb+'">':'<div class="dual"><input type="number" id="f_st" placeholder="11 st" value="'+st+'"><input type="number" id="f_stlb" placeholder="11 lb" value="'+stlb+'"></div>')+'</div>'+
+   '<div><label>Height <span class="units"><button type="button" class="'+(U.h==='cm'?'on':'')+'" onclick="TVQuiz.keep();TVQuiz.U.h=\'cm\';TVQuiz.render()">cm</button><button type="button" class="'+(U.h==='ft'?'on':'')+'" onclick="TVQuiz.keep();TVQuiz.U.h=\'ft\';TVQuiz.render()">ft in</button></span></label>'+(U.h==='cm'?'<input type="number" id="f_h" placeholder="175" value="'+hCm+'">':'<div class="dual"><input type="number" id="f_ft" placeholder="5 ft" value="'+ft+'"><input type="number" id="f_in" placeholder="9 in" value="'+inch+'"></div>')+'</div>'+
+   '<div><label>Weight <span class="units"><button type="button" class="'+(U.w==='kg'?'on':'')+'" onclick="TVQuiz.keep();TVQuiz.U.w=\'kg\';TVQuiz.render()">kg</button><button type="button" class="'+(U.w==='lb'?'on':'')+'" onclick="TVQuiz.keep();TVQuiz.U.w=\'lb\';TVQuiz.render()">lb</button><button type="button" class="'+(U.w==='st'?'on':'')+'" onclick="TVQuiz.keep();TVQuiz.U.w=\'st\';TVQuiz.render()">st lb</button></span></label>'+(U.w==='kg'?'<input type="number" id="f_w" placeholder="75" value="'+wKg+'">':U.w==='lb'?'<input type="number" id="f_lb" placeholder="165" value="'+lb+'">':'<div class="dual"><input type="number" id="f_st" placeholder="11 st" value="'+st+'"><input type="number" id="f_stlb" placeholder="11 lb" value="'+stlb+'"></div>')+'</div>'+
    '</div><div class="err" id="ferr">Date of birth and sex at birth are needed to read results correctly. Height and weight are optional but let us calculate BMI.</div>';
 }
 function readFields(){
   const g=id=>document.getElementById(id);
-  const dob=g('f_dob').value,sex=g('f_sex').value;if(!dob||!sex){g('ferr').classList.add('on');return false}
+  dobCompose();const dob=g('f_dob').value,sex=g('f_sex').value;if(!dob||!sex){if(!dob&&g('f_dd')&&(g('f_dd').value||g('f_mm').value||g('f_yy').value))g('ferr').textContent='Check your date of birth: day, month and year, for example 07 03 1985.';else g('ferr').textContent='Date of birth and sex at birth are needed to read results correctly. Height and weight are optional but let us calculate BMI.';g('ferr').classList.add('on');return false}
   A.dob=dob;A.gender=sex;
   if(U.h==='cm'){A.height=g('f_h').value}else{const f=parseFloat(g('f_ft').value)||0,i=parseFloat(g('f_in').value)||0;A.height=f||i?String(Math.round(f*30.48+i*2.54)):''}
   // sanity: a height under 3 metres and over 1.2, a weight between 30 and 300 kg; anything else is a units slip
@@ -241,5 +270,5 @@ window.addEventListener('load',function(){
   }
 });
 
-window.TVQuiz={start:startQuiz,go:go,skip:skipQ,render:render,U:U,clear:function(k){A[k]=undefined;render()}};
+window.TVQuiz={start:startQuiz,go:go,skip:skipQ,render:render,U:U,keep:keepFields,dob:dobIn,dobKey:dobKey,clear:function(k){A[k]=undefined;render()}};
 })();
