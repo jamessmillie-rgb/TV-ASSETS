@@ -44,3 +44,4 @@
 #bkRes .bk-r.home .bkv-chosen{display:block;margin-top:8px;font-size:.8rem;font-weight:700;color:#0f766e;line-height:1.4}
 #bkvDeal{margin:10px auto 0;max-width:420px;font-size:.82rem;font-weight:700;color:#0f766e;line-height:1.45;text-align:center}
 @media(min-width:1000px){#bkvDeal{margin-left:0;text-align:left}}
+#bkvHom{margin:10px 0 0;font-size:.8rem;line-height:1.5;color:#5B6472;background:#f6f7f8;border-radius:10px;padding:10px 12px}

@@ -114,6 +114,7 @@ function $(i){return document.getElementById(i);}
 function sync(){try{
   var res=$('bkRes'),h=$('bkHome');if(!res||!h)return;
   var home=h.classList.contains('on');
+  clinicOnly(home);
   deal(home);
   var card=res.querySelector('.bk-r.home');
   if(card){
@@ -176,6 +177,25 @@ function deal(home){try{
   var dl=$('bkvDeal'),pill=document.querySelector('.tv-bk .bk-pill');
   if(line&&pill){if(!dl){dl=document.createElement('p');dl.id='bkvDeal';var after=document.querySelector('.tv-bk .bk-chips')||pill;after.insertAdjacentElement('afterend',dl);}if(dl.innerHTML!==line)dl.innerHTML=line;dl.style.display='';}
   else if(dl)dl.style.display='none';
+}catch(x){}}
+/* 6. Clinic-only add-ons (7 Dec 2026). Choosing "At home" removes homocysteine ("Choose in clinic to keep it"), but choosing
+   in clinic again left it removed and the message on screen. Put back what home took out, and say so. With homocysteine
+   chosen, say plainly that the booking team books one of the 19 clinics that spin the sample on site, which may not be
+   the nearest clinic listed. */
+var prevAo=[],dropped=[];
+function aoOn(){return [].map.call(document.querySelectorAll('#bkAoL .bk-a.on'),function(l){return l.getAttribute('data-c');});}
+function clinicOnly(home){try{
+  var cur=aoOn();
+  if(home){prevAo.forEach(function(c){var l=document.querySelector('#bkAoL .bk-a[data-c="'+c+'"]');if(cur.indexOf(c)<0&&l&&l.classList.contains('off')&&dropped.indexOf(c)<0)dropped.push(c);});}
+  else if(dropped.length){var back=[];dropped.forEach(function(c){var l=document.querySelector('#bkAoL .bk-a[data-c="'+c+'"]');if(l&&!l.classList.contains('on')&&!l.classList.contains('off')){back.push((l.querySelector('b')||{}).textContent||c);l.click();}});dropped=[];
+    var e=$('bkErr');if(e){if(back.length){e.textContent=back.join(' and ')+' is back in your order.';e.style.display='block';}else if(/needs a clinic draw, so it has been removed/.test(e.textContent)){e.textContent='';e.style.display='none';}}
+    cur=aoOn();}
+  else{var e2=$('bkErr');if(e2&&/needs a clinic draw, so it has been removed/.test(e2.textContent)&&!home){e2.textContent='';e2.style.display='none';}}
+  prevAo=cur;
+  var hn=$('bkvHom'),r=$('bkRes'),want=!home&&cur.indexOf('HOM')>-1&&r&&r.querySelector('.bk-r:not(.home)');
+  if(want){if(!hn){hn=document.createElement('p');hn.id='bkvHom';var pf=$('bkPref');(pf&&pf.parentNode?pf:r).insertAdjacentElement(pf?'beforebegin':'afterend',hn);}
+    var t='Homocysteine needs a clinic that spins the sample on site. The booking team books you into one of the 19 that do, which may not be the nearest one listed.';if(hn.textContent!==t)hn.textContent=t;hn.style.display='';}
+  else if(hn)hn.style.display='none';
 }catch(x){}}
 /* The visitor's choices on this page, kept for this browser tab only (sessionStorage, never sent anywhere), so coming back
    from /checkout (Change or the Back button), a panel page or the FAQ brings the page back as they left it: the page itself
