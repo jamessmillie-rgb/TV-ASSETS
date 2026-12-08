@@ -1,0 +1,54 @@
+/* TrueVitals: Apex biomarker list (apex-markers-1.0). Used by the #biomarkers section on /apex-longevity.
+   Source: truevitals.crm scripts/apex-biomarkers-2026-12-08. Tokens (--vio, --teal, --panel...) come from .apx on the page. */
+.apx .amk [hidden]{display:none!important}
+.apx .amk .sub{margin-bottom:26px}
+.apx .amk-tal{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 22px}
+.apx .amk-tal span{background:var(--panel);padding:16px 14px;color:var(--mute);font-size:13px;line-height:1.35}
+.apx .amk-tal b{display:block;font-size:26px;line-height:1.1;font-weight:600;color:var(--txt);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.apx .amk-tal span:first-child b{color:var(--vio)}
+.apx .amk-q{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 22px}
+.apx .amk-q input{flex:1 1 280px;max-width:520px;min-width:0;height:50px;border-radius:999px;border:1px solid #3a3542;background:#141416 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23a9a49a' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 18px 50%;color:var(--txt);font:inherit;font-size:16px;padding:0 18px 0 46px;-webkit-appearance:none;appearance:none}
+.apx .amk-q input::placeholder{color:#7d7884}
+.apx .amk-q input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(44,228,173,.18)}
+.apx .amk-q span{color:var(--mute);font-size:14px}
+.apx .amk-none{color:var(--mute);font-size:15px;margin:0 0 22px}
+.apx .amk-dna{background:linear-gradient(135deg,#21123d 0%,#161220 55%,#141416 100%);border:1px solid #4a2a85;border-radius:20px;padding:26px 26px 22px;box-shadow:0 30px 80px -40px rgba(91,33,182,.6)}
+.apx .amk-dh{margin:0 0 6px}
+.apx .amk-dh h3{margin:0 0 6px;font-size:23px;font-weight:600;color:var(--txt);letter-spacing:-.01em}
+.apx .amk-dh p{margin:0;color:#c9c2d6;font-size:15px;max-width:640px}
+.apx .amk-cols{display:grid;grid-template-columns:1fr;gap:0 34px}
+.apx .amk details.amk-g{background:none;border:0;border-radius:0;padding:0;margin:0}
+.apx .amk-dna details.amk-g{border-top:1px solid rgba(183,148,246,.22);margin-top:14px}
+.apx .amk summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 0 10px;font-size:16px;font-weight:600;color:var(--txt);cursor:pointer}
+.apx .amk summary::-webkit-details-marker{display:none}
+.apx .amk summary span{flex:1}
+.apx .amk summary i{font-style:normal;font-size:12.5px;font-weight:600;color:var(--vio);border:1px solid rgba(183,148,246,.38);border-radius:99px;padding:1px 9px}
+.apx .amk summary:after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s;flex:none;margin:0 4px 0 4px}
+.apx .amk details[open]>summary:after{transform:rotate(225deg) translate(-1px,-1px)}
+.apx .amk ul{list-style:none;margin:0 0 6px;padding:0}
+.apx .amk li{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:15px;line-height:1.35}
+.apx .amk li:last-child{border-bottom:0}
+.apx .amk li b{font-weight:600;color:var(--txt)}
+.apx .amk li small{font-size:12px;color:#8d82a6;margin-right:auto}
+.apx .amk li em{font-style:normal;font-size:12px;font-weight:600;color:var(--teal);border:1px solid rgba(44,228,173,.36);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.apx .amk li .rw{display:flex;flex-wrap:wrap;gap:6px}
+.apx .amk mark{background:rgba(44,228,173,.26);color:inherit;border-radius:3px;padding:0 1px}
+.apx .amk-nt{margin:16px 0 0;font-size:13px;color:#a69fb3;line-height:1.5}
+.apx .amk details.amk-x{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:6px 22px 10px;margin-top:16px}
+.apx .amk-x li small{color:var(--mute);font-size:13.5px;margin-right:0}
+.apx .amk-sig{margin-top:30px}
+.apx .amk-sig h3{margin:0 0 4px;font-size:21px;font-weight:600;color:var(--txt)}
+.apx .amk-fb{margin:0;color:var(--mute);font-size:15px}
+.apx .amk-st{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 6px}
+.apx .amk-st p{margin:0;color:var(--mute);font-size:14px}
+.apx .amk-all{background:none;border:1px solid #3a3542;border-radius:99px;color:var(--teal);font:inherit;font-size:14px;font-weight:600;padding:7px 16px;cursor:pointer}
+.apx .amk-all:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.apx .amk-sg{display:block}
+.apx .amk-sg details.amk-g{border-top:1px solid var(--line)}
+.apx .amk-sg details[open] ul{padding-bottom:8px}
+.apx .amk-sg li small{font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:1px 7px;margin-right:0}
+.apx .amk-go{margin:24px 0 0;font-size:15px}
+@media(min-width:760px){.apx .amk-sg ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:28px}.apx .amk-sg li:last-child{border-bottom:1px solid rgba(255,255,255,.06)}}
+@media(min-width:900px){.apx .amk-cols{grid-template-columns:1fr 1fr}.apx .amk-x ul{display:grid;grid-template-columns:1fr 1fr;column-gap:34px}.apx .amk-x li:nth-last-child(2){border-bottom:0}}
+@media(max-width:600px){.apx .amk-x li small{flex-basis:100%}.apx .amk-tal{grid-template-columns:1fr 1fr}.apx .amk-dna{padding:20px 16px 18px;border-radius:18px}.apx .amk details.amk-x{padding:4px 16px 8px}.apx .amk-tal b{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.apx .amk summary:after{transition:none}}
