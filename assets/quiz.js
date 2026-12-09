@@ -196,7 +196,9 @@ const U={h:'cm',w:'kg'};
 /* 7 Dec 2026: on computers the browser's own date box made a third of the people who reached it click it again and again
    (10 of 33 desktop visitors since 23 Nov sent rage clicks on it; 2 of those 10 left, none of the other 23). Phones keep their own
    date wheel (0 of 50). On a mouse/trackpad: three plain boxes, Day / Month / Year, moving on by themselves; the answer is still
-   stored as YYYY-MM-DD in f_dob. Changing height/weight units no longer wipes what was typed (TVQuiz.keep). */
+   stored as YYYY-MM-DD in f_dob. Changing height/weight units no longer wipes what was typed (TVQuiz.keep).
+   9 Dec 2026: a separator typed into an EMPTY box is ignored. The day box moves on by itself after two digits, so "05/06/1958"
+   used to send the / from the empty month box on to the year box, leaving month empty and year 0619 (Jane Birch, 9 Dec). */
 function fineP(){try{return matchMedia('(pointer:fine)').matches&&!matchMedia('(pointer:coarse)').matches}catch(e){return false}}
 function dobHTML(){
   const v=A.dob||'';
@@ -216,7 +218,7 @@ function dobIn(el){const v=el.value.replace(/\D/g,'').slice(0,+el.maxLength||4);
   if(next&&(v.length>=2||(el.id==='f_dd'&&+v>3)||(el.id==='f_mm'&&+v>1))){if(v.length===1)el.value='0'+v;const n=document.getElementById(next);if(n){n.focus();n.select&&n.select()}}
   dobCompose()}
 function dobKey(e,el){if(e.key==='Backspace'&&!el.value){const prev={f_mm:'f_dd',f_yy:'f_mm'}[el.id];const p=prev&&document.getElementById(prev);if(p){e.preventDefault();p.focus()}}
-  else if((e.key==='/'||e.key==='-'||e.key==='.'||e.key===' ')&&el.id!=='f_yy'){e.preventDefault();if(el.value.length===1)el.value='0'+el.value;const n=document.getElementById({f_dd:'f_mm',f_mm:'f_yy'}[el.id]);if(n)n.focus();dobCompose()}}
+  else if((e.key==='/'||e.key==='-'||e.key==='.'||e.key===' ')&&el.id!=='f_yy'){e.preventDefault();if(!el.value)return;if(el.value.length===1)el.value='0'+el.value;const n=document.getElementById({f_dd:'f_mm',f_mm:'f_yy'}[el.id]);if(n)n.focus();dobCompose()}}
 function keepFields(){try{const g=id=>document.getElementById(id);if(!g('f_sex'))return;
   const d=g('f_dob')&&g('f_dob').value;if(d)A.dob=d;const sx=g('f_sex').value;if(sx)A.gender=sx;
   if(U.h==='cm'){if(g('f_h')&&g('f_h').value)A.height=g('f_h').value}else{const f=parseFloat((g('f_ft')||{}).value)||0,i=parseFloat((g('f_in')||{}).value)||0;if(f||i)A.height=String(Math.round(f*30.48+i*2.54))}
