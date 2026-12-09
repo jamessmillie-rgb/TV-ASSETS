@@ -86,7 +86,22 @@ const ART={rings:'<svg viewBox="0 0 300 300" fill="none" stroke="C" stroke-width
  pen:'<svg viewBox="0 0 300 300" fill="none" stroke="C" stroke-width="1.5"><path d="M60 240L200 100l30 30L90 270l-40 10z" opacity=".7"/><path d="M60 120h80M60 150h60M60 180h40" opacity=".35"/></svg>'};
 let idx=0, order=[];
 function visible(){return Q.filter(q=>!q.cond||q.cond())}
-function startQuiz(){pageAt=Date.now();document.getElementById('intro').style.display='none';document.getElementById('quiz').classList.add('on');idx=0;render();window.scrollTo(0,0)}
+/* 9 Dec 2026 (Jane Birch, a paying customer, left the quiz on page 15 at 05:59 and lost every answer): progress is kept in this browser
+   for 7 days and the quiz carries on where it was left, with a "Start again" link; the browser's Back button steps back one question
+   instead of leaving the quiz. Cleared when the quiz is finished or "Start again" is pressed. */
+const PK='tvQuizProgress';let resumed=false;
+function saveProg(){try{if(finished||!document.getElementById('quiz').classList.contains('on'))return;if(order[idx]&&order[idx].type==='fields')keepFields();localStorage.setItem(PK,JSON.stringify({t:Date.now(),idx:idx,A:A,U:{h:U.h,w:U.w}}))}catch(e){}}
+function loadProg(){try{const p=JSON.parse(localStorage.getItem(PK)||'null');if(!p||!p.A||Date.now()-p.t>7*864e5||!(p.idx>0))return null;return p}catch(e){return null}}
+function clearProg(){try{localStorage.removeItem(PK)}catch(e){}}
+function startQuiz(){pageAt=Date.now();document.getElementById('intro').style.display='none';document.getElementById('quiz').classList.add('on');idx=0;
+  const p=loadProg();if(p){for(const k in p.A)A[k]=p.A[k];if(p.U){U.h=p.U.h||U.h;U.w=p.U.w||U.w}order=visible();idx=Math.max(0,Math.min(p.idx,order.length-1));resumed=idx>0}
+  try{history.replaceState(Object.assign({},history.state||{},{tvq:0}),'');for(let i=1;i<=idx;i++)history.pushState({tvq:i},'')}catch(e){}
+  render();window.scrollTo(0,0)}
+function restartQuiz(){clearProg();for(const k in A)delete A[k];U.h='cm';U.w='kg';idx=0;resumed=false;pageAt=Date.now();try{history.replaceState({tvq:0},'')}catch(e){}render()}
+window.addEventListener('popstate',function(e){try{if(finished||!document.getElementById('quiz').classList.contains('on'))return;const t=e.state&&typeof e.state.tvq==='number'?e.state.tvq:null;if(t===null)return;
+  order=visible();idx=Math.max(0,Math.min(t,order.length-1));pageAt=Date.now();resumed=false;render();saveProg()}catch(x){}});
+window.addEventListener('pagehide',function(){saveProg()});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')saveProg()});
 function render(){
   order=visible(); const q=order[idx]; const host=document.getElementById('qhost'); host.innerHTML='';const T=THEME[q.sec]||THEME['Goals'];document.documentElement.style.setProperty('--sec',T.c);
   document.getElementById('prog').style.width=((idx)/(order.length-1)*100)+'%';
@@ -142,6 +157,7 @@ function render(){
     function drawList(){const t=inp.value.trim().toLowerCase();const cur=Array.isArray(A[q.key])?A[q.key]:[];const items=q.opts.filter(o=>!(q.id==='medications'&&A.gender==="Female"&&/Combined Pill|Hormone Replacement/.test(o))).filter(o=>!cur.includes(o)&&(!t||o.toLowerCase().includes(t))).slice(0,t?12:6);list.innerHTML=items.map(o=>'<button type="button" class="chip" data-v="'+o.replace(/"/g,'&quot;')+'"><span class="tick"></span><span>'+o+'</span></button>').join('')+(!t&&A[q.key]!=='__none'?'<button type="button" class="chip none" data-v="__none"><span class="tick"></span><span>'+q.none+'</span></button>':'');list.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(b.dataset.v==='__none'){A[q.key]='__none'}else{const c=Array.isArray(A[q.key])?A[q.key].slice():[];c.push(b.dataset.v);A[q.key]=c}inp.value='';drawTags();drawList()})}
     inp.oninput=drawList;drawTags();drawList();
   }
+  if(resumed){const n=document.createElement('p');n.className='tvq-resume';n.style.cssText='margin:14px 0 0;font-size:14px;color:#6b6b6b';n.innerHTML='Welcome back. We kept your answers so far. <a href="#" style="color:inherit;text-decoration:underline" onclick="TVQuiz.restart();return false">Start again</a>';host.insertBefore(n,host.firstChild)}
   window.scrollTo({top:0});
 }
 function collect(){
@@ -152,9 +168,10 @@ function collect(){
 }
 let finished=false;
 let pageAt=0; // when the page last changed (5 Dec 2026): taps in the first moment after a page change are ignored
-function go(d){ if(finished)return; if(d>0&&Date.now()-pageAt<450)return; order=visible(); if(idx>=order.length)return; if(d>0&&!collect())return; idx+=d; pageAt=Date.now(); if(idx<0)idx=0; if(idx>=order.length){finished=true;finish();return} render(); }
+function go(d){ if(finished)return; if(d>0&&Date.now()-pageAt<450)return; order=visible(); if(idx>=order.length)return; if(d<0&&idx>0){try{if(history.state&&history.state.tvq===idx){history.back();return}}catch(e){}} if(d>0&&!collect())return; idx+=d; pageAt=Date.now(); if(idx<0)idx=0; if(idx>=order.length){finished=true;finish();return} if(d>0){try{history.pushState({tvq:idx},'')}catch(e){}} resumed=false; render(); saveProg(); }
 function skipQ(){const q=order[idx];if(q.rows)q.rows.forEach(r=>A[r.key]=undefined);else A[q.key]=undefined;if(q.follow)A[q.follow.key]=undefined;go(1)}
 function finish(){
+  clearProg();
   const out={quiz_version:"v2"};
   const keys=[];for(const q of Q){if(q.key)keys.push(q.key);if(q.rows)q.rows.forEach(r=>keys.push(r.key));if(q.follow)keys.push(q.follow.key)}
   for(const k of keys){ const v=A[k]; if(v===undefined||v==='__none')continue; out[k]=Array.isArray(v)?v.join(', '):v }
@@ -272,5 +289,5 @@ window.addEventListener('load',function(){
   }
 });
 
-window.TVQuiz={start:startQuiz,go:go,skip:skipQ,render:render,U:U,keep:keepFields,dob:dobIn,dobKey:dobKey,clear:function(k){A[k]=undefined;render()}};
+window.TVQuiz={start:startQuiz,restart:restartQuiz,go:go,skip:skipQ,render:render,U:U,keep:keepFields,dob:dobIn,dobKey:dobKey,clear:function(k){A[k]=undefined;render()}};
 })();
