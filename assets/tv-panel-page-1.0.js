@@ -1,5 +1,5 @@
-/* tv-panel-page-1.0.js (10 Dec 2026). Panel page layout v2, PREVIEW ONLY: runs when localStorage.tvpp==='1'
-   (set with ?tvpp=1, cleared with ?tvpp=0). Reorders the existing Webflow sections into one clear order,
+/* tv-panel-page-1.0.js (10 Dec 2026). Panel page layout v2, LIVE for everyone since 10 Dec 15:00 (loaded by the switch at the top
+   of tv-boxshot-1.1.js). ?tvpp=0 shows the old layout in that browser, ?tvpp=1 turns the new one back on. Reorders the existing Webflow sections into one clear order,
    adds a sticky section nav, a sticky buy bar, and a biomarker explorer (list or body map).
    Pages: Advanced, Ultimate, Signature, Apex.
    Order: hero -> what's tested -> your report -> clinics & timing -> compare -> proof -> FAQs -> book.
@@ -245,6 +245,30 @@
     if (n) used.push(n);
     return n;
   }
+  var missing = [];
+  /* second pass at full load: anything another script built late goes into its group, in config order */
+  function late() {
+    C.groups.forEach(function (g) {
+      var wrap = document.getElementById('tvpp-' + g[0]);
+      g[1].forEach(function (sel, i) {
+        if (sel.indexOf('h:') === 0) return;
+        var n = sel.indexOf('embed:') === 0 ? (function (e) { return e ? (e.closest('.w-embed') || e) : null; })($(sel.slice(6))) : $(sel);
+        if (!n || n.closest('.tvpp-sec')) return;
+        if (!wrap) {
+          var prev = null; C.groups.slice(0, C.groups.indexOf(g)).forEach(function (pg) { prev = document.getElementById('tvpp-' + pg[0]) || prev; });
+          if (!prev) return;
+          wrap = el('div', 'tvpp-sec'); wrap.id = 'tvpp-' + g[0]; wrap.setAttribute('data-tvpp', g[0]); prev.parentNode.insertBefore(wrap, prev.nextSibling);
+        }
+        if (C.collapse[sel]) { var d = el('details', 'tvpp-more'); d.appendChild(el('summary', '', esc(C.collapse[sel]))); n.parentNode.insertBefore(d, n); d.appendChild(n); n = d; }
+        n.setAttribute('data-tvpp-i', String(i));
+        var after = [].filter.call(wrap.children, function (c) { return +(c.getAttribute('data-tvpp-i') || 99) > i; })[0];
+        wrap.insertBefore(n, after || null);
+      });
+    });
+    (C.hide || []).forEach(function (sel) { if (sel.indexOf('h:') !== 0) $$(sel).forEach(function (n) { var t = n.id === 'tvhs-host' ? (n.closest('.w-embed') || n) : n; t.classList.add('tvpp-hide'); }); });
+    (C.hideText || []).forEach(function (h) { $$(h[0]).forEach(function (n) { if (n.children.length < 3 && h[1].test(n.textContent)) n.classList.add('tvpp-hide'); }); });
+    fixText();
+  }
   function reorder() {
     var hero = $(C.hero); if (!hero) throw new Error('no hero');
     var host = hero.parentElement, anchor = null;
@@ -259,9 +283,9 @@
           n.parentNode.insertBefore(d, n); d.appendChild(n); n = d;
           d.addEventListener('toggle', function () { if (d.open) track('more_open', { what: sel }); });
         }
-        wrap.appendChild(n); found++;
+        n.setAttribute('data-tvpp-i', String(g[1].indexOf(sel))); wrap.appendChild(n); found++;
       });
-      if (!found) return;
+      if (!found) { missing.push(g); return; }
       if (wrap !== anchor) { anchor.parentNode.insertBefore(wrap, anchor.nextSibling); anchor = wrap; }
     });
     (C.hide || []).forEach(function (sel) {
@@ -286,6 +310,7 @@
   function heroLinks() {
     if (C.noHeroLinks) return;
     var old = $('#tvAllBioJump'); if (old && old.parentElement) old.parentElement.remove();
+    var stub = el('span'); stub.id = 'tvAllBioJump'; stub.hidden = true; document.body.appendChild(stub); /* stops the old jump link being added again */
     var book = $(C.heroBook) || $(C.hero + ' a[href*="phlebotomy"]'); if (!book) return;
     var row = el('div', 'tvpp-hl');
     row.innerHTML = '<a data-j="biomarkers">' + ICON.down + 'See all ' + C.count + ' biomarkers</a><a data-j="clinics">' + ICON.pin + 'Find a clinic near you</a>';
@@ -332,7 +357,7 @@
       var bookVisible = heroBook && (function (r) { return r.bottom > 0 && r.top < vh; })(heroBook.getBoundingClientRect());
       bar.classList.toggle('on', !bookVisible && window.scrollY > 300 && !atEnd);
       var cur = '';
-      secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < hb + 140) cur = NAV[i][0]; });
+      NAV.forEach(function (n) { var s = document.getElementById('tvpp-' + n[0]); if (s && s.getBoundingClientRect().top < hb + 140) cur = n[0]; });
       if (cur !== lastCur) {
         lastCur = cur;
         links.forEach(function (a) { var on = a.getAttribute('data-j') === cur; a.setAttribute('aria-current', on ? 'true' : 'false'); if (on && a.scrollIntoView) { var ch = a.parentElement; ch.scrollTo({ left: a.offsetLeft - ch.offsetLeft - 12, behavior: 'smooth' }); } });
@@ -494,16 +519,19 @@
       DATA = out; cb();
     }).catch(function () { cb(); });
   }
+  /* Layout first (as soon as the page is parsed: the hero is first in both layouts, so nothing above the fold moves),
+     then the explorer once the marker data has arrived. */
   function run() {
     try {
-      css(); reorder(); fixText(); heroLinks(); explorer(); bars();
+      css(); reorder(); fixText(); heroLinks(); bars();
       document.body.classList.add('tvpp-on'); document.documentElement.setAttribute('data-tvpp', '1');
       if (/^#(tvpp-)?(biomarkers|all-biomarkers)/.test(location.hash)) setTimeout(function () { jump('tvpp-biomarkers'); }, 400);
       track('view_page');
-    } catch (e) { try { console.warn('[tvpp] stopped:', e && e.message); } catch (x) {} }
+    } catch (e) { try { console.warn('[tvpp] stopped:', e && e.message); } catch (x) {} return; }
+    function lateSoon() { try { late(); } catch (e) {} setTimeout(function () { try { late(); } catch (e) {} }, 1500); }
+    if (document.readyState === 'complete') lateSoon(); else window.addEventListener('load', lateSoon);
+    var tries = 0;
+    (function wait() { if (!C.list || $(C.list.li) || ++tries > 40) getData(function () { try { explorer(); fixText(); } catch (e) { try { console.warn('[tvpp] explorer:', e && e.message); } catch (x) {} } }); else setTimeout(wait, 100); })();
   }
-  /* the page scripts build the lists on load; wait for them */
-  var tries = 0;
-  function ready() { if (!C.list || $(C.list.li) || ++tries > 40) getData(run); else setTimeout(ready, 120); }
-  if (document.readyState === 'complete') setTimeout(ready, 50); else window.addEventListener('load', function () { setTimeout(ready, 50); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
