@@ -80,11 +80,11 @@
         ['end', ['.ta-final', '.uwf-wrap']]
       ],
       collapse: { '.uwf-wrap': 'Is Advanced enough for what you want to know? Browse by symptom or situation' },
-      hide: ['.ta-checks', '.ta-who', '.tu-sticky'],
+      hide: ['.ta-checks', '.ta-who', '.ta-sticky', '.tu-sticky'],
       hideText: [['.ta-up *', /^\s*Most chosen\s*$/]],
       fixes: [],
       list: { bio: '.ta-bio', item: '.ta-acc-item', btn: '.ta-acc-btn', li: '.ta-acc-list li', label: '.ta-label', src: 'ultimate-2.js', notU: true,
-        h2: 'All 93 biomarkers, by body system', legend: '<b>Calc</b> means worked out from your other results.' }
+        h2: 'All 93 biomarkers, by body system', legend: '' }
     },
     '/apex-longevity': {
       key: 'apex', name: 'Apex', price: '£1,499', klarna: '', count: '270+',
@@ -100,9 +100,9 @@
         ['end', ['.apx .end']]
       ],
       collapse: { 'h:Why Apex goes further': 'Why Apex goes further' },
-      hide: [],
+      hide: ['#apxStick', '.apx-stick'],
       fixes: [[/\b270 (health markers|biomarkers|markers)/g, '270+ $1']],
-      noHeroLinks: true
+      noHeroLinks: true, noPin: true
     }
   };
   var C = CFG[P]; if (!C) return;
@@ -147,7 +147,7 @@
       '.tvpp-hl{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0 6px}',
       '.tvpp-hl a{font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;color:inherit;display:inline-flex;align-items:center;gap:6px;cursor:pointer}',
       '.tvpp-hl svg{width:16px;height:16px;flex-shrink:0}',
-      '.tu-hero .tvpp-hl a,.s-hero .tvpp-hl a,.ta-hero .tvpp-hl a{color:#fff!important}','.tvpp-hl svg{color:#2ce4ad}',
+      '.tu-hero .tvpp-hl a{color:#fff!important}','.tvpp-hl svg{color:#2ce4ad}',
       /* section nav */
       '#tvpp-nav{position:fixed;left:0;right:0;top:64px;z-index:9980;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb;font-family:Montserrat,-apple-system,BlinkMacSystemFont,sans-serif;transform:translateY(-130%);transition:transform .25s ease;box-shadow:0 4px 16px rgba(0,0,0,.05)}',
       '#tvpp-nav.on{transform:none}',
@@ -210,6 +210,7 @@
       '.tvpp-pn li i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#2ce4ad;margin-left:6px}',
       '.tvpp-pn .gl{background:none;border:0;color:#2ce4ad;font:inherit;font-weight:700;font-size:14px;padding:14px 0 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}',
       '.tvpp-pn .e{color:#9ca3af;font-size:14px;line-height:1.5}',
+      '.tvpp-pn li b,.tvpp-pn li span,.tvpp-pn h3,.tvpp-pn .c{white-space:normal!important;overflow-wrap:anywhere}',
       '@media(max-width:767px){.tvpp-map.on{flex-direction:column;padding:16px;gap:8px}.tvpp-fig{flex:none;width:100%;max-width:250px;margin:0 auto}.tvpp-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}.tvpp-chips::-webkit-scrollbar{display:none}.tvpp-chips button{flex-shrink:0}.tvpp-pn ul{max-height:none}}',
       /* collapsed extras */
       '.tvpp-more{max-width:1100px;margin:0 auto!important;padding:0 16px 40px!important;box-sizing:border-box}',
@@ -313,9 +314,9 @@
 
     bar = el('div'); bar.id = 'tvpp-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Book ' + C.name);
     bar.innerHTML = '<div class="t"><b>' + C.name + ' · ' + C.price + '</b><span>' + (C.klarna ? (kl ? '<img alt="Klarna" src="' + kl.getAttribute('src') + '">' : '') + C.klarna + ' · draw included' : C.count + ' markers · blood and DNA') + '</span></div>' +
-      '<button class="pin" type="button" aria-label="Find a clinic near you">' + ICON.pin + '</button><a class="tvpp-btn" href="' + C.book + '">Book</a>';
+      (C.noPin ? '' : '<button class="pin" type="button" aria-label="Find a clinic near you">' + ICON.pin + '</button>') + '<a class="tvpp-btn" href="' + C.book + '">Book</a>';
     document.body.appendChild(bar);
-    bar.querySelector('.pin').addEventListener('click', function () { track('bar_clinic'); findClinic(); });
+    if (!C.noPin) bar.querySelector('.pin').addEventListener('click', function () { track('bar_clinic'); findClinic(); });
     bar.querySelector('.tvpp-btn').addEventListener('click', function () { track('book_click', { from: 'bar' }); });
 
     var heroBook = $(C.heroBook), hero = $(C.hero), fin = $(C.fin), foot = $('footer') || $('.footer');
@@ -354,6 +355,7 @@
   }
 
   /* ---------- 6. biomarker explorer ---------- */
+  var ALIAS = { 'neutrophils': 'Neutrophil Count', 'lymphocytes': 'Lymphocyte Count', 'monocytes': 'Monocyte Count', 'eosinophils': 'Eosinophil Count', 'basophils': 'Basophil Count', 'apob a 1 ratio': 'Apolipoprotein B/A-1 Ratio', 'hs crp': 'High Sensitivity CRP (hs-CRP)', 'calculated osmolality': 'Calculated Serum Osmolality', 'thyroglobulin antibodies': 'Thyroglobulin Antibody' };
   function nm(x) { return String(x).toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim(); }
   function liName(li) {
     if (li.getAttribute('data-n')) return li.getAttribute('data-n');
@@ -371,7 +373,7 @@
     var lab = L.label ? $(L.label, bio) : null; if (lab) lab.textContent = "What's tested";
     $$(L.li, bio).forEach(function (li) {
       li.classList.add('tvpp-li');
-      var n = liName(li), line = lines[n] || lines[nm(n)]; if (!line || $('.tvpp-l', li)) return;
+      var n = liName(li), line = lines[n] || lines[nm(n)] || lines[ALIAS[nm(n)]]; if (!line || $('.tvpp-l', li)) return;
       li.setAttribute('data-tvn', n);
       li.appendChild(el('span', 'tvpp-l', esc(line)));
       li.setAttribute('tabindex', '0'); li.setAttribute('role', 'button'); li.setAttribute('aria-expanded', 'false');
