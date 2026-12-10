@@ -467,3 +467,48 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
 })();
+
+/* 10 Dec 2026 (James 22:21, Signature/Apex pass: "take out things that cause confusion, scepticism, or answer questions people
+   don't have"). /signature-phlebotomy and /apex-phlebotomy only, text-node edits after the page has drawn:
+   - the home-visit FAQ answered with "courier chain" (Signature) or a bare "No" (Apex): say why plainly, as a reason for accuracy;
+   - "Pay £799 and lock in your referral": "referral" reads as a doctor's referral, so just "Pay £799";
+   - "Your referral lasts forever / never expires": "No deadline to book" (same as the Advanced/Ultimate checkout);
+   - "please don't contact a clinic directly" before paying raises "is this complicated?": dropped (it belongs after booking);
+   - footer "103 clinics ... home visit £29" on a clinic-only page: split by panel (same words as the panel pages). */
+(function () {
+  var P = location.pathname.replace(/\/$/, '');
+  if (P !== '/signature-phlebotomy' && P !== '/apex-phlebotomy') return;
+  var apex = P === '/apex-phlebotomy', NAME = apex ? 'Apex' : 'Signature';
+  var HOME = 'No. ' + NAME + ' is done at one of 62 Randox Health clinics. It includes six body measurements taken in person, and with this many markers, some of them sensitive, the sample is best taken and handled at the clinic' + (apex ? ', where your DNA sample is taken at the same visit.' : '.') + ' If you would rather have a home visit, Ultimate offers one for £29.';
+  var R = [
+    [/\s+and lock in your referral/g, ''],
+    [/Your referral (lasts forever|never expires)\.?/gi, 'No deadline to book.'],
+    [/103 clinics across the UK, plus a registered phlebotomist to your home or office for £29 almost anywhere in the country\./, 'Advanced and Ultimate: 103 partner clinics, or a home visit for £29 almost anywhere in the UK. Signature and Apex: 62 Randox Health clinics.'],
+    [/\bUp to 270 biomarkers\b/g, 'From 93 to 270+ biomarkers'],
+    [/(almost )?anywhere in the country/g, 'almost anywhere in the UK']
+  ];
+  function noContact(t) {
+    return t.replace(/(\.)?\s*[,;:]?\s*(so\s+)?please don.?t (contact|call) (a|the|your) clinic directly(\.)?/gi, function (m, a, b, c, d, z) { return (a || z) ? '.' : ''; });
+  }
+  function run() {
+    try {
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, hit = [], homeP = [];
+      while ((n = w.nextNode())) {
+        var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.nodeName)) continue;
+        var t = n.nodeValue, o = t;
+        for (var i = 0; i < R.length; i++) t = t.replace(R[i][0], R[i][1]);
+        t = noContact(t);
+        if (t !== o) { n.nodeValue = t; hit.push(p); }
+        var para = p.closest ? p.closest('p') : null;
+        if (para && homeP.indexOf(para) < 0 && para.getAttribute('data-tvhv') !== '1') {
+          var pt = para.textContent || '';
+          if (pt.length < 400 && /^\s*No\b/.test(pt) && /home visit|clinic-only|courier/i.test(pt) && /(courier|clinic-only|Ultimate and Advanced)/i.test(pt)) homeP.push(para);
+        }
+      }
+      homeP.forEach(function (e) { e.textContent = HOME; e.setAttribute('data-tvhv', '1'); });
+      hit.forEach(function (e) { if (e && e !== document.body && !e.textContent.replace(/\s/g, '') && !e.querySelector('img,svg,input,button,a')) e.style.display = 'none'; });
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  window.addEventListener('load', function () { run(); setTimeout(run, 1500); });
+})();
