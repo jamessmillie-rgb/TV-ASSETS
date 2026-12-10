@@ -234,7 +234,7 @@
     a.textContent='See all '+n+' biomarkers ↓';
     a.setAttribute('style','display:inline-block;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;opacity:.9');
     var h1=document.querySelector('h1'); a.style.color=getComputedStyle(h1||book).color;
-    a.addEventListener('click',function(e){e.preventDefault();function j(){window.scrollTo({top:target.getBoundingClientRect().top+scrollY-90,behavior:'auto'});}j();setTimeout(j,450);setTimeout(j,900);history.replaceState(null,'','#'+target.id);});
+    a.addEventListener('click',function(e){e.preventDefault();function j(){window.scrollTo({top:target.getBoundingClientRect().top+scrollY-140,behavior:'auto'});}j();setTimeout(j,450);setTimeout(j,900);history.replaceState(null,'','#'+target.id);});
     var wrap=document.createElement('div'); wrap.style.display='block'; wrap.style.margin='12px 0 10px'; wrap.appendChild(a);
     book.parentNode.insertBefore(wrap, book.nextSibling);
   }
