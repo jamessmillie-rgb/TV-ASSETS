@@ -1,3 +1,7 @@
+/* 10 Dec 2026: panel page v2 PREVIEW switch, a separate block before the box shot code below. ?tvpp=1 turns it on in this browser,
+   ?tvpp=0 turns it off. Only on the four panel pages and only in a browser that turned it on; everyone else: nothing changes.
+   It lives here because this file is a plain script tag with no SRI on every panel page (site-wide files carry SRI hashes). */
+(function(){try{var q=location.search;if(/[?&]tvpp=1/.test(q))localStorage.setItem('tvpp','1');if(/[?&]tvpp=0/.test(q))localStorage.removeItem('tvpp');if(localStorage.getItem('tvpp')!=='1')return;if(!/^\/(ultimate-panel|advanced-panel|signature-panel|apex-longevity)\/?$/.test(location.pathname))return;if(document.getElementById('tvpp-loader'))return;var s=document.createElement('script');s.id='tvpp-loader';s.src='https://results.truevitals.co.uk/assets/tv-panel-page-1.0.js?v='+Date.now();s.async=true;document.head.appendChild(s);}catch(e){}})();
 /* tv-boxshot-1.1.js (5 Dec 2026; 1.1 adds carousel slides: an <img data-tvbx-img="panel"> is wrapped into a live box shot that
    covers its slide, using the built-in photo geometry below): the panel box photograph with a LIVE report on its phone.
    The photo is the static composite (so a visitor without JavaScript still sees a report on the phone). On top: the scrolling example
