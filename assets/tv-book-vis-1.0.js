@@ -249,3 +249,26 @@ var NEW='Yes, up until your draw. Email support@truevitals.co.uk: switch from ho
 function fix(){try{var ps=document.querySelectorAll('.bk-fa p');for(var i=0;i<ps.length;i++){if(/settled either way/.test(ps[i].textContent))ps[i].textContent=NEW;}}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
 })();
+
+/* Part 8 (10 Dec 2026, James 21:58 "take out things that cause confusion, scepticism, or answer questions people don't have"):
+   /phlebotomy (Advanced/Ultimate, NWP) only. Fasting 8-12 hours (was "from 10pm"); drop the add-on "only sold with a panel" line,
+   the "after the draw it depends" sentence, and the pre-payment "wait for confirmation / clinics can't book at the desk" note
+   (belongs in the confirmation email). Text-node edits, so nothing else on the page is touched. */
+(function(){
+  if(!/^\/phlebotomy\/?$/.test(location.pathname))return;
+  var R=[
+    [/from 10pm the night before/g,'for 8–12 hours before your draw'],
+    [/\s*Add-ons are only sold with a panel[^.]*\./g,''],
+    [/\s*After the draw,[^.]*depends[^.]*\.(\s*[^.]*choos(e|ing)[^.]*now[^.]*\.)?/g,''],
+    [/\s*Please wait for your appointment confirmation[^.]*\.(\s*[^.]*at the desk\.?)?/g,'']
+  ];
+  function run(){try{
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,hit=[];
+    while((n=w.nextNode())){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.nodeName))continue;
+      var t=n.nodeValue,o=t;for(var i=0;i<R.length;i++)t=t.replace(R[i][0],R[i][1]);
+      if(t!==o){n.nodeValue=t;hit.push(p);}}
+    for(var j=0;j<hit.length;j++){var e=hit[j];if(e&&e!==document.body&&!e.textContent.replace(/\s/g,'')&&!e.querySelector('img,svg,input,button,a'))e.style.display='none';}
+  }catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  window.addEventListener('load',function(){run();setTimeout(run,1500);});
+})();
