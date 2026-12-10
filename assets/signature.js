@@ -32,3 +32,23 @@
   // deep link ?q=
   var q0=new URLSearchParams(location.search).get('q'); if(q0){ input.value=q0; run(q0); }
 })();
+/* 10 Dec 2026: "See all N biomarkers" jump link in the first screen (James: lists must be easy to find). */
+(function(){
+  function go(){
+    var h=[].slice.call(document.querySelectorAll('h2')).find(function(e){return /Search all \d+ biomarkers/i.test(e.textContent);});
+    if(!h||document.getElementById('tvAllBioJump'))return;
+    var n=(h.textContent.match(/\d+/)||[''])[0];
+    var target=h.parentElement||h; if(!target.id)target.id='all-biomarkers';
+    var book=[].slice.call(document.querySelectorAll('a')).find(function(a){
+      var r=a.getBoundingClientRect(); return /book/i.test(a.textContent)&&r.height>0&&r.width>0&&(r.top+scrollY)<1400&&!a.closest('nav,[class*="nav"],[id*="Nav"],[class*="sticky"],[class*="stick"]');});
+    if(!book)return;
+    var a=document.createElement('a'); a.id='tvAllBioJump'; a.href='#'+target.id;
+    a.textContent='See all '+n+' biomarkers ↓';
+    a.setAttribute('style','display:inline-block;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;opacity:.9');
+    var h1=document.querySelector('h1'); a.style.color=getComputedStyle(h1||book).color;
+    a.addEventListener('click',function(e){e.preventDefault();var y=target.getBoundingClientRect().top+scrollY-90;window.scrollTo({top:y,behavior:'smooth'});history.replaceState(null,'','#'+target.id);});
+    var wrap=document.createElement('div'); wrap.style.display='block'; wrap.style.margin='2px 0 10px'; wrap.appendChild(a);
+    book.parentNode.insertBefore(wrap, book.nextSibling);
+  }
+  if(document.readyState==='complete')setTimeout(go,300); else window.addEventListener('load',function(){setTimeout(go,300);});
+})();
