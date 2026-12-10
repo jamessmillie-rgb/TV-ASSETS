@@ -52,3 +52,14 @@
 @media(min-width:900px){.apx .amk-cols{grid-template-columns:1fr 1fr}.apx .amk-x ul{display:grid;grid-template-columns:1fr 1fr;column-gap:34px}.apx .amk-x li:nth-last-child(2){border-bottom:0}}
 @media(max-width:600px){.apx .amk-x li small{flex-basis:100%}.apx .amk-tal{grid-template-columns:1fr 1fr}.apx .amk-dna{padding:20px 16px 18px;border-radius:18px}.apx .amk details.amk-x{padding:4px 16px 8px}.apx .amk-tal b{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.apx .amk summary:after{transition:none}}
+
+/* 10 Dec 2026: brand fonts for the whole Apex page. Its embed set .apx{font-family:inherit}, so it fell back to Arial while
+   Advanced, Ultimate and Signature use Montserrat for text and Inter Tight for headings and prices. Scoped to .apx; the
+   phone-report demo (.tvpr) keeps its own fonts. Specificity/!important because the page embed's styles load after this file. */
+html body .apx{font-family:Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html body .apx h1,html body .apx h2,html body .apx h3,html body .apx .apx-h1,html body .apx .price b,html body .apx .stat b,html body .apx .amk-tal b{font-family:"Inter Tight",Montserrat,sans-serif!important}
+html body .apx h2{font-weight:800!important;letter-spacing:-.02em!important}
+html body .apx h3{font-weight:800!important;letter-spacing:-.01em!important}
+html body .apx .price b{font-size:2.7rem!important;font-weight:900!important;letter-spacing:-.03em!important}
+html body .apx .stat b,html body .apx .amk-tal b{font-weight:900!important;letter-spacing:-.02em!important}
+html body .apx a.apx-book{font-weight:800!important;text-transform:uppercase;letter-spacing:.06em;font-size:14px!important}
