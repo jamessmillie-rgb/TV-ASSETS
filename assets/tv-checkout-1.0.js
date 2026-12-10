@@ -10,7 +10,9 @@
    Apple Pay / Link from the top). Kept in localStorage tv_co_name {n, t, sid} for the thank-you form of that payment.
    1.2 (6 Dec 23:xx): the layout and wording 29 reviewers agreed over three rounds (scripts/checkout-panel-2026-12-06/r3-final.md):
    no "Back to booking" and no visible heading on phones; draw line and two ticks in the order card (design C wording);
-   "After you pay" + Quick answers straight under Stripe; slow loads offer Stripe's own page instead of a blind redirect. */
+   "After you pay" + Quick answers straight under Stripe; slow loads offer Stripe's own page instead of a blind redirect.
+   10 Dec 2026 (James 21:58, NWP panels only): fasting 8-12 hours; dropped lines that raised doubts nobody had ("No time that suits you?",
+   report-opens-with-DOB, lab booking team name, "referral never expires", "for the lab referral"). */
 (function () {
   if (window.TVCO) return;
   var root = document.getElementById('tvco');
@@ -128,7 +130,7 @@
     ['date', 'Do I need to pick a date now?', 'No. As soon as you have paid we email you everything you need to book, and you choose a day and time that suits you, at your clinic or at home. Cancel free any time before your appointment.'],
     ['addons', 'Can I add specialist tests later?', 'Yes, up until your blood is drawn. Mention it when you book and we will send a payment link for the extra tests so they go on the same draw.'],
     ['switch', 'Can I switch between clinic and home?', 'Yes, up until your draw. Email support@truevitals.co.uk: switch from home to a clinic and we refund the £29; switch from a clinic to home and you pay the £29 home visit fee.'],
-    ['fast', 'Do I need to fast?', 'Yes, from 10pm the night before. Water is fine. We remind you when we confirm your appointment. If you forget, the report notes which markers it affects rather than throwing the test away.']
+    ['fast', 'Do I need to fast?', 'Yes, for 8–12 hours before your draw. Water is fine. We remind you when we confirm your appointment. If you forget, the report notes which markers it affects rather than throwing the test away.']
   ];
   var mailto = 'mailto:support@truevitals.co.uk?subject=' + encodeURIComponent('Question before I pay (' + P.short + ')');
 
@@ -149,8 +151,8 @@
     + '</section>'
     + '<section class="co-pay" aria-label="Payment"><div class="co-wait" id="tvco-wait" role="status"><div class="co-spin"></div><span>Opening secure payment&hellip;</span></div><div class="co-mount" id="tvco-mount"></div><div class="co-seen" id="tvco-seen" aria-hidden="true"></div></section>'
     + '<section class="co-steps" aria-labelledby="tvco-steps-h"><h2 id="tvco-steps-h">After you pay</h2><ol>'
-    + '<li><span><b>Add their details:</b> a one-minute form straight after paying, for the lab referral, then a short health quiz so the report is written around them.</span></li>'
-    + '<li><span><b>' + (home ? 'Book your home visit with a quick call' : 'Book with a quick call') + '</b> to the booking team at Nationwide Pathology, our laboratory, at a time that suits you' + (home ? '.' : ', 7 days a week from 8am. Your referral never expires.') + ' Want extra tests? Mention them on that call.'
+    + '<li><span><b>A one-minute form</b> straight after paying, then a short health quiz so the report is written around the person tested.</span></li>'
+    + '<li><span><b>' + (home ? 'Book your home visit' : 'Book your clinic appointment') + '</b> with a quick call of a couple of minutes, at a time that suits you' + (home ? '.' : ', 7 days a week from 8am. No deadline to book.') + ' Want extra tests? Mention them on that call.'
     + (xmas ? '<span class="co-xmas">' + xmas + '</span>' : '') + '</span></li>'
     + '<li><span><b>Your report arrives</b> within 4 working days of your draw.</span></li>'
     + '</ol>'
@@ -163,8 +165,8 @@
     + '<li class="co-tp-row"><span class="co-ic">' + QUOTE + '</span><span>Rated <b>Excellent</b> on <img class="co-tp" src="' + TP + '" alt="Trustpilot" width="66" height="16">'
     + '<blockquote class="co-quote">&ldquo;Very efficient and much more detailed reporting than any previous blood test service I have tried. Would strongly recommend.&rdquo;'
     + '<cite><a href="' + TP_URL + '" target="_blank" rel="noopener">Richard Thomas, Trustpilot review, 2 Nov 2026</a></cite></blockquote></span></li>'
-    + '<li><span class="co-ic">' + UNDO + '</span><span>No time that suits you? Cancel any time before your appointment for a <b>full refund</b>.</span></li>'
-    + '<li><span class="co-ic">' + SHIELD + '</span><span>Your report opens only with the date of birth of the person tested. Card details go straight to <b>Stripe</b>. Klarna and Clearpay available.</span></li>'
+    + '<li><span class="co-ic">' + UNDO + '</span><span>Cancel free any time before your appointment for a <b>full refund</b>.</span></li>'
+    + '<li><span class="co-ic">' + SHIELD + '</span><span>Card details go straight to <b>Stripe</b>. Apple Pay, Google Pay, Klarna and Clearpay available.</span></li>'
     + '</ul>'
     + '</main>'
     + '<footer class="co-foot"><p><b>TrueVitals Group Ltd</b> &middot; Registered in England and Wales, company no. 16449605</p>'
