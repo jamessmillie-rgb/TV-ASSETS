@@ -1,6 +1,3 @@
-/* 10 Dec 2026: panel page v2 PREVIEW switch (separate from the affiliate code below). ?tvpp=1 turns it on in this browser, ?tvpp=0 turns it off.
-   Loads tv-panel-page-1.0.js only on the panel pages and only in a browser that turned it on. Everyone else: nothing changes. */
-(function(){try{var q=location.search;if(/[?&]tvpp=1/.test(q))localStorage.setItem('tvpp','1');if(/[?&]tvpp=0/.test(q))localStorage.removeItem('tvpp');if(localStorage.getItem('tvpp')!=='1')return;if(!/^\/(ultimate-panel|advanced-panel|signature-panel|apex-longevity)\/?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://results.truevitals.co.uk/assets/tv-panel-page-1.0.js?v='+Date.now();s.async=true;document.head.appendChild(s);}catch(e){}})();
 /* TrueVitals affiliate link capture v1 (6 Oct 2026).
    When a visitor arrives with ?ref=<partner-slug> (optionally &by=<staff-slug>), records the click against their
    session and visitor ids so a purchase within the partner's attribution window is credited.
