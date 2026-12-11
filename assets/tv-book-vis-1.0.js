@@ -295,3 +295,56 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function go(){var res=document.getElementById('bkRes');if(!res)return;new MutationObserver(function(){setTimeout(fix,0)}).observe(res,{childList:true});fix();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
+
+/* Part 10 (11 Dec 2026, James 14:43 "lets do 2, 3, 4, 5 ... and 6"): 30-day funnel review. Of 106 people who pressed Pay, 57 did not
+   pay, and the questions opened at payment were "Do I need to pick a date now?", "Can I switch between clinic and home?" and
+   "Do I need to fast?". The line under the inline Pay button becomes three ticks that answer the first two where the decision is made.
+   Wording is the live FAQ's (checkout page Quick answers). No instalment amount beside Pay (booking-page rule, 13 Nov). */
+(function(){
+  if(!/^\/phlebotomy\/?$/.test(location.pathname))return;
+  var TICK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2ce4ad"/><path d="M7.5 12.3l3 3 6-6.3" stroke="#04211a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var LINES=['No date needed now. We email you everything to book as soon as you have paid.','Clinic or home: you can change up until your draw.','Cancel free any time before your appointment.'];
+  var CSS='#bkInline .bk-nodate.tvbv-off{display:none!important}'+
+    '.tvbv-ticks{list-style:none;margin:16px auto 6px!important;padding:0!important;max-width:340px;text-align:left}'+
+    '.tvbv-ticks li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.4;color:#1d1d1f;margin:0 0 7px}'+
+    '.tvbv-ticks svg{flex:0 0 15px;margin-top:2px}';
+  function run(){try{
+    var box=document.getElementById('bkInline');if(!box)return;
+    var p=box.querySelector('.bk-nodate');if(!p)return;
+    if(!document.getElementById('tvbv-ticks-css')){var st=document.createElement('style');st.id='tvbv-ticks-css';st.textContent=CSS;document.head.appendChild(st);}
+    if(!p.classList.contains('tvbv-off'))p.classList.add('tvbv-off');
+    if(!box.querySelector('.tvbv-ticks')){var ul=document.createElement('ul');ul.className='tvbv-ticks';
+      ul.innerHTML=LINES.map(function(t){return '<li>'+TICK+'<span>'+t+'</span></li>';}).join('');p.parentNode.insertBefore(ul,p.nextSibling);}
+  }catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  window.addEventListener('load',function(){run();setTimeout(run,1500);});
+  if(window.MutationObserver)new MutationObserver(function(){run()}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+
+/* Part 11 (11 Dec 2026, same request, fix 4): people whose nearest clinic was over 15 miles away bought half as often (33% of searching
+   non-buyers vs 18% of buyers), and buyers chose "At home" twice as often (34% vs 17%). When the nearest partner clinic is more than
+   10 miles away, the home-visit card moves to the top of the results with one line saying so. Tapping it works as before. */
+(function(){
+  if(!/^\/phlebotomy\/?$/.test(location.pathname)||!window.MutationObserver)return;
+  var CSS='.tvbv-far{background:#effcf7;border:1px solid #bdeedd;border-radius:12px;padding:11px 13px!important;margin:0 0 10px!important;font-size:13.5px;line-height:1.4;color:#0d3b2e}'+
+    '.tvbv-far b{font-weight:700}';
+  function fix(){try{
+    var res=document.getElementById('bkRes');if(!res)return;
+    var home=res.querySelector('.bk-r.home');if(!home||res.getAttribute('data-far')==='1')return;
+    var near=Infinity;res.querySelectorAll('.bk-r:not(.home) .bk-d').forEach(function(d){var m=parseFloat((d.textContent||'').replace(/[^0-9.]/g,''));if(!isNaN(m)&&m<near)near=m;});
+    if(!(near>10)||near===Infinity)return;
+    res.setAttribute('data-far','1');
+    if(!document.getElementById('tvbv-far-css')){var st=document.createElement('style');st.id='tvbv-far-css';st.textContent=CSS;document.head.appendChild(st);}
+    var note=document.createElement('div');note.className='tvbv-far';
+    function say(){var sm=home.querySelector('small'),unsure=sm&&/^Cover confirmed/.test(sm.textContent||'');
+      var h='Your nearest partner clinic is <b>'+Math.round(near)+' miles</b> away. '+(unsure
+        ?'<b>You can have a home visit instead</b> for £29 more: we confirm cover when you book, or refund you in full.'
+        :'<b>A phlebotomist can come to you instead</b> for £29 more.');if(note.innerHTML!==h)note.innerHTML=h;}
+    say();setTimeout(say,1500);setTimeout(say,4000); /* Part 9 may change the card's cover line a moment later */
+    res.insertBefore(note,res.firstChild);res.insertBefore(home,note.nextSibling);
+    var b=home.querySelector('b'),t=b&&b.firstChild;if(t&&t.nodeType===3&&/^Or a /.test(t.nodeValue))t.nodeValue=t.nodeValue.replace(/^Or a /,'A ');
+  }catch(e){}}
+  function go(){var res=document.getElementById('bkRes');if(!res)return;
+    new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){for(var j=0;j<ms[i].addedNodes.length;j++){var n=ms[i].addedNodes[j];if(n.nodeType===1&&!n.classList.contains('tvbv-far')&&!n.classList.contains('home')){res.removeAttribute('data-far');var o=res.querySelector('.tvbv-far');if(o)o.remove();}}}setTimeout(fix,0);}).observe(res,{childList:true});fix();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
