@@ -348,3 +348,48 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){for(var j=0;j<ms[i].addedNodes.length;j++){var n=ms[i].addedNodes[j];if(n.nodeType===1&&!n.classList.contains('tvbv-far')&&!n.classList.contains('home')){res.removeAttribute('data-far');var o=res.querySelector('.tvbv-far');if(o)o.remove();}}}setTimeout(fix,0);}).observe(res,{childList:true});fix();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
+
+/* Part 12 (11 Dec 2026, James 17:49 "in clinic could have a clinic icon, with a clinically styled tile, where home has a home icon,
+   and warmer comforting colours ... on desktop, there should be images"): the clinic/home choice looked bare on phones (photos are
+   hidden under 640px). Each tile gets an icon: a clinic building with a cross on a cool, crisp blue-white tile, and a house on a warm
+   cream tile. On desktop the photos stay and the icon sits as a badge where the photo meets the text. Selection stays brand green. */
+(function(){
+  if(!/^\/phlebotomy\/?$/.test(location.pathname))return;
+  var IC={
+    clinic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-4 8 4v13"/><path d="M2.5 21h19"/><path d="M12 9v5M9.5 11.5h5"/><path d="M10 21v-3.5h4V21"/></svg>',
+    home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.5V20h13V9.5"/><path d="M16 6.2V4.5h2v3.3"/><path d="M12 17.6s-3-1.8-3-3.7a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.9-3 3.7-3 3.7z" fill="currentColor" stroke="none"/></svg>'
+  };
+  var css=
+  '.tv-bk .bk-opt[data-method=clinic]{background:linear-gradient(180deg,#F3F9FC 0%,#FFFFFF 70%)!important;border-color:rgba(30,110,150,.16)}'+
+  '.tv-bk .bk-opt[data-method=home]{background:linear-gradient(180deg,#FFF5EA 0%,#FFFCF8 75%)!important;border-color:rgba(196,110,40,.2)}'+
+  '.tv-bk .bk-opt.on{border-color:var(--g)!important}'+
+  '.tv-bk .bk-opt[data-method]{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}'+
+  '.bk-opt[data-method] h2 b{padding:4px 10px!important;border-radius:999px!important;font-size:.74rem!important;line-height:1.35!important;font-weight:800;letter-spacing:0;white-space:nowrap}'+
+  '.tvbv-ic{position:absolute;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:13px;z-index:2}'+
+  '.tvbv-ic svg{width:24px;height:24px}'+
+  '.bk-opt[data-method=clinic] .tvbv-ic{background:#E3F1F8;color:#1E6E96;box-shadow:inset 0 0 0 1px rgba(30,110,150,.14)}'+
+  '.bk-opt[data-method=home] .tvbv-ic{background:#FFE6CC;color:#B85F1C;box-shadow:inset 0 0 0 1px rgba(196,110,40,.18)}'+
+  '.bk-opt[data-method=clinic] h2 b{background:#E3F1F8!important;color:#1E6E96!important}'+
+  '.bk-opt[data-method=home] h2 b{background:#FFE6CC!important;color:#9A4E14!important}'+
+  '.bk-opt[data-method=home] .bk-opt-b p{color:#5E544B}'+
+  '@media (max-width:639px){'+
+    '.tvbv-ic{left:14px;top:15px}'+
+    '.tv-bk .bk-opt .bk-opt-b{padding:15px 46px 15px 72px!important;min-height:74px}'+
+    '.tv-bk .bk-opt .bk-radio{top:16px!important;right:14px!important;left:auto!important;border-color:rgba(17,17,17,.18)!important;background:#fff!important}'+
+    '.tv-bk .bk-opt.on .bk-radio{background:var(--g)!important;border-color:var(--g)!important}'+
+    '.tv-bk .bk-opt h2{justify-content:flex-start!important}'+
+    '.tv-bk .bk-opt[data-method]{justify-content:center}'+
+  '}'+
+  '@media (min-width:640px){'+
+    '.tvbv-ic{left:18px;top:126px;width:48px;height:48px;border-radius:14px;box-shadow:0 6px 18px rgba(17,17,17,.12),inset 0 0 0 1px rgba(255,255,255,.6)!important;border:3px solid #fff}'+
+    '.tv-bk .bk-opt .bk-opt-b{padding-top:30px}'+
+  '}';
+  function go(){
+    var opts=document.querySelectorAll('.bk-opt[data-method]');if(!opts.length)return;
+    if(!document.getElementById('tvbv-ic-css')){var s=document.createElement('style');s.id='tvbv-ic-css';s.textContent=css;document.head.appendChild(s);}
+    for(var i=0;i<opts.length;i++){var o=opts[i],m=o.getAttribute('data-method');
+      if(!IC[m]||o.querySelector('.tvbv-ic'))continue;
+      var sp=document.createElement('span');sp.className='tvbv-ic';sp.innerHTML=IC[m];o.insertBefore(sp,o.querySelector('.bk-opt-b'));}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
