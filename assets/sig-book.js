@@ -539,3 +539,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   window.addEventListener('load', function () { run(); setTimeout(run, 1500); });
 })();
+
+/* 11 Dec 2026 (James 18:17, approved from previews): load tv-flourish-1.0.js, the icon set and small visual touches on
+   /phlebotomy, /signature-phlebotomy, /apex-phlebotomy, /ultimate-panel, /advanced-panel and /how-it-works (see that file). */
+(function(){try{if(window.__tvflL||!/^\/(phlebotomy|signature-phlebotomy|apex-phlebotomy|ultimate-panel|advanced-panel|how-it-works)\/?$/.test(location.pathname))return;window.__tvflL=1;var s=document.createElement('script');s.src='https://results.truevitals.co.uk/assets/tv-flourish-1.0.js?v=1';s.async=true;document.head.appendChild(s);}catch(e){}})();
