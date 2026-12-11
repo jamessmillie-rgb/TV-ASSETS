@@ -18,6 +18,19 @@
   }catch(x){}},true);
 })();
 
+/* 11 Dec 2026 (James: "the home visit coverage is an estimate, so we should open the radius up"; 30 miles chosen). The panel-page
+   clinic finder says "Home visits cover your area" only within 18 miles of a home-visit base. Within 30 miles (the circles the map
+   draws) say it covers them too, and put the headline right when the nearest clinic is far. */
+(function(){
+  if(!/^\/(ultimate-panel|advanced-panel|signature-panel|apex-longevity)\/?$/.test(location.pathname)||window.__tvHome30)return;window.__tvHome30=1;
+  document.addEventListener('tvmap:searched',function(e){try{
+    var d=e.detail||{},root=e.target&&e.target.closest?e.target.closest('[data-tv-clinic-map]')||e.target:null;
+    if(!d.ok||!root||d.home_mi==null||d.home_mi<18||d.home_mi>=30)return;
+    var st=root.querySelector('#status');if(st)st.textContent=st.textContent.replace(/Home visits: nearest regular coverage is .*$/,'Home visits cover your area.');
+    if(d.near_mi>15){var ha=root.querySelector('.h1a'),hb=root.querySelector('#h1b');if(ha)ha.textContent='Nearest clinic is '+Math.round(d.near_mi)+' miles, ';if(hb)hb.textContent='but home visits cover you.';}
+  }catch(x){}});
+})();
+
 /* tv-boxshot-1.1.js (5 Dec 2026; 1.1 adds carousel slides: an <img data-tvbx-img="panel"> is wrapped into a live box shot that
    covers its slide, using the built-in photo geometry below): the panel box photograph with a LIVE report on its phone.
    The photo is the static composite (so a visitor without JavaScript still sees a report on the phone). On top: the scrolling example
