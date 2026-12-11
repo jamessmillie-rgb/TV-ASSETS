@@ -25,9 +25,10 @@
   if(!/^\/(ultimate-panel|advanced-panel|signature-panel|apex-longevity)\/?$/.test(location.pathname)||window.__tvHome30)return;window.__tvHome30=1;
   document.addEventListener('tvmap:searched',function(e){try{
     var d=e.detail||{},root=e.target&&e.target.closest?e.target.closest('[data-tv-clinic-map]')||e.target:null;
-    if(!d.ok||!root||d.home_mi==null||d.home_mi<18||d.home_mi>=30)return;
-    var st=root.querySelector('#status');if(st)st.textContent=st.textContent.replace(/Home visits: nearest regular coverage is .*$/,'Home visits cover your area.');
-    if(d.near_mi>15){var ha=root.querySelector('.h1a'),hb=root.querySelector('#h1b');if(ha)ha.textContent='Nearest clinic is '+Math.round(d.near_mi)+' miles, ';if(hb)hb.textContent='but home visits cover you.';}
+    if(!d.ok||!root||d.home_mi==null||d.home_mi>=30)return;
+    if(d.home_mi>=18){var st=root.querySelector('#status');if(st)st.textContent=st.textContent.replace(/Home visits: nearest regular coverage is .*$/,'Home visits cover your area.');}
+    // 11 Dec 2026 (fix 4 of the funnel review): from 10 miles, not 15, and only where home visits are sold (Ultimate, Advanced).
+    if(d.near_mi>10&&/^\/(ultimate|advanced)-panel\/?$/.test(location.pathname)){var ha=root.querySelector('.h1a'),hb=root.querySelector('#h1b');if(ha)ha.textContent='Nearest clinic is '+Math.round(d.near_mi)+' miles, ';if(hb)hb.textContent='but a phlebotomist can come to you for £29.';}
   }catch(x){}});
 })();
 
@@ -97,4 +98,48 @@ function wrap(img){var k=img.getAttribute('data-tvbx-img'),b=BOX[k];if(!b||img.g
 function auto(){[].forEach.call(document.querySelectorAll('img[data-tvbx-img]'),wrap);[].forEach.call(document.querySelectorAll('.tvbx[data-tvbx]'),function(el){mount(el)})}
 window.TVBoxShot={mount:mount,auto:auto,version:'1.1.0'};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',auto);else auto();
+})();
+
+/* 11 Dec 2026 (James 14:43: "get rid of unavailable markers, they're never coming back and aren't in the normal list of markers
+   anyway"): /signature-panel loses the "Markers currently unavailable from the laboratory" dropdown and the sentence pointing to it.
+   Removed from the page, not hidden, so it cannot reappear in any layout. The Webflow embed copy is to be removed at the next publish. */
+(function(){
+  if(!/^\/signature-panel\/?$/.test(location.pathname))return;
+  function run(){try{
+    document.querySelectorAll('details.s-unav').forEach(function(e){e.remove();});
+    document.querySelectorAll('p').forEach(function(p){if(/currently unavailable from the laboratory/i.test(p.textContent||''))p.remove();});
+  }catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  window.addEventListener('load',run);
+})();
+
+/* 11 Dec 2026 (fix 6 of the funnel review): on phones most /ultimate-panel visitors see only the first screen (median scroll 10%),
+   and the Book button sat at 611-665px, under the fold on most phones once the browser bars show. Tighter hero spacing, the title
+   on one line, what the panel covers in the summary line, and the example report one tap under Book. Phones only (<= 480px). */
+(function(){
+  if(!/^\/ultimate-panel\/?$/.test(location.pathname))return;
+  var CSS='@media (max-width:480px){'+
+    'section.tu-hero{padding-top:22px!important}'+
+    'section.tu-hero .tu-badge{margin-bottom:10px!important}'+
+    'section.tu-hero h1{font-size:31px!important;line-height:1.05!important;margin-bottom:8px!important}'+
+    'section.tu-hero .tu-tag{margin-bottom:10px!important}section.tu-hero .tu-tag:after{display:none!important}'+
+    'section.tu-hero .tu-price{margin-top:12px!important}section.tu-hero .tu-klarna{margin-top:10px!important}'+
+    'section.tu-hero .tu-price-note{margin-top:8px!important}section.tu-hero #tuHeroBook{margin-top:12px!important}'+
+'}';
+  function run(){try{
+    var b=document.getElementById('tuHeroBook');if(!b)return;
+    var hero=b.parentElement,phone=!!(window.matchMedia&&matchMedia('(max-width:480px)').matches);
+    if(!document.getElementById('tvux-css')){var st=document.createElement('style');st.id='tvux-css';st.textContent=CSS;document.head.appendChild(st);}
+    var h=hero.querySelector('h1');if(h&&phone)h.querySelectorAll('br').forEach(function(br){br.parentNode.replaceChild(document.createTextNode(' '),br);});
+    var one=hero.querySelector('.tu-one');
+    if(one&&phone&&/^140 biomarkers in one blood test/.test(one.textContent.trim()))
+      one.textContent='140 biomarkers (139 for women): hormones, thyroid, heart, liver, kidneys, iron, vitamins and tumour markers. Clinician-reviewed report within 4 working days.';
+    // The example report joins the quick links under Book, first, in the same style (only on phones; desktop keeps it in the hero foot).
+    var hl=hero.querySelector('.tvpp-hl');
+    if(hl&&phone&&!hl.querySelector('.tvux-rep')){var a=document.createElement('a');a.className='tvux-rep';a.href='/our-report';
+      a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>See an example report';
+      hl.insertBefore(a,hl.firstChild);}
+  }catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  window.addEventListener('load',function(){run();setTimeout(run,1500);});
 })();
