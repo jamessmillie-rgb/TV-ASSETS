@@ -2,6 +2,22 @@
    since 10 Dec 15:00. ?tvpp=0 shows the old layout in that browser, ?tvpp=1 turns the new one back on.
    It lives here because this file is a plain script tag with no SRI on every panel page (site-wide files carry SRI hashes). */
 (function(){if(!/^\/(ultimate-panel|advanced-panel|signature-panel|apex-longevity)\/?$/.test(location.pathname))return;var off=false;try{var q=location.search;if(/[?&]tvpp=1/.test(q))localStorage.removeItem('tvpp');if(/[?&]tvpp=0/.test(q))localStorage.setItem('tvpp','0');off=localStorage.getItem('tvpp')==='0';}catch(e){}if(off||document.getElementById('tvpp-loader'))return;var s=document.createElement('script');s.id='tvpp-loader';s.src='https://results.truevitals.co.uk/assets/tv-panel-page-1.0.js?v=2';s.async=true;(document.head||document.documentElement).appendChild(s);})();
+
+/* 11 Dec 2026: home-visit Book button on the panel-page clinic finder. clinic-map.js builds it with the home-visit HUB's postcode
+   (/phlebotomy?...&method=home&pc=CF23 for the Cardiff hub), so the booking page searched the hub, not the visitor: a visitor
+   in NP8, 27 miles from home-visit cover, was shown Cardiff and "your area is covered" (11 Dec 12:05). On a click, swap pc for
+   what the visitor typed in the finder (or drop it if they used their location). Clinic Book buttons are left alone. */
+(function(){
+  if(!/^\/(ultimate-panel|advanced-panel|signature-panel|apex-longevity)\/?$/.test(location.pathname)||window.__tvHomePc)return;window.__tvHomePc=1;
+  document.addEventListener('click',function(e){try{
+    var a=e.target&&e.target.closest&&e.target.closest('a#book');if(!a)return;
+    var h=a.getAttribute('href')||'';if(h.indexOf('/phlebotomy')!==0||!/[?&]method=home(&|$)/.test(h))return;
+    var root=a.closest('[data-tv-clinic-map]'),q=root&&root.querySelector('#q'),v=(q&&q.value||'').trim();
+    var u=new URL(h,location.origin);if(v)u.searchParams.set('pc',v);else u.searchParams.delete('pc');
+    a.setAttribute('href',u.pathname+u.search+u.hash);
+  }catch(x){}},true);
+})();
+
 /* tv-boxshot-1.1.js (5 Dec 2026; 1.1 adds carousel slides: an <img data-tvbx-img="panel"> is wrapped into a live box shot that
    covers its slide, using the built-in photo geometry below): the panel box photograph with a LIVE report on its phone.
    The photo is the static composite (so a visitor without JavaScript still sees a report on the phone). On top: the scrolling example
