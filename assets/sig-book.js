@@ -512,3 +512,30 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   window.addEventListener('load', function () { run(); setTimeout(run, 1500); });
 })();
+
+/* 11 Dec 2026 (James 14:43, fix 3 of the funnel review): on phones the inline Pay button on /signature-phlebotomy and
+   /apex-phlebotomy had only "Secure Stripe checkout · Klarna available · Rated Excellent" under it, while the desktop order card
+   answers the two questions people open before paying. The first two lines of that card (each page's own wording: when you choose
+   your clinic and time, and the cancellation line) are copied under the inline Pay button as ticks. No instalment amounts. */
+(function () {
+  if (!/^\/(signature|apex)-phlebotomy\/?$/.test(location.pathname)) return;
+  var TICK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2ce4ad"/><path d="M7.5 12.3l3 3 6-6.3" stroke="#04211a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CSS = '.tvsb-ticks{list-style:none;margin:14px auto 4px!important;padding:0!important;max-width:340px;text-align:left}' +
+    '.tvsb-ticks li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.4;margin:0 0 7px}' +
+    '.tvsb-ticks svg{flex:0 0 15px;margin-top:2px}';
+  function run() {
+    try {
+      var pay = document.getElementById('bkPayInline'); if (!pay || pay.parentNode.querySelector('.tvsb-ticks')) return;
+      var lis = document.querySelectorAll('.bk-card ul li'), lines = [];
+      for (var i = 0; i < lis.length && lines.length < 2; i++) { var t = (lis[i].textContent || '').trim(); if (/straight after pay|cancel free/i.test(t)) lines.push(t); }
+      if (lines.length < 2) return;
+      if (!document.getElementById('tvsb-ticks-css')) { var st = document.createElement('style'); st.id = 'tvsb-ticks-css'; st.textContent = CSS; document.head.appendChild(st); }
+      var ul = document.createElement('ul'); ul.className = 'tvsb-ticks';
+      ul.innerHTML = lines.map(function (t) { return '<li>' + TICK + '<span>' + t.replace(/[<>&]/g, '') + '.</span></li>'; }).join('');
+      var trust = pay.parentNode.querySelector('.bk-trust');
+      pay.parentNode.insertBefore(ul, trust || pay.nextSibling);
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  window.addEventListener('load', function () { run(); setTimeout(run, 1500); });
+})();
