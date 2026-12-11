@@ -272,3 +272,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
   window.addEventListener('load',function(){run();setTimeout(run,1500);});
 })();
+
+/* Part 9 (11 Dec 2026, James: "the home visit coverage is an estimate, so we should open the radius up"; 30 miles chosen).
+   The booking card says "Your area is covered" only within 18 miles of a home-visit base and "Cover confirmed when you book, or
+   a full refund" beyond. Treat up to 30 miles (the circles the map already draws) as covered. Beyond 30 the refund line stays. */
+(function(){
+  if(!/^\/phlebotomy\/?$/.test(location.pathname)||!window.MutationObserver)return;
+  var RADIUS=30,LP=null;
+  function dist(a,b,c,d){var r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2),h=x*x+Math.cos(a*r)*Math.cos(c*r)*y*y;return 7918*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))}
+  function fix(){try{
+    var res=document.getElementById('bkRes'),sm=res&&res.querySelector('.bk-r.home small');
+    if(!sm||sm.getAttribute('data-r30')||(sm.textContent||'').indexOf('Cover confirmed when you book')!==0)return;
+    sm.setAttribute('data-r30','1');
+    var pc=((document.getElementById('bkPc')||{}).value||'').replace(/\s+/g,'');if(!pc)return;
+    LP=LP||fetch('https://results.truevitals.co.uk/assets/locations.json?v=2').then(function(r){return r.json()});
+    Promise.all([LP,fetch('https://api.postcodes.io/postcodes/'+encodeURIComponent(pc)).then(function(r){return r.json()})]).then(function(p){
+      var d=p[1]&&p[1].result;if(!d||d.latitude==null)return;
+      var best=Infinity;(p[0]||[]).forEach(function(c){if(c.t==='m'){var m=dist(d.latitude,d.longitude,c.lat,c.lng);if(m<best)best=m;}});
+      if(best<RADIUS&&sm.isConnected)sm.textContent='Your area is covered · +£29';
+    }).catch(function(){});
+  }catch(e){}}
+  function go(){var res=document.getElementById('bkRes');if(!res)return;new MutationObserver(function(){setTimeout(fix,0)}).observe(res,{childList:true});fix();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
