@@ -30,7 +30,7 @@ function placePc(){try{
 function addons(){
   var box=document.getElementById('bkAoB'),list=document.getElementById('bkAoL');if(!box||!list)return;
   if(!box.querySelector('.bkv-later')){var p=document.createElement('p');p.className='bkv-later';
-    p.innerHTML='<b>Not sure yet?</b> You can add tests later. Mention it when you call to book, any time before your blood is drawn.';
+    p.innerHTML='<b>Not sure yet?</b> You can add tests later. Just mention it when you book, any time before your blood is drawn.';
     box.insertBefore(p,list);}
   var mark=function(){try{
     var row=list.querySelector('.bk-a[data-c="FTES"] small'),has=row&&row.querySelector('.bkv-inc');
@@ -303,7 +303,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
   if(!/^\/phlebotomy\/?$/.test(location.pathname))return;
   var TICK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2ce4ad"/><path d="M7.5 12.3l3 3 6-6.3" stroke="#04211a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var LINES=['No date needed now. We email you everything to book as soon as you have paid.','Clinic or home: you can change up until your draw.','Cancel free any time before your appointment.'];
+  var LINES=['No date needed now. Booking instructions arrive straight after payment.','Clinic or home: you can change up until your draw.','Free to cancel or rearrange up to 48 hours before your appointment.'];
   var CSS='#bkInline .bk-nodate.tvbv-off{display:none!important}'+
     '.tvbv-ticks{list-style:none;margin:16px auto 6px!important;padding:0!important;max-width:340px;text-align:left}'+
     '.tvbv-ticks li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.4;color:#1d1d1f;margin:0 0 7px}'+
@@ -396,3 +396,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* 11 Dec 2026 (James 18:17, approved from previews): load tv-flourish-1.0.js, the icon set and small visual touches on
    /phlebotomy, /signature-phlebotomy, /apex-phlebotomy, /ultimate-panel, /advanced-panel and /how-it-works (see that file). */
 (function(){try{if(window.__tvflL||!/^\/(phlebotomy|signature-phlebotomy|apex-phlebotomy|ultimate-panel|advanced-panel|how-it-works)\/?$/.test(location.pathname))return;window.__tvflL=1;var s=document.createElement('script');s.src='https://results.truevitals.co.uk/assets/tv-flourish-1.0.js?v=1';s.async=true;document.head.appendChild(s);}catch(e){}})();
+/* 13 Dec 2026: 48-hour cancellation rule (James: "update the policy then"). Rewrites the page's own static cancel-free lines on /phlebotomy to match the refund policy. */
+(function(){try{if(window.__tv48||!/^\/phlebotomy\/?$/.test(location.pathname))return;window.__tv48=1;
+var R=[['Your booking details arrive by email as soon as you have paid. Cancel free any time before your appointment.','Your booking instructions arrive by email as soon as you have paid. Free to cancel or rearrange up to 48 hours before your appointment.'],
+['No. As soon as you have paid we email you everything you need to book, and you choose a day and time that suits you, at your clinic or at home. Cancel free any time before your appointment.','No. Your booking instructions arrive by email straight after payment, and our friendly booking team will find you a day and time that suits you, at your clinic or at home. Free to cancel or rearrange up to 48 hours before your appointment; after that there is a £50 charge.'],
+['any time before your appointment, refunded in full','up to 48 hours before your appointment, refunded in full'],
+['Cancel free any time before your appointment','Free to cancel or rearrange up to 48 hours before your appointment'],
+['Cancel free','Free to cancel'],
+['A quick call with our booking team, any day of the week, at your clinic or at home.','Our friendly booking team will find you a time that suits you, any day of the week, at your clinic or at home.'],
+['A quick call with our booking team. They confirm your name and date of birth, so your results can only ever reach you, and book you in on a day that suits you. It takes a couple of minutes.','Your booking instructions arrive by email straight after payment. Our friendly booking team confirm your name and date of birth, so your results can only ever reach you, and book you in on a day that suits you. It takes a couple of minutes.']];
+function fix(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),t,v,i;while((t=w.nextNode())){v=t.nodeValue;if(!v||(v.indexOf('ancel free')<0&&v.indexOf('any time before your appointment, refunded')<0&&v.indexOf('As soon as you have paid we email')<0&&v.indexOf('A quick call with our booking team')<0))continue;for(i=0;i<R.length;i++){if(v.trim()===R[i][0]||v.indexOf(R[i][0])>-1){v=v.split(R[i][0]).join(R[i][1]);}}t.nodeValue=v}}
+function go(){fix(document.body);new MutationObserver(function(m){for(var j=0;j<m.length;j++){var a=m[j].addedNodes;for(var k=0;k<a.length;k++){var n=a[k];if(n.nodeType===1)fix(n);else if(n.nodeType===3&&n.parentNode)fix(n.parentNode)}}}).observe(document.body,{childList:true,subtree:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();}catch(e){}})();
