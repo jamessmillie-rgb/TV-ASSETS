@@ -116,7 +116,7 @@
     if (t >= Date.UTC(2026, 11, 15, 0) && t < Date.UTC(2026, 11, 21, 0)) return 'Last blood draws before Christmas: Sun 20 Dec.';
     return home ? '' : 'Clinic slots 7 days a week, from 8am.';
   })();
-  var ticks = ['Pay today and we email you everything you need to book.'];
+  var ticks = ['No need to pick a date now. Booking instructions arrive straight after payment.'];
   if (avail) ticks.push(avail);
   ticks.push(addons.length ? 'You can add more tests later.' : 'You can add extra tests later.'); // short since 6 Dec 23:4x (room for the availability line); detail in Quick answers and step 2
   var inc = [
@@ -127,7 +127,7 @@
   if (P.nfnf) inc.push('No findings, no fee: if every marker comes back optimal, we refund the panel price');
   // Quick answers: the live /phlebotomy FAQ, word for word, except the add-on answer's last sentence (it told hesitant buyers to go back).
   var QA = [
-    ['date', 'Do I need to pick a date now?', 'No. As soon as you have paid we email you everything you need to book, and you choose a day and time that suits you, at your clinic or at home. Cancel free any time before your appointment.'],
+    ['date', 'Do I need to pick a date now?', 'No. Your booking instructions arrive by email straight after payment, and our friendly booking team will find you a day and time that suits you, at your clinic or at home. Free to cancel or rearrange up to 48 hours before your appointment; after that there is a £50 charge.'],
     ['addons', 'Can I add specialist tests later?', 'Yes, up until your blood is drawn. Mention it when you book and we will send a payment link for the extra tests so they go on the same draw.'],
     ['switch', 'Can I switch between clinic and home?', 'Yes, up until your draw. Email support@truevitals.co.uk: switch from home to a clinic and we refund the £29; switch from a clinic to home and you pay the £29 home visit fee.'],
     ['fast', 'Do I need to fast?', 'Yes, for 8–12 hours before your draw. Water is fine. We remind you when we confirm your appointment. If you forget, the report notes which markers it affects rather than throwing the test away.']
@@ -152,7 +152,7 @@
     + '<section class="co-pay" aria-label="Payment"><div class="co-wait" id="tvco-wait" role="status"><div class="co-spin"></div><span>Opening secure payment&hellip;</span></div><div class="co-mount" id="tvco-mount"></div><div class="co-seen" id="tvco-seen" aria-hidden="true"></div></section>'
     + '<section class="co-steps" aria-labelledby="tvco-steps-h"><h2 id="tvco-steps-h">After you pay</h2><ol>'
     + '<li><span><b>A one-minute form</b> straight after paying, then a short health quiz so the report is written around the person tested.</span></li>'
-    + '<li><span><b>' + (home ? 'Book your home visit' : 'Book your clinic appointment') + '</b> with a quick call of a couple of minutes, at a time that suits you' + (home ? '.' : ', 7 days a week from 8am. No deadline to book.') + ' Want extra tests? Mention them on that call.'
+    + '<li><span><b>' + (home ? 'Book your home visit' : 'Book your clinic appointment') + '</b> at a time that suits you' + (home ? '.' : ', 7 days a week from 8am. No deadline to book.') + ' Booking instructions arrive straight after payment. Want extra tests? Just mention them when you book.'
     + (xmas ? '<span class="co-xmas">' + xmas + '</span>' : '') + '</span></li>'
     + '<li><span><b>Your report arrives</b> within 4 working days of your draw.</span></li>'
     + '</ol>'
@@ -165,7 +165,7 @@
     + '<li class="co-tp-row"><span class="co-ic">' + QUOTE + '</span><span>Rated <b>Excellent</b> on <img class="co-tp" src="' + TP + '" alt="Trustpilot" width="66" height="16">'
     + '<blockquote class="co-quote">&ldquo;Very efficient and much more detailed reporting than any previous blood test service I have tried. Would strongly recommend.&rdquo;'
     + '<cite><a href="' + TP_URL + '" target="_blank" rel="noopener">Richard Thomas, Trustpilot review, 2 Nov 2026</a></cite></blockquote></span></li>'
-    + '<li><span class="co-ic">' + UNDO + '</span><span>Cancel free any time before your appointment for a <b>full refund</b>.</span></li>'
+    + '<li><span class="co-ic">' + UNDO + '</span><span>Free to cancel up to 48 hours before your appointment for a <b>full refund</b>. After that there is a £50 charge.</span></li>'
     + '<li><span class="co-ic">' + SHIELD + '</span><span>Card details go straight to <b>Stripe</b>. Apple Pay, Google Pay, Klarna and Clearpay available.</span></li>'
     + '</ul>'
     + '</main>'
