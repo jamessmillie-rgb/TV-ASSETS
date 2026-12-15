@@ -408,3 +408,23 @@ var R=[['Your booking details arrive by email as soon as you have paid. Cancel f
 function fix(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),t,v,i;while((t=w.nextNode())){v=t.nodeValue;if(!v||(v.indexOf('ancel free')<0&&v.indexOf('any time before your appointment, refunded')<0&&v.indexOf('As soon as you have paid we email')<0&&v.indexOf('A quick call with our booking team')<0))continue;for(i=0;i<R.length;i++){if(v.trim()===R[i][0]||v.indexOf(R[i][0])>-1){v=v.split(R[i][0]).join(R[i][1]);}}t.nodeValue=v}}
 function go(){fix(document.body);new MutationObserver(function(m){for(var j=0;j<m.length;j++){var a=m[j].addedNodes;for(var k=0;k<a.length;k++){var n=a[k];if(n.nodeType===1)fix(n);else if(n.nodeType===3&&n.parentNode)fix(n.parentNode)}}}).observe(document.body,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();}catch(e){}})();
+/* 15 Dec 2026 (James 11:47: "just put something like 'phlebotomy availability extremely limited between 20th December to 4th Jan' so it
+   doesnt come as a surprise if they book"). NWP (Elena, 3 Dec): no phlebotomy appointments after the 20 Dec Royal Mail cut-off unless the
+   clinic has routine courier collection; normal service Mon 4 Jan. Replaces the page's own #bkXmas line under the phone Pay button and adds
+   the same line under Pay in the desktop order card (#bkInline is hidden on desktop, so desktop showed nothing). Off by date on 4 Jan. */
+(function(){try{
+  if(window.__tvxmas2||!/^\/phlebotomy\/?$/.test(location.pathname))return;
+  var t=Date.now();if(t<Date.UTC(2026,11,15)||t>=Date.UTC(2027,0,4))return;window.__tvxmas2=1;
+  var H=t<Date.UTC(2026,11,21)?'<b>Christmas:</b> blood draw appointments are extremely limited from 21 Dec to 3 Jan.':'<b>Christmas:</b> blood draw appointments are extremely limited until 4 Jan.';
+  var T=H.replace(/<[^>]+>/g,'');
+  function apply(){
+    var x=document.getElementById('bkXmas');if(x&&x.textContent!==T){x.innerHTML=H;x.style.display='block';}
+    var pay=document.getElementById('sdPay'),card=pay&&pay.closest&&pay.closest('.bk-card');
+    if(card&&!card.querySelector('.tvbv-xmas')){var p=document.createElement('p');p.className='bk-xmas tvbv-xmas';p.innerHTML=H;
+      p.style.cssText='margin:12px 0 0;font-size:.78rem;line-height:1.5;color:#5B6472;text-align:left';
+      var tr=card.querySelector('.bk-trust');(tr||pay).insertAdjacentElement('afterend',p);}
+  }
+  function go(){apply();setTimeout(apply,800);setTimeout(apply,2500);
+    var x=document.getElementById('bkXmas');if(x&&window.MutationObserver)new MutationObserver(function(){if(x.textContent!==T)apply();}).observe(x,{childList:true,characterData:true,subtree:true});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+}catch(e){}})();

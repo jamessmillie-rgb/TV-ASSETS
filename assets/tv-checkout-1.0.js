@@ -104,16 +104,16 @@
   var UNDO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 14L4 9l5-5" stroke="#111" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" stroke="#1fb599" stroke-width="2" stroke-linecap="round"/></svg>';
   var QUOTE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5v-7z" stroke="#111" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 9.5h7M8.5 12.5h4.5" stroke="#1fb599" stroke-width="2" stroke-linecap="round"/></svg>';
 
-  // Christmas (same wording and dates as the booking page): draws pause 21 Dec to 3 Jan.
+  // Christmas (same wording and dates as the booking page; James 15 Dec 11:47 'extremely limited'): NWP arranges no draws 21 Dec to 3 Jan except at clinics with courier collection.
   var xmas = '';
-  (function () { var t = Date.now(); if (t >= Date.UTC(2026, 11, 15, 0) && t < Date.UTC(2027, 0, 4, 0)) xmas = t < Date.UTC(2026, 11, 21, 0) ? '<b>Christmas:</b> last blood draws Sun 20 Dec, then from Mon 4 Jan. Buy now and book whichever suits you.' : '<b>Christmas:</b> blood draws restart Mon 4 Jan. Buy now and book your January appointment.'; })();
+  (function () { var t = Date.now(); if (t >= Date.UTC(2026, 11, 15, 0) && t < Date.UTC(2027, 0, 4, 0)) xmas = t < Date.UTC(2026, 11, 21, 0) ? '<b>Christmas:</b> blood draw appointments are extremely limited from 21 Dec to 3 Jan.' : '<b>Christmas:</b> blood draw appointments are extremely limited until 4 Jan.'; })();
 
   // Availability (James, 6 Dec 2026 23:32: "Clinic availability 7 days a week from 8am - book a slot after payment"). "Clinic
   // slots", not "clinics open": it is the network's hours, not every clinic's. Over Christmas the draw pause replaces it. Ticks 14px (fits 360 wide).
   var avail = (function () {
     var t = Date.now();
-    if (t >= Date.UTC(2026, 11, 21, 0) && t < Date.UTC(2027, 0, 4, 0)) return 'Blood draws restart Mon 4 Jan.';
-    if (t >= Date.UTC(2026, 11, 15, 0) && t < Date.UTC(2026, 11, 21, 0)) return 'Last blood draws before Christmas: Sun 20 Dec.';
+    if (t >= Date.UTC(2026, 11, 21, 0) && t < Date.UTC(2027, 0, 4, 0)) return 'Blood draws extremely limited until 4 Jan.';
+    if (t >= Date.UTC(2026, 11, 15, 0) && t < Date.UTC(2026, 11, 21, 0)) return 'Blood draws extremely limited 21 Dec to 3 Jan.';
     return home ? '' : 'Clinic slots 7 days a week, from 8am.';
   })();
   var ticks = ['No need to pick a date now. Booking instructions arrive straight after payment.'];
