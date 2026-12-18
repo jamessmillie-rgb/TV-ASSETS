@@ -112,11 +112,14 @@
   // slots", not "clinics open": it is the network's hours, not every clinic's. Over Christmas the draw pause replaces it. Ticks 14px (fits 360 wide).
   var avail = (function () {
     var t = Date.now();
-    if (t >= Date.UTC(2026, 11, 21, 0) && t < Date.UTC(2027, 0, 4, 0)) return 'Blood draws extremely limited until 4 Jan.';
-    if (t >= Date.UTC(2026, 11, 15, 0) && t < Date.UTC(2026, 11, 21, 0)) return 'Blood draws extremely limited 21 Dec to 3 Jan.';
+    if (t >= Date.UTC(2026, 11, 21, 0) && t < Date.UTC(2027, 0, 4, 0)) return 'Draws extremely limited until 4 Jan.';
+    if (t >= Date.UTC(2026, 11, 15, 0) && t < Date.UTC(2026, 11, 21, 0)) return 'Draws extremely limited 21 Dec to 3 Jan.';
     return home ? '' : 'Clinic slots 7 days a week, from 8am.';
   })();
-  var ticks = ['No need to pick a date now. Booking instructions arrive straight after payment.'];
+  /* 18 Dec 2026 (James 12:02 'sort number 4'): the 13 Dec tick 1 (two lines) and the 15 Dec Christmas tick (two lines) pushed Stripe's form
+     to 424px at 375x667, past the agreed 397px (r3-final). Both now fit one line each; tick 1 keeps the 13 Dec 'booking instructions
+     after payment' meaning in design C's shape ('Pay today and we email you everything you need to book'). */
+  var ticks = ['Pay today and we email your booking instructions.'];
   if (avail) ticks.push(avail);
   ticks.push(addons.length ? 'You can add more tests later.' : 'You can add extra tests later.'); // short since 6 Dec 23:4x (room for the availability line); detail in Quick answers and step 2
   var inc = [
