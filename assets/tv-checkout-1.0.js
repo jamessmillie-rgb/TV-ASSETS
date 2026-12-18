@@ -113,11 +113,11 @@
   var avail = (function () {
     var t = Date.now();
     if (t >= Date.UTC(2026, 11, 21, 0) && t < Date.UTC(2027, 0, 4, 0)) return 'Draws extremely limited until 4 Jan.';
-    if (t >= Date.UTC(2026, 11, 15, 0) && t < Date.UTC(2026, 11, 21, 0)) return 'Draws extremely limited 21 Dec to 3 Jan.';
+    if (t >= Date.UTC(2026, 11, 15, 0) && t < Date.UTC(2026, 11, 21, 0)) return 'Draws extremely limited 21 Dec-3 Jan.';
     return home ? '' : 'Clinic slots 7 days a week, from 8am.';
   })();
   /* 18 Dec 2026 (James 12:02 'sort number 4'): the 13 Dec tick 1 (two lines) and the 15 Dec Christmas tick (two lines) pushed Stripe's form
-     to 424px at 375x667, past the agreed 397px (r3-final). Both now fit one line each; tick 1 keeps the 13 Dec 'booking instructions
+     to 424px at 375x667, past the agreed 397px (r3-final). The Christmas tick now fits one line at 375px (measured: 'to' made it wrap; form top 405 -> 386); tick 1 keeps the 13 Dec 'booking instructions
      after payment' meaning in design C's shape ('Pay today and we email you everything you need to book'). */
   var ticks = ['Pay today and we email your booking instructions.'];
   if (avail) ticks.push(avail);
