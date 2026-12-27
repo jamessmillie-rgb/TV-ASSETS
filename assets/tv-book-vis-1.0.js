@@ -44,7 +44,7 @@ function addons(){
 /* Clinic hours (James, 6 Dec 2026 23:32: "Clinic availability 7 days a week from 8am - book a slot after payment"): the header line
    "Clinics are open seven days a week." becomes "Clinic slots 7 days a week, from 8am." (the network's hours, not every clinic's). */
 function hours(){try{
-  var t=Date.now(),pause=t>=Date.UTC(2026,11,21)&&t<Date.UTC(2027,0,4);
+  var pause=false; /* Christmas pause ended early, 27 Dec 2026 (James 18:55) */
   var ps=document.querySelectorAll('p');
   for(var i=0;i<ps.length;i++){var e=ps[i];if(e.children.length||e.textContent.indexOf('Clinics are open seven days a week.')<0)continue;
     if(!pause)e.textContent=e.textContent.replace('Clinics are open seven days a week.','Clinic slots 7 days a week, from 8am.');}

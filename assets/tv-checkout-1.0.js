@@ -110,9 +110,7 @@
   // Availability (James, 6 Dec 2026 23:32: "Clinic availability 7 days a week from 8am - book a slot after payment"). "Clinic
   // slots", not "clinics open": it is the network's hours, not every clinic's. Over Christmas the draw pause replaces it. Ticks 14px (fits 360 wide).
   var avail = (function () {
-    var t = Date.now();
-    if (t >= Date.UTC(2026, 11, 21, 0) && t < Date.UTC(2027, 0, 4, 0)) return ''; // no line either way until NWP's normal service is back (James 27 Dec)
-    if (t >= Date.UTC(2026, 11, 15, 0) && t < Date.UTC(2026, 11, 21, 0)) return 'Draws extremely limited 21 Dec-3 Jan.';
+    // Normal wording from 27 Dec 2026 (James 18:55: 'keep everything on the site as it's gonna be on January 4th').
     return home ? '' : 'Clinic slots 7 days a week, from 8am.';
   })();
   /* 18 Dec 2026 (James 12:02 'sort number 4'): the 13 Dec tick 1 (two lines) and the 15 Dec Christmas tick (two lines) pushed Stripe's form
