@@ -110,7 +110,7 @@
   // slots", not "clinics open": it is the network's hours, not every clinic's. Over Christmas the draw pause replaces it. Ticks 14px (fits 360 wide).
   var avail = (function () {
     // Normal wording from 27 Dec 2026 (James 18:55: 'keep everything on the site as it's gonna be on January 4th').
-    return 'Choose from 62 Randox Health clinics.';
+    return 'Choose from 62 partner clinics.';
   })();
   /* 18 Dec 2026 (James 12:02 'sort number 4'): the 13 Dec tick 1 (two lines) and the 15 Dec Christmas tick (two lines) pushed Stripe's form
      to 424px at 375x667, past the agreed 397px (r3-final). The Christmas tick now fits one line at 375px (measured: 'to' made it wrap; form top 405 -> 386); tick 1 keeps the 13 Dec 'booking instructions
@@ -118,11 +118,11 @@
   var ticks = ['Choose your clinic straight after paying.'];
   if (avail) ticks.push(avail);
   ticks.push('Clinician-reviewed results.'); // // short since 6 Dec 23:4x (room for the availability line); detail in Quick answers and step 2
-  var inc = ['Blood draw at a Randox Health clinic, included', T.markers + ', analysed in a UK laboratory', 'Results reviewed by a clinician and explained in plain English'];
+  var inc = ['Blood draw at a partner clinic, included', T.markers + ', analysed in a UK laboratory', 'Results reviewed by a clinician and explained in plain English'];
   if (P.nfnf) inc.push('No findings, no fee: if every marker comes back optimal, we refund the panel price');
   // Quick answers: the live /phlebotomy FAQ, word for word, except the add-on answer's last sentence (it told hesitant buyers to go back).
   var QA = [
-    ['date', 'When do I choose my clinic?', 'Straight after you pay. You pick your Randox Health clinic and an exact time from live availability. Free to cancel or rearrange up to 48 hours before your appointment; after that there is a \u00a350 charge.'],
+    ['date', 'When do I choose my clinic?', 'Straight after you pay. You pick your clinic and an exact time from live availability. Your draw is at one of 62 Randox Health clinics. Free to cancel or rearrange up to 48 hours before your appointment; after that there is a \u00a350 charge.'],
     ['switch', 'Can I have my blood taken at home?', 'Not with this test. Home visits are available with ' + T.up.name.split(' +')[0] + ', for \u00a329 extra.'],
     ['fast', 'Do I need to fast?', 'Yes, from 10pm the night before. Water is fine, and keep taking any prescribed medication.']
   ];
@@ -155,7 +155,7 @@
     + '<section class="co-incl" aria-labelledby="tvco-incl-h"><h2 id="tvco-incl-h">What your order includes</h2><ul class="co-inc">' + inc.map(function (t) { return '<li>' + TICK + '<span>' + t + '</span></li>'; }).join('') + '</ul></section>'
     + '<ul class="co-trust" aria-label="Why you can trust us">'
     + '<li><img class="co-md" src="' + MD + '" alt="" loading="lazy" width="40" height="40"><span>Your results are reviewed by our clinical team, overseen by our Medical Director, <b>Dr Wycliffe Mbagaya</b>.<small class="co-cap">Consultant in Metabolic Medicine &middot; GMC 6084896</small></span></li>'
-    + '<li><span class="co-ic">' + FLASK + '</span><span>Your blood is taken at <b>Randox Health</b> and tested in its UK laboratory.</span></li>'
+    + '<li><span class="co-ic">' + FLASK + '</span><span>Your blood is taken by a trained professional and tested in a <b>UK laboratory</b>.</span></li>'
     + '<li class="co-tp-row"><span class="co-ic">' + QUOTE + '</span><span>Rated <b>Excellent</b> on <img class="co-tp" src="' + TP + '" alt="Trustpilot" width="66" height="16">'
     + '</span></li>'
     + '<li><span class="co-ic">' + UNDO + '</span><span>Free to cancel up to 48 hours before your appointment for a <b>full refund</b>. After that there is a \u00a350 charge.</span></li>'
