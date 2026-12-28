@@ -543,3 +543,24 @@
 /* 11 Dec 2026 (James 18:17, approved from previews): load tv-flourish-1.0.js, the icon set and small visual touches on
    /phlebotomy, /signature-phlebotomy, /apex-phlebotomy, /ultimate-panel, /advanced-panel and /how-it-works (see that file). */
 (function(){try{if(window.__tvflL||!/^\/(phlebotomy|signature-phlebotomy|apex-phlebotomy|ultimate-panel|advanced-panel|how-it-works)\/?$/.test(location.pathname))return;window.__tvflL=1;var s=document.createElement('script');s.src='https://results.truevitals.co.uk/assets/tv-flourish-1.0.js?v=1';s.async=true;document.head.appendChild(s);}catch(e){}})();
+
+/* 28 Dec 2026 (#145): thank-you page after a small test (?test=thyroid ...). It reuses the Signature booking, so the Signature words are swapped. */
+(function () {
+  try {
+    if (!/^\/thank-you\/?$/.test(location.pathname)) return;
+    var N = { thyroid: 'thyroid test', iron: 'iron test', blood_sugar: 'blood sugar and insulin test', hormones: 'hormone test', heart: 'heart test', vitamins: 'vitamin and mineral test' };
+    var k = new URLSearchParams(location.search).get('test'); if (!Object.prototype.hasOwnProperty.call(N, k)) return;
+    var set = function (id, t) { var e = document.getElementById(id); if (e && e.textContent !== t) e.textContent = t; };
+    var go = function () {
+      set('lab-text', 'Your sample is analysed in a UK laboratory.');
+      set('report-text', 'Your ' + N[k] + ' results are read with your symptoms and lifestyle, explained in plain English and reviewed by a clinician.');
+      var b = document.getElementById('sigEmailBox'); if (!b) return;
+      var p = b.querySelector('p'), h = b.querySelector('.call-hours');
+      if (p && /Signature/.test(p.textContent)) p.textContent = 'We will help you book your clinic and time. Email support@truevitals.co.uk with your postcode and the days that suit you, and we will reply with your options.';
+      if (h && /12 working days/.test(h.textContent)) h.style.display = 'none';
+      var t = b.querySelector('h3'), l = b.querySelector('.cb-label'), s = b.querySelector('.spam-note');
+      if (t) t.textContent = 'Book your appointment'; if (l) l.textContent = 'Next step'; if (s) s.style.display = 'none';
+    };
+    go(); var n = 0, i = setInterval(function () { go(); if (++n > 60) clearInterval(i); }, 500);
+  } catch (e) {}
+})();
