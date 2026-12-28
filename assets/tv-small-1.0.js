@@ -1,0 +1,1 @@
+(function(){document.querySelectorAll('.tvv-dots[data-of]').forEach(function(d){if(d.firstChild)return;for(var h='',i=0;i<+d.dataset.of;i++)h+='<i'+(i<+d.dataset.on?' class="on"':'')+'></i>';d.innerHTML=h})})();
