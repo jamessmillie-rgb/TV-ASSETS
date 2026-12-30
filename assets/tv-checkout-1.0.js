@@ -152,7 +152,7 @@
     + '<section class="co-pay" aria-label="Payment"><div class="co-wait" id="tvco-wait" role="status"><div class="co-spin"></div><span>Opening secure payment&hellip;</span></div><div class="co-mount" id="tvco-mount"></div><div class="co-seen" id="tvco-seen" aria-hidden="true"></div></section>'
     + '<section class="co-steps" aria-labelledby="tvco-steps-h"><h2 id="tvco-steps-h">After you pay</h2><ol>'
     + '<li><span><b>A one-minute form</b> straight after paying, then a short health quiz so the report is written around the person tested.</span></li>'
-    + '<li><span><b>' + (home ? 'Book your home visit' : 'Book your clinic appointment') + '</b> at a time that suits you' + (home ? '.' : ', 7 days a week from 8am. No deadline to book.') + ' Booking instructions arrive straight after payment. Want extra tests? Just mention them when you book.'
+    + '<li><span><b>' + (home ? 'Book your home visit' : 'Book your clinic appointment') + '</b> at a time that suits you' + (home ? '.' : ', 7 days a week from 8am. No deadline to book.') + ' Booking instructions arrive straight after payment.'
     + (xmas ? '<span class="co-xmas">' + xmas + '</span>' : '') + '</span></li>'
     + '<li><span><b>Your report arrives</b> within 4 working days of your draw.</span></li>'
     + '</ol>'

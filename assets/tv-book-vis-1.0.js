@@ -30,7 +30,7 @@ function placePc(){try{
 function addons(){
   var box=document.getElementById('bkAoB'),list=document.getElementById('bkAoL');if(!box||!list)return;
   if(!box.querySelector('.bkv-later')){var p=document.createElement('p');p.className='bkv-later';
-    p.innerHTML='<b>Not sure yet?</b> You can add tests later. Just mention it when you book, any time before your blood is drawn.';
+    p.innerHTML='<b>Not sure yet?</b> You can add tests later, any time before your blood is drawn.';
     box.insertBefore(p,list);}
   var mark=function(){try{
     var row=list.querySelector('.bk-a[data-c="FTES"] small'),has=row&&row.querySelector('.bkv-inc');
