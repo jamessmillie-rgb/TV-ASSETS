@@ -9,13 +9,13 @@
   var PAY = 'https://truevitals-checkout.james-smillie-8c6.workers.dev/session', BOOK = 'https://truevitals-randox-booking.james-smillie-8c6.workers.dev';
   var SIG = 'https://results.truevitals.co.uk/assets/sig-book.js?v=20261230';
   var LOGO = 'https://cdn.prod.website-files.com/6825a8869d9afdbdbc4d8881/68500811c613b28045a91878_Copy%20of%20TrueVitals%20(1).png';
-  var MIN = 50, S = { a: {} }, step = 1;
+  var MIN = 40, S = { a: {} }, step = 1;
   var STOP = {
     symptoms: ['Please see your GP first', 'red', '<p><b>A symptom needs a doctor, not a screening test.</b> Galleri can miss cancer, so a clear result could falsely reassure you.</p><p>Contact your GP today and tell them what you\'ve noticed. Most of the time it turns out not to be cancer, but it should be checked. For heavy bleeding, chest pain or trouble breathing, call 999.</p>'],
     investigating: ['Finish those tests first', '', '<p>The tests your doctor has arranged will tell you more than Galleri can. Please carry on with them, and ask your doctor if you have questions about the wait.</p>'],
     cancer: ['Galleri isn\'t right for you just now', '', '<p>If you\'ve had cancer, the team who treated you should decide which tests you need. Please speak to them or your GP.</p>'],
     pregnant: ['Galleri can\'t be used in pregnancy', '', '<p>Pregnancy can affect the result. If anything is worrying you, please speak to your midwife or GP.</p>'],
-    age: ['Galleri is for people aged ' + MIN + ' and over', '', '<p>It\'s been studied mostly in people over 50. In younger people a positive result is more likely to be a false alarm.</p><p>If cancer runs in your family, your GP can refer you to a genetics service.</p>'],
+    age: ['Galleri is for people aged ' + MIN + ' and over', '', '<p>It\'s been studied mostly in people over 50. The younger you are, the more likely a positive result is to be a false alarm.</p><p>If cancer runs in your family, your GP can refer you to a genetics service.</p>'],
     gp_reg: ['You need a GP before you have this test', '', '<p>If a cancer signal is found, your GP arranges the next tests. You can <a href="https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/">register with a GP surgery</a> for free, then come back.</p>'],
     self: ['The person having the test needs to answer', '', '<p>These questions are about their health and their consent, so please ask them to fill this in themselves.</p>']
   };
@@ -67,7 +67,7 @@
       if (S.sex !== 'F') delete S.a.pregnant;
       var need = ['self', 'symptoms', 'investigating', 'cancer'].concat(S.sex === 'F' ? ['pregnant'] : []).concat(['gp_reg']);
       for (var i = 0; i < need.length; i++) if (!S.a[need[i]]) { mark('[data-k=' + need[i] + ']'); return err('Please answer every question.'); }
-      var n = new Date(), age = n.getFullYear() - Y - (n.getMonth() + 1 < M || (n.getMonth() + 1 === M && n.getDate() < D) ? 1 : 0), r = [];
+      var n = new Date(), age = n.getFullYear() - Y - (n.getMonth() + 1 < M || (n.getMonth() + 1 === M && n.getDate() < D) ? 1 : 0), r = []; S.age = age;
       if (S.a.symptoms === 'yes') r.push('symptoms'); if (S.a.investigating === 'yes') r.push('investigating'); if (S.a.cancer === 'yes') r.push('cancer'); if (S.a.pregnant === 'yes') r.push('pregnant');
       if (S.a.gp_reg === 'no') r.push('gp_reg'); if (age < MIN) r.push('age'); if (S.a.self === 'no') r.push('self');
       if (r.length) { rpc('galleri_screen', { p: { v: V, dob: S.dob, sex: S.sex, a: S.a } }).catch(function () {}); return stop(r); }
@@ -90,7 +90,7 @@
     ['u_consent', 'I agree to TrueVitals using my answers.', 'We use them to check the test is suitable and to look after me, and our clinicians can see them.']];
   function two() {
     step = 2;
-    shell('What it can and can\'t tell you', 'Please read each one and tick it if you\'re happy.', 2, '<h2>Before you decide</h2><form novalidate>' + U.map(function (u) { return '<label class="t"><input type="checkbox" name="' + u[0] + '"' + (S.a[u[0]] === 'yes' ? ' checked' : '') + '><span><b>' + u[1] + '</b>' + u[2] + '</span></label>'; }).join('')
+    shell('What it can and can\'t tell you', 'Please read each one and tick it if you\'re happy.', 2, '<h2>Before you decide</h2><form novalidate>' + U.map(function (u) { return '<label class="t"><input type="checkbox" name="' + u[0] + '"' + (S.a[u[0]] === 'yes' ? ' checked' : '') + '><span><b>' + u[1] + '</b>' + u[2] + (u[0] === 'u_false_alarm' && S.age < 50 ? ' Those studies were in people aged 50 and over, so a false alarm may be more likely at your age.' : '') + '</span></label>'; }).join('')
       + '<p class="err" role="alert" hidden></p><button class="btn" type="submit">Continue</button><button class="back" type="button">Back</button></form>');
     $('form').addEventListener('change', function (e) { if (e.target.checked) S.a[e.target.name] = 'yes'; else delete S.a[e.target.name]; });
     $('.back').addEventListener('click', one);
