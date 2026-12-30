@@ -28,3 +28,11 @@ a.lnk-d{color:var(--dark);border-bottom:2px solid var(--teal);text-decoration:no
 .sig-note-d{background:rgba(201,169,110,.1);border-color:rgba(201,169,110,.3)}
 .sig-note-d p{color:var(--grey-600)}
 .sig-note-d strong{color:#8a6d2f}
+/* 30 Dec 2026: repeated page styles as classes */
+.hn{max-width:880px}.s-light .hn h2,.s-teal .hn h2{color:var(--dark)}
+.hk{padding:26px;background:#f8f9fa;border-radius:var(--radius);border-left:4px solid var(--teal);margin-top:16px}.hk h3{font-size:.95rem;margin-bottom:8px}.hk p{font-size:.86rem;color:var(--grey-600)}.hk p strong{color:var(--dark)}
+.hv{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}.hv h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px;color:var(--grey-400)}.hv ul{list-style:none;display:flex;flex-direction:column;gap:8px}.hv li{padding:10px 14px;background:rgba(255,255,255,.04);border:1px solid var(--dark-border);border-radius:8px;font-size:.82rem;color:var(--grey-400)}
+.hv .y h3,.hv .y li,.hv .y a{color:var(--teal)}.hv .y li{background:rgba(44,228,173,.06);border-color:rgba(44,228,173,.12);font-weight:600}@media(max-width:560px){.hv{grid-template-columns:1fr}}
+.hw{list-style:none;display:grid;gap:10px;margin-top:20px}.hw li{position:relative;padding:14px 18px 14px 44px;background:#f8f9fa;border-radius:var(--radius-sm);font-size:.86rem;line-height:1.8;color:var(--grey-600)}.hw li:before{content:'→';position:absolute;left:18px;color:var(--teal);font-weight:800}.hw strong{color:var(--dark)}
+.hf{border-bottom:1px solid rgba(0,0,0,.08);padding:20px 0}.hf summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-size:.95rem;font-weight:700;color:var(--dark)}.hf summary::-webkit-details-marker{display:none}.hf summary:after{content:'+';font-size:1.2rem;color:var(--teal);transition:transform .3s}.hf[open] summary:after{transform:rotate(45deg)}.hf p{padding-top:12px;font-size:.88rem;color:var(--grey-600)}
+.hr{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}.hr a{padding:12px 0}
