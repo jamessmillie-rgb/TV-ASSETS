@@ -102,6 +102,7 @@
     if (!document.getElementById('tvsb-css')) { var st = document.createElement('style'); st.id = 'tvsb-css'; st.textContent = CSS; document.head.appendChild(st); }
 
     var prefer = browse ? null : (fromRef(opts.ref) || saved());
+    var test = ''; // 'galleri' = Mondays only, no fasting (30 Dec 2026); set by the Worker's answer
     var S = { venues: [], venue: null, slots: [], from: null, day: null, slot: null, origin: null, showAll: false };
     var loc = browse && !!opts.locationOnly; // 5 Dec 2026 (James: "remove friction. get them to pay"): clinic + miles only before Pay, no dates or times
     var head = loc
@@ -142,7 +143,7 @@
       done = true; save(null);
       $('tvsbCard').innerHTML = '<div class="tvsb-done"><span class="tvsb-label">Booked</span><h3>Your appointment is booked</h3>' +
         '<p class="tvsb-sub"><strong>' + esc(longDay(b.date)) + ' at ' + esc(b.time) + '</strong><br>' + esc(rx(b.venue_name)) + (b.venue_address ? '<br>' + esc(b.venue_address) : '') + '</p>' +
-        '<p class="tvsb-muted">We have emailed you the details. Fast from 10pm the night before (water is fine), bring photo ID, and allow around 20 minutes. Need to change it? Reply to the confirmation email and we will move it for you.</p></div>';
+        '<p class="tvsb-muted">We have emailed you the details. ' + (test === 'galleri' ? 'You do not need to fast. Bring photo ID' : 'Fast from 10pm the night before (water is fine), bring photo ID,') + ' and allow around 20 minutes. Need to change it? Reply to the confirmation email and we will move it for you.</p></div>';
       if (opts.onBooked) opts.onBooked(b);
     }
 
@@ -187,7 +188,7 @@
     function loadSlots(from, want) {
       clearMsg(); hideSum();
       $('tvsbDays').innerHTML = ''; $('tvsbTimes').innerHTML = '<p class="tvsb-muted">Loading available times&hellip;</p>'; $('tvsbLater').classList.add('tvsb-hide');
-      var q = '/availability?venue=' + encodeURIComponent(S.venue.id) + (from ? '&from=' + from : '');
+      var q = '/availability?venue=' + encodeURIComponent(S.venue.id) + (from ? '&from=' + from : '') + (test ? '&test=' + test : '');
       return api(q).then(function (r) {
         if (!r.ok || !Array.isArray(r.body.slots)) { $('tvsbTimes').innerHTML = ''; msg('We could not load times for this clinic just now. Please try again, or choose another clinic.', 'err'); return; }
         S.slots = r.body.slots; S.from = r.body.from;
@@ -312,6 +313,7 @@
     // Start: is this a Signature order with details done and booking switched on? Already booked?
     api('/booking?session_id=' + encodeURIComponent(sid)).then(function (r) {
       if (!r.ok || !r.body.found) return unavailable('order not found');
+      if (r.body.test === 'galleri') test = 'galleri';
       if (r.body.booking) return showDone(r.body.booking);
       if (r.body.panel_type !== 'randox' || !r.body.booking_enabled || !r.body.details_complete) return unavailable('not available');
       var p = r.body.preferred;
