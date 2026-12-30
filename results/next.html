@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Your next test | TrueVitals</title>
+<!-- A customer's own follow-up prices. Opened as next.html#NEXT-XXXXXXXXXX (contacts.next_code). The code stays after the # so it never reaches a server log.
+     Prices come from the checkout Worker (/friend), which also applies them (/session). Nothing here sets a price. 30 Dec 2026. -->
+<style>
+@font-face{font-family:Inter Tight;src:url(/assets/fonts/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;font-family:Inter Tight,Arial,sans-serif;color:#07090a;background:#fff;line-height:1.5;font-size:17px}
+.w{max-width:720px;margin:0 auto;padding:0 22px}.h{background:radial-gradient(90% 70% at 50% 100%,#15463a 0,#07090a 100%) #07090a;color:#fff;padding:28px 0 64px}
+.h img{height:26px;width:auto;display:block}h1{font-size:clamp(40px,11vw,68px);font-weight:800;letter-spacing:-.045em;line-height:1;margin:56px 0 0}.h p{color:#c0ceca;font-size:19px;margin:18px 0 0;max-width:34ch}
+.c{border:1px solid #dfe5e3;border-radius:20px;padding:24px;margin:0 0 16px}.t{display:flex;justify-content:space-between;gap:16px;align-items:baseline}.t h2{font-size:26px;letter-spacing:-.03em;margin:0}
+.p{font-size:26px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}.p s{font-size:17px;font-weight:500;color:#5f6b68;margin-right:8px;letter-spacing:0}.c p{color:#4a5653;margin:6px 0 18px}
+.b{display:flex;gap:10px;flex-wrap:wrap}button{flex:1 1 200px;min-height:54px;border-radius:100px;border:1px solid #07090a;background:#fff;color:#07090a;font:inherit;font-weight:700;padding:0 20px;cursor:pointer}
+button.g{background:#2ce4ad;border-color:#2ce4ad;color:#04110d}button:disabled{opacity:.6;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #0a7d5e;outline-offset:3px}
+main{padding:40px 0 72px}.n{color:#4a5653;font-size:15px}.n a{color:#0a7d5e}.m{border:1px solid #dfe5e3;border-radius:16px;padding:20px 22px}
+</style></head><body>
+<header class="h"><div class="w"><img src="/68500823ebf7f5e6d4b298f9_Copy%20of%20TrueVitals%20Inverse.png" alt="TrueVitals"><h1>Your next test.</h1><p id="s">Getting your price&hellip;</p></div></header>
+<main><div class="w"><div id="l" aria-live="polite"></div><p class="n" id="f" hidden>Your price is already applied at checkout, so there&rsquo;s nothing to type. It&rsquo;s for you only, one order at a time. Free to cancel up to 48 hours before your appointment. Questions? <a href="mailto:support@truevitals.co.uk">support@truevitals.co.uk</a></p></div></main>
+<script>
+(function(){var W='https://truevitals-checkout.james-smillie-8c6.workers.dev',$=function(i){return document.getElementById(i)},K='tv_next',code='';
+var T=[['ultimate','Ultimate',399,'140 biomarkers (139 for women), compared with your last results.'],['advanced','Advanced',269,'93 biomarkers from a blood draw, to track your progress.'],['signature','Signature',799,'230 biomarkers at a Randox Health clinic.']];
+try{code=decodeURIComponent(location.hash.slice(1)).toUpperCase()}catch(e){}
+if(/^NEXT-[A-Z0-9]{10}$/.test(code)){try{sessionStorage.setItem(K,code)}catch(e){}}else{try{code=sessionStorage.getItem(K)||''}catch(e){code=''}}
+function none(){$('s').textContent='We couldn’t load your price.';$('l').innerHTML='<p class="m">Please open the link in your email again, or email <a href="mailto:support@truevitals.co.uk">support@truevitals.co.uk</a> and we’ll sort it out.</p>'}
+function pay(b,p,m){var o=b.textContent,all=document.querySelectorAll('button');all.forEach(function(x){x.disabled=true});b.textContent='Opening checkout…';
+function bad(){all.forEach(function(x){x.disabled=false});b.textContent=o;alertBox()}
+fetch(W+'/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({panel:p,method:m,friend:code,ref:'next_page',back:'next.html'})}).then(function(r){return r.json()}).then(function(j){j&&/^https:\/\/(checkout\.stripe\.com|pay\.truevitals\.co\.uk)\//.test(j.url||'')?location.href=j.url:bad()}).catch(bad)}
+function alertBox(){if($('e'))return;var d=document.createElement('p');d.id='e';d.className='m';d.setAttribute('role','alert');d.textContent='Checkout didn’t open. Please try again, or email support@truevitals.co.uk.';$('l').prepend(d)}
+window.addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
+if(!/^NEXT-[A-Z0-9]{10}$/.test(code))return none();
+fetch(W+'/friend?code='+encodeURIComponent(code)).then(function(r){return r.json()}).then(function(j){
+if(!j||!j.ok||j.kind!=='next')return none();
+$('s').textContent=j.bought?'Someone you shared your link with has booked, so these are your prices.':'These are your prices as a returning customer.';
+T.forEach(function(t){var off=(j.off&&j.off[t[0]]||0)/100;if(!off)return;var now=t[2]-off,d=document.createElement('section');d.className='c';
+d.innerHTML='<div class="t"><h2>'+t[1]+'</h2><div class="p"><s><span style="position:absolute;clip:rect(0 0 0 0)">Usual price </span>£'+t[2]+'</s>£'+now+'</div></div><p>'+t[3]+(t[0]==='signature'?'':' Clinic blood draw included.')+'</p><div class="b"></div>';
+var b=d.querySelector('.b');(t[0]==='signature'?[['clinic','Book Signature, £'+now]]:[['clinic','At a clinic, £'+now],['home','At home, £'+(now+29)]]).forEach(function(m,i){var x=document.createElement('button');x.type='button';x.textContent=m[1];if(!i)x.className='g';x.onclick=function(){pay(x,t[0],m[0])};b.appendChild(x)});
+$('l').appendChild(d)});$('f').hidden=false}).catch(none)})();
+</script></body></html>
