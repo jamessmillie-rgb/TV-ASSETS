@@ -128,7 +128,7 @@
   // Quick answers: the live /phlebotomy FAQ, word for word, except the add-on answer's last sentence (it told hesitant buyers to go back).
   var QA = [
     ['date', 'Do I need to pick a date now?', 'No. Your booking instructions arrive by email straight after payment, and our friendly booking team will find you a day and time that suits you, at your clinic or at home. Free to cancel or rearrange up to 48 hours before your appointment; after that there is a £50 charge.'],
-    ['addons', 'Can I add specialist tests later?', 'Yes, up until your blood is drawn. Mention it when you book and we will send a payment link for the extra tests so they go on the same draw.'],
+    ['addons', 'Can I add specialist tests later?', 'Yes, up until your blood is drawn. Email support@truevitals.co.uk and we\u2019ll send you a payment link.'],
     ['switch', 'Can I switch between clinic and home?', 'Yes, up until your draw. Email support@truevitals.co.uk: switch from home to a clinic and we refund the £29; switch from a clinic to home and you pay the £29 home visit fee.'],
     ['fast', 'Do I need to fast?', 'Yes, for 8–12 hours before your draw. Water is fine. We remind you when we confirm your appointment. If you forget, the report notes which markers it affects rather than throwing the test away.']
   ];
