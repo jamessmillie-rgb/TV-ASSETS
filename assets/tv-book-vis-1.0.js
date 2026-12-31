@@ -402,6 +402,7 @@ var R=[['Your booking details arrive by email as soon as you have paid. Cancel f
 ['No. As soon as you have paid we email you everything you need to book, and you choose a day and time that suits you, at your clinic or at home. Cancel free any time before your appointment.','No. Your booking instructions arrive by email straight after payment, and our friendly booking team will find you a day and time that suits you, at your clinic or at home. Free to cancel or rearrange up to 48 hours before your appointment; after that there is a £50 charge.'],
 ['any time before your appointment, refunded in full','up to 48 hours before your appointment, refunded in full'],
 ['Cancel free any time before your appointment','Free to cancel or rearrange up to 48 hours before your appointment'],
+['Cancel free before your appointment','Free to cancel up to 48 hours before'],
 ['Cancel free','Free to cancel'],
 ['A quick call with our booking team, any day of the week, at your clinic or at home.','Our friendly booking team will find you a time that suits you, any day of the week, at your clinic or at home.'],
 ['A quick call with our booking team. They confirm your name and date of birth, so your results can only ever reach you, and book you in on a day that suits you. It takes a couple of minutes.','Your booking instructions arrive by email straight after payment. Our friendly booking team confirm your name and date of birth, so your results can only ever reach you, and book you in on a day that suits you. It takes a couple of minutes.']];

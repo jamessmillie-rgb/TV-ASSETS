@@ -110,6 +110,9 @@
     return u;
   }
 
+  // "My company or employer is paying", ticked on the booking page in the last day (tv-company, 31 Dec 2026).
+  function firmCo() { try { var x = JSON.parse(localStorage.getItem('tv_company') || 'null'); return x && x.t && Date.now() - x.t < 864e5 ? x : null; } catch (e) { return null; } }
+
   // ---- page ----
   var P = PANEL[panel], home = method === 'home';
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -159,6 +162,7 @@
     + '<section class="co-card" aria-label="Your order"><div class="co-item"><img src="' + A + 'vis/boxes/' + panel + '-thumb-320.webp" alt="" width="56" height="42">'
     + '<div class="co-item-t"><div class="co-item-h"><b>' + P.name + '</b><button class="co-chg" type="button" data-co-back aria-label="Change your order">Change</button></div>'
     + '<span>' + P.markers + '</span><span class="co-draw">' + (home ? 'Home visit blood draw' : 'Clinic blood draw included') + '</span>'
+    + (firmCo() ? '<span class="co-draw" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + (firmCo().n ? 'Invoice to ' + esc(firmCo().n) : 'Invoice by email') + '</span>' : '')
     + (held() ? '<span class="co-draw"><b>Your \u00a3' + heldOff[1] + ' off is on</b></span>' : '')
     + (addons.length ? '<ul class="co-adds" aria-label="Added tests">' + addons.map(function (c) { return '<li>+ ' + esc(ADDON[c]) + '</li>'; }).join('') + '</ul>' : '')
     + '</div></div>'
@@ -249,6 +253,7 @@
     if (embedded) { b.embedded = true; b.surface = 'page'; }
     var fm = firmLink(); if (fm) b.firm = fm.code; // partner (firm) links keep their discount, as on the booking page
     var h = held(); if (h) b.friend = h.code;
+    var co = firmCo(); if (co) { b.company = co.n || ''; b.invoice = 1; }
     // A friend or thank-you link: tv-friend adds it too, but only once it has loaded; say it here so a quick page never charges full price.
     if (!b.firm && !b.friend) try { var g = JSON.parse(localStorage.getItem('tv_friend') || 'null'); if (g && g.code && g.ts && Date.now() - g.ts < 2592e6) b.friend = g.code; } catch (e) {}
     return b;
