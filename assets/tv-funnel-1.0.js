@@ -97,3 +97,9 @@
   function go() { var s = document.createElement('script'); s.src = 'https://results.truevitals.co.uk/assets/tv-back-1.5.js?v=1'; s.async = true; document.head.appendChild(s); }
   if (now) go(); else if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 6000 }); else setTimeout(go, 3000);
 })();
+
+/* Company or work pays (31 Dec 2026, James 30 Dec 22:06 and 31 Dec 09:32): a line under the photo on the test pages, a tick box above Pay on booking. */
+(function () {
+  if (window.__tvCoLoad || !/^\/(ultimate-panel|advanced-panel|signature-panel|phlebotomy|signature-phlebotomy)\/?$/.test(location.pathname)) return; window.__tvCoLoad = 1;
+  var s = document.createElement('script'); s.src = 'https://results.truevitals.co.uk/assets/tv-company-1.1.js?v=1'; s.async = true; document.head.appendChild(s);
+})();
