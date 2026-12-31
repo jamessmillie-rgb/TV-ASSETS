@@ -564,3 +564,11 @@
     go(); var n = 0, i = setInterval(function () { go(); if (++n > 60) clearInterval(i); }, 500);
   } catch (e) {}
 })();
+
+/* The £20 offer (31 Dec 2026, James). Loads tv-back only where it's used: at once for someone holding a price or opening their link, otherwise when the page is idle. Switch: plexus_settings comeback_offer. */
+(function () {
+  if (window.__tvBackLoad || !/^\/(ultimate-panel|advanced-panel|signature-panel|panels|phlebotomy|signature-phlebotomy)\/?$/.test(location.pathname)) return; window.__tvBackLoad = 1;
+  var now = /[?&](price|tvback)=/.test(location.search); try { now = now || !!localStorage.getItem('tv_back') || !!sessionStorage.getItem('tv_back_gone'); } catch (e) {}
+  function go() { var s = document.createElement('script'); s.src = 'https://results.truevitals.co.uk/assets/tv-back-1.5.js?v=1'; s.async = true; document.head.appendChild(s); }
+  if (now) go(); else if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 6000 }); else setTimeout(go, 3000);
+})();
