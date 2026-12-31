@@ -103,3 +103,12 @@
   if (window.__tvCoLoad || !/^\/(ultimate-panel|advanced-panel|signature-panel|phlebotomy|signature-phlebotomy)\/?$/.test(location.pathname)) return; window.__tvCoLoad = 1;
   var s = document.createElement('script'); s.src = 'https://results.truevitals.co.uk/assets/tv-company-1.1.js?v=1'; s.async = true; document.head.appendChild(s);
 })();
+
+/* Old results from another company (31 Dec 2026, James 14:01: "yes"): one line under the Book links on Ultimate. */
+(function () {
+  if (window.__tvOldLink || !/^\/ultimate-panel\/?$/.test(location.pathname)) return; window.__tvOldLink = 1;
+  var n = 0, t = setInterval(function () {
+    var a = document.querySelector('.tu-hero-alt'); if (!a) { if (++n > 60) clearInterval(t); return; } clearInterval(t);
+    var d = document.createElement('div'); d.className = 'tu-hero-alt tvold'; d.innerHTML = 'Tested before? <a href="/old-blood-tests">Bring your old results, free</a>'; a.insertAdjacentElement('afterend', d);
+  }, 100);
+})();
