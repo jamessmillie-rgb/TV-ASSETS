@@ -560,7 +560,7 @@ function x8data(q0,mode,first){
     alts.unshift({cls:'t7-alt t7-ult',name:'Ultimate',closed:'Adds cystatin C, Lp(a) and No findings, no fee',price:'£399',paras:['Ultimate adds 47 markers to Advanced’s 93, including cystatin C, which reads your kidneys without the muscle error, Lp(a), tested once for life, fasting insulin and a full urine test, with No findings, no fee. If this is your first test, it makes the better baseline.'],arcnote:null,rings:[],btn:'See Ultimate',href:'/ultimate-panel?from=results'});
   }
   const steps=[{state:'done',title:'Provider found',text:'TrueVitals, rated Excellent on Trustpilot.'},{state:'done',title:'Assessment complete',text:'Your answers go straight into your report.'},
-    {state:'now',title:'Book your first test',text:'Pay online, then call to choose one of 103 partner clinics, or a home visit for £29. Your referral never expires.'},
+    {state:'now',title:'Book your first test',text:'Pay online, then choose one of 103 partner clinics, or a home visit for £29. Your referral never expires.'},
     {state:'',title:'Receive your report',text:'Clinician-reviewed, within 4 working days of your draw. TrueVitals’ clinical standards are overseen by our Medical Director, Dr Wycliffe Mbagaya, Consultant in Metabolic Medicine. Your report is reviewed by a member of our clinical team working under his supervision.'}];
   const ctx={lead,SEQ,t2,words,S};
   const sheets={};SEQ.forEach((k,i)=>{sheets[k]=x8sheet(k,i,ctx,q,r,F)});
@@ -934,7 +934,7 @@ function stepsHTML(){return D.steps.map((s,i)=>{let st=s.state==='done'?'done':s
   let body='';
   if(st==='now'&&bought){st='done';body='<p class="x-sx">Booked.</p>'}
   else if(st==='now'){
-    body='<ol class="x-sub3"><li><span>1</span>Pay online.</li><li><span>2</span>Call to choose one of 103 partner clinics, or a home visit for £29.</li><li><span>3</span>Your blood is drawn.</li></ol><p class="x-sx" style="margin-top:10px">Your referral never expires.</p>';
+    body='<ol class="x-sub3"><li><span>1</span>Pay online.</li><li><span>2</span>Choose one of 103 partner clinics, or a home visit for £29.</li><li><span>3</span>Your blood is drawn.</li></ol><p class="x-sx" style="margin-top:10px">Your referral never expires.</p>';
   } else {
     const m=s.text.match(/^(.*?working days of your draw\.)\s*(.*)$/);
     body=m?'<p class="x-sx">'+esc(m[1])+'</p><span class="x-md">'+esc(m[2])+'</span>':'<p class="x-sx">'+esc(s.text)+'</p>';

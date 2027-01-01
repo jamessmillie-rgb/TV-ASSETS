@@ -87,12 +87,31 @@
     try { var f = JSON.parse(localStorage.getItem('tv_firm') || 'null'); if (f && f.code && f.pct > 0 && f.ts && Date.now() - f.ts < 7776e6) return f; } catch (e) {}
     return null;
   }
+  // The £20 offer (31 Dec 2026, James): a price this browser holds, from the link in our email. A firm link wins; a friend's £50 off Ultimate wins.
+  function held() {
+    try {
+      var h = JSON.parse(localStorage.getItem('tv_back') || 'null'); if (!h || !h.code || !(Date.parse(h.until) > Date.now()) || firmLink()) return null;
+      var f = JSON.parse(localStorage.getItem('tv_friend') || 'null'); if (f && f.code && f.ts && Date.now() - f.ts < 2592e6 && (panel !== 'advanced' || !/^SHARE-/.test(f.code))) return null; return h;
+    } catch (e) { return null; }
+  }
+  var heldOff = { ultimate: [399, 20], advanced: [269, 15] }[panel];
+  function offerGone(j) { // used, ended, or we couldn't check: say so, and let them choose
+    if (done) return; done = true; clearTimeout(slowTimer); var sure = j && j.why !== 'check'; track({ step: 'offer_gone', why: (j && j.why) || 'check' });
+    if (sure) try { localStorage.removeItem('tv_back'); } catch (e) {}
+    var x = root.querySelector('.co-pay'); x.innerHTML = '<div class="co-err" role="alert" tabindex="-1"><b></b><span></span><br><button type="button"></button></div>';
+    x.querySelector('b').textContent = sure ? 'Your \u00a3' + heldOff[1] + ' off has ' + (j.why === 'used' ? 'already been used' : 'ended') : 'We couldn\u2019t check your \u00a3' + heldOff[1] + ' off just now';
+    x.querySelector('span').textContent = sure ? P.short + ' is \u00a3' + heldOff[0] + '. Nothing has been charged.' : 'Nothing has been charged. Please try again in a minute, or email support@truevitals.co.uk.';
+    var bt = x.querySelector('button'); bt.textContent = sure ? 'Carry on at \u00a3' + heldOff[0] : 'Try again'; bt.addEventListener('click', function () { location.reload(); }); try { x.querySelector('.co-err').focus(); } catch (e) {}
+  }
   function bookingUrl() {
     var u = '/phlebotomy?panel=' + panel + '&method=' + method;
     if (addons.length) u += '&addons=' + addons.join(',');
     if (pref) u += '&pref=' + encodeURIComponent(pref);
     return u;
   }
+
+  // "My company or employer is paying", ticked on the booking page in the last day (tv-company, 31 Dec 2026).
+  function firmCo() { try { var x = JSON.parse(localStorage.getItem('tv_company') || 'null'); return x && x.t && Date.now() - x.t < 864e5 ? x : null; } catch (e) { return null; } }
 
   // ---- page ----
   var P = PANEL[panel], home = method === 'home';
@@ -128,7 +147,7 @@
   // Quick answers: the live /phlebotomy FAQ, word for word, except the add-on answer's last sentence (it told hesitant buyers to go back).
   var QA = [
     ['date', 'Do I need to pick a date now?', 'No. Your booking instructions arrive by email straight after payment, and our friendly booking team will find you a day and time that suits you, at your clinic or at home. Free to cancel or rearrange up to 48 hours before your appointment; after that there is a £50 charge.'],
-    ['addons', 'Can I add specialist tests later?', 'Yes, up until your blood is drawn. Mention it when you book and we will send a payment link for the extra tests so they go on the same draw.'],
+    ['addons', 'Can I add specialist tests later?', 'Yes, up until your blood is drawn. Email support@truevitals.co.uk and we\u2019ll send you a payment link.'],
     ['switch', 'Can I switch between clinic and home?', 'Yes, up until your draw. Email support@truevitals.co.uk: switch from home to a clinic and we refund the £29; switch from a clinic to home and you pay the £29 home visit fee.'],
     ['fast', 'Do I need to fast?', 'Yes, for 8–12 hours before your draw. Water is fine. We remind you when we confirm your appointment. If you forget, the report notes which markers it affects rather than throwing the test away.']
   ];
@@ -143,6 +162,8 @@
     + '<section class="co-card" aria-label="Your order"><div class="co-item"><img src="' + A + 'vis/boxes/' + panel + '-thumb-320.webp" alt="" width="56" height="42">'
     + '<div class="co-item-t"><div class="co-item-h"><b>' + P.name + '</b><button class="co-chg" type="button" data-co-back aria-label="Change your order">Change</button></div>'
     + '<span>' + P.markers + '</span><span class="co-draw">' + (home ? 'Home visit blood draw' : 'Clinic blood draw included') + '</span>'
+    + (firmCo() ? '<span class="co-draw" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + (firmCo().n ? 'Invoice to ' + esc(firmCo().n) : 'Invoice by email') + '</span>' : '')
+    + (held() ? '<span class="co-draw"><b>Your \u00a3' + heldOff[1] + ' off is on</b></span>' : '')
     + (addons.length ? '<ul class="co-adds" aria-label="Added tests">' + addons.map(function (c) { return '<li>+ ' + esc(ADDON[c]) + '</li>'; }).join('') + '</ul>' : '')
     + '</div></div>'
     + '<ul class="co-ticks">' + ticks.map(function (t) { return '<li>' + TICK + '<span>' + t + '</span></li>'; }).join('') + '</ul>'
@@ -152,7 +173,7 @@
     + '<section class="co-pay" aria-label="Payment"><div class="co-wait" id="tvco-wait" role="status"><div class="co-spin"></div><span>Opening secure payment&hellip;</span></div><div class="co-mount" id="tvco-mount"></div><div class="co-seen" id="tvco-seen" aria-hidden="true"></div></section>'
     + '<section class="co-steps" aria-labelledby="tvco-steps-h"><h2 id="tvco-steps-h">After you pay</h2><ol>'
     + '<li><span><b>A one-minute form</b> straight after paying, then a short health quiz so the report is written around the person tested.</span></li>'
-    + '<li><span><b>' + (home ? 'Book your home visit' : 'Book your clinic appointment') + '</b> at a time that suits you' + (home ? '.' : ', 7 days a week from 8am. No deadline to book.') + ' Booking instructions arrive straight after payment. Want extra tests? Just mention them when you book.'
+    + '<li><span><b>' + (home ? 'Book your home visit' : 'Book your clinic appointment') + '</b> at a time that suits you' + (home ? '.' : ', 7 days a week from 8am. No deadline to book.') + ' Booking instructions arrive straight after payment.'
     + (xmas ? '<span class="co-xmas">' + xmas + '</span>' : '') + '</span></li>'
     + '<li><span><b>Your report arrives</b> within 4 working days of your draw.</span></li>'
     + '</ol>'
@@ -231,6 +252,10 @@
     var b = { panel: panel, method: method, addons: addons, ref: ref() };
     if (embedded) { b.embedded = true; b.surface = 'page'; }
     var fm = firmLink(); if (fm) b.firm = fm.code; // partner (firm) links keep their discount, as on the booking page
+    var h = held(); if (h) b.friend = h.code;
+    var co = firmCo(); if (co) { b.company = co.n || ''; b.invoice = 1; }
+    // A friend or thank-you link: tv-friend adds it too, but only once it has loaded; say it here so a quick page never charges full price.
+    if (!b.firm && !b.friend) try { var g = JSON.parse(localStorage.getItem('tv_friend') || 'null'); if (g && g.code && g.ts && Date.now() - g.ts < 2592e6) b.friend = g.code; } catch (e) {}
     return b;
   }
   function post(b, ms) {
@@ -245,6 +270,7 @@
     rDrop();
     var b = body(false), r = b.ref;
     var link = function () {
+      if (held()) { done = false; return offerGone({ why: 'check' }); } // never the full-price link while they hold a price
       if (!addons.length) location.href = STRIPE[panel][method] + (r ? '?client_reference_id=' + encodeURIComponent(r) : '');
       else showError();
     };
@@ -253,7 +279,7 @@
         if (j && j.error === 'unknown firm link' && b.firm) { try { localStorage.removeItem('tv_firm'); } catch (e) {} delete b.firm; return post(b, 6000); }
         return j;
       })
-      .then(function (j) { if (j && j.url && /^https:\/\/checkout\.stripe\.com\//.test(j.url)) location.href = j.url; else link(); })
+      .then(function (j) { if (j && j.error === 'offer') { done = false; return offerGone(j); } if (j && j.url && /^https:\/\/checkout\.stripe\.com\//.test(j.url)) location.href = j.url; else link(); })
       .catch(link);
   }
   function showError() {
@@ -311,6 +337,7 @@
           return j;
         })
         .then(function (j) {
+          if (j && j.error === 'offer') { offerGone(j); return new Promise(function () {}); }
           if (!j || !j.client_secret) throw new Error((j && j.error) || 'worker');
           try { sessionStorage.setItem('tv_pay_sid', j.id); localStorage.setItem('tv_pay_sid', j.id); } catch (e) {}
           var rr = rGet(); if (rr) { rr.sid = j.id; rSet(rr); }
