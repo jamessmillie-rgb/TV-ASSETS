@@ -3,13 +3,13 @@
    and nothing opens until the switches in truevitals.crm docs/knowledge/galleri-launch.md are on. Answers are never sent to analytics. */
 (function () {
   var root = document.getElementById('tvgb'); if (!root || window.TVGB) return; window.TVGB = 1;
-  var PRICE = 999, V = '2026-12-30';
+  var PRICE = 999, V = '2027-01-01';
   var PK = 'pk_live_51RsMDO9Hq7Eqht5C7W8jElQoMiGBGw12x9iBB0At2yzM97gdBghm5vrS6sB1JJ78TzeJ8QLdE38qfP7S4hpGdtgj00da6YN7eP';
   var SB = 'https://vhhwyzcnytenejtgrgzb.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_OV2u3jH90Ncpsg3rwT18Ww_nyEOGlRi';
   var PAY = 'https://truevitals-checkout.james-smillie-8c6.workers.dev/session', BOOK = 'https://truevitals-randox-booking.james-smillie-8c6.workers.dev';
   var SIG = 'https://results.truevitals.co.uk/assets/sig-book.js?v=20261230';
   var LOGO = 'https://cdn.prod.website-files.com/6825a8869d9afdbdbc4d8881/68500811c613b28045a91878_Copy%20of%20TrueVitals%20(1).png';
-  var MIN = 40, S = { a: {} }, step = 1;
+  var MIN = 30, S = { a: {} }, step = 1;
   var STOP = {
     symptoms: ['Please see your GP first', 'red', '<p><b>A symptom needs a doctor, not a screening test.</b> Galleri can miss cancer, so a clear result could falsely reassure you.</p><p>Contact your GP today and tell them what you\'ve noticed. Most of the time it turns out not to be cancer, but it should be checked. For heavy bleeding, chest pain or trouble breathing, call 999.</p>'],
     investigating: ['Finish those tests first', '', '<p>The tests your doctor has arranged will tell you more than Galleri can. Please carry on with them, and ask your doctor if you have questions about the wait.</p>'],
@@ -54,9 +54,13 @@
       + yn('investigating', 'Are you waiting for tests or results to check for cancer?', '<small>For example, an urgent referral from your GP. Routine NHS screening doesn\'t count.</small>')
       + yn('cancer', 'Do you have cancer now, or have you been treated for it in the last 3 years?')
       + '<div id="preg"' + (S.sex === 'F' ? '' : ' hidden') + '>' + yn('pregnant', 'Are you pregnant, or could you be?') + '</div>'
+      + '<div id="risk" hidden>' + yn('risk', 'Do any of these apply to you?', '<ul><li>a parent, brother, sister or child has had cancer</li><li>you\'ve had cancer yourself, more than 3 years ago</li><li>you smoke, or used to</li><li>your BMI is 30 or more</li><li>you carry a gene that raises cancer risk, such as BRCA</li><li>you have a weakened immune system</li></ul>') + '</div>'
       + yn('gp_reg', 'Are you registered with a GP in the UK?')
       + '<p class="err" role="alert" hidden></p><button class="btn" type="submit">Continue</button></form><p class="fine">If the test isn\'t right for you, we only keep the reason, with nothing that identifies you.</p>');
     $('form').addEventListener('change', function (e) { var t = e.target; if (t.type !== 'radio') return; if (t.name === 'sex') { S.sex = t.value; $('#preg').hidden = t.value !== 'F'; } else S.a[t.name] = t.value; var q = t.closest('.q'); if (q) q.classList.remove('bad'); });
+    function ageNow() { var D = +$('#d1').value, M = +$('#d2').value, Y = +$('#d3').value, n = new Date(); return Y > 1904 && M && D ? n.getFullYear() - Y - (n.getMonth() + 1 < M || (n.getMonth() + 1 === M && n.getDate() < D) ? 1 : 0) : null; }
+    function riskShow() { var g = ageNow(); $('#risk').hidden = !(g !== null && g >= MIN && g < 50); }
+    ['#d1', '#d2', '#d3'].forEach(function (x) { $(x).addEventListener('input', riskShow); }); riskShow();
     $('#d1').addEventListener('input', function () { if (this.value.length === 2) $('#d2').focus(); }); $('#d2').addEventListener('input', function () { if (this.value.length === 2) $('#d3').focus(); });
     $('form').addEventListener('submit', function (e) {
       e.preventDefault(); clearBad();
@@ -65,7 +69,8 @@
       S.dob = Y + '-' + ('0' + M).slice(-2) + '-' + ('0' + D).slice(-2);
       if (!S.sex) { mark('[data-k=sex]'); return err('Please answer every question.'); }
       if (S.sex !== 'F') delete S.a.pregnant;
-      var need = ['self', 'symptoms', 'investigating', 'cancer'].concat(S.sex === 'F' ? ['pregnant'] : []).concat(['gp_reg']);
+      riskShow(); var g50 = ageNow(); if (!(g50 >= MIN && g50 < 50)) delete S.a.risk;
+      var need = ['self', 'symptoms', 'investigating', 'cancer'].concat(S.sex === 'F' ? ['pregnant'] : []).concat(g50 >= MIN && g50 < 50 ? ['risk'] : []).concat(['gp_reg']);
       for (var i = 0; i < need.length; i++) if (!S.a[need[i]]) { mark('[data-k=' + need[i] + ']'); return err('Please answer every question.'); }
       var n = new Date(), age = n.getFullYear() - Y - (n.getMonth() + 1 < M || (n.getMonth() + 1 === M && n.getDate() < D) ? 1 : 0), r = []; S.age = age;
       if (S.a.symptoms === 'yes') r.push('symptoms'); if (S.a.investigating === 'yes') r.push('investigating'); if (S.a.cancer === 'yes') r.push('cancer'); if (S.a.pregnant === 'yes') r.push('pregnant');
@@ -111,6 +116,7 @@
       if (S.gp.length < 3) { mark('#w-gp'); return err('Please enter your GP surgery.'); }
       var b = $('.btn'); b.disabled = true; b.textContent = 'Checking…';
       rpc('galleri_screen', { p: { v: V, name: S.name, email: S.email, phone: S.phone, gp: S.gp, dob: S.dob, sex: S.sex, a: S.a } }).then(function (j) {
+        if (j && j.ok && j.review) { track('review'); return review(); }
         if (j && j.ok && j.id) { S.id = j.id; track('passed'); return four(); }
         if (j && j.reasons) return stop(j.reasons);
         b.disabled = false; b.textContent = 'Continue to payment';
@@ -118,10 +124,22 @@
       }).catch(function () { b.disabled = false; b.textContent = 'Continue to payment'; err('Connection problem. Please try again.'); });
     });
   }
+  // 30 to 49 with no risk factor: a clinician says yes or no first, and nobody pays until then.
+  function review() {
+    step = 9;
+    shell('Thanks. A clinician checks this next', '', 0, '<div class="stop"><p><b>You don\'t pay anything yet.</b></p><p>Galleri has been studied mostly in people over 50, so at your age one of our clinicians looks at your answers before you can book. We\'ll email ' + esc(S.email) + ' with a yes or no, and a link to pay and book if it\'s a yes.</p></div><p class="fine">If you notice a new symptom in the meantime, please see your GP. Questions? Email <a href="mailto:support@truevitals.co.uk">support@truevitals.co.uk</a>.</p>');
+  }
+  function resume(id) {
+    shell('One moment', '', 0, '<p class="sub" role="status">Opening your order…</p>');
+    rpc('galleri_check', { p_id: id }).then(function (ok) {
+      if (ok === true) { S.id = id; return four(); }
+      shell('This link isn\'t open', '', 0, '<div class="stop"><p>It may have been used already, or be more than 30 days old. Email <a href="mailto:support@truevitals.co.uk">support@truevitals.co.uk</a> and we\'ll sort it out.</p></div>');
+    }).catch(function () { shell('Connection problem', '', 0, '<div class="stop"><p>Please refresh this page to try again.</p></div>'); });
+  }
   function load(src, ok, cb) { if (ok()) return cb(true); var s = document.createElement('script'); s.src = src; s.onload = function () { cb(ok()); }; s.onerror = function () { cb(false); }; document.head.appendChild(s); }
   function four() {
     step = 4;
-    shell('Pay and book', 'You choose your clinic and Monday appointment straight after.', 4, '<h2>Your order</h2><div class="sum"><div><b>Galleri cancer screening test</b><span>For ' + esc(S.name) + '<br>Blood draw at a Randox Health clinic included</span></div><strong>£' + PRICE + '</strong></div><div id="pay"><p class="sub" role="status">Opening secure payment…</p></div><p class="fine">Free to cancel up to 48 hours before your appointment.</p>');
+    shell('Pay and book', 'You choose your clinic and Monday appointment straight after.', 4, '<h2>Your order</h2><div class="sum"><div><b>Galleri cancer screening test</b><span>' + (S.name ? 'For ' + esc(S.name) + '<br>' : '') + 'Blood draw at a Randox Health clinic, on a Monday</span></div><strong>£' + PRICE + '</strong></div><div id="pay"><p class="sub" role="status">Opening secure payment…</p></div><p class="fine">Free to cancel up to 48 hours before your appointment.</p>');
     function bad() { $('#pay').innerHTML = '<p class="err" role="alert">Payment couldn\'t open. You haven\'t been charged.</p><button class="btn" type="button">Try again</button>'; $('#pay .btn').addEventListener('click', four); }
     load('https://js.stripe.com/v3/', function () { return !!window.Stripe; }, function (ok) {
       if (!ok) return bad();
@@ -149,5 +167,5 @@
     }).catch(function () { shell('We couldn\'t check your payment', '', 0, '<div class="stop"><p>If you got a confirmation email, your order is safe. Please refresh this page, or email <a href="mailto:support@truevitals.co.uk">support@truevitals.co.uk</a>.</p></div>'); });
   }
   var back = new URLSearchParams(location.search).get('session_id');
-  if (back && /^cs_(live|test)_[A-Za-z0-9]+$/.test(back)) paid(back); else { track('open'); one(); }
+  if (back && /^cs_(live|test)_[A-Za-z0-9]+$/.test(back)) paid(back); else if (/^[0-9a-f-]{36}$/.test(new URLSearchParams(location.search).get('ok') || '')) resume(new URLSearchParams(location.search).get('ok')); else { track('open'); one(); }
 })();
